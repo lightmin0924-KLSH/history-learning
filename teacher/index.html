@@ -1,0 +1,658 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教師專用公告產生器｜CARAT</title>
+
+<style>
+@font-face {
+  font-family: "GenSen";
+  src: local("源泉圓體丹 B"),
+       local("GenSenRounded2TC-B"),
+       url("https://cdn.jsdelivr.net/gh/ButTaiwan/gensen-font@master/otf/TC/GenSenRounded2TC-B.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --pink: #F7CAC9;
+  --blue: #91A8D0;
+  --ink: #394963;
+  --muted: #65738C;
+  --paper: #FAF7FC;
+  --border: #D6DEEF;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: linear-gradient(145deg,#FFF1F3,#F0F4FC);
+  color: var(--ink);
+  font-family: "GenSen","源泉圓體丹 B",
+               "Microsoft JhengHei",sans-serif;
+  font-weight: 700;
+  line-height: 1.8;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 38px 16px 34px;
+  background: linear-gradient(120deg,var(--pink),var(--blue));
+  border-radius: 0 0 36px 36px;
+}
+
+.diamond {
+  font-size: 42px;
+}
+
+h1 {
+  font-size: clamp(25px,5vw,34px);
+  margin: 8px 0;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+main {
+  max-width: 900px;
+  margin: 28px auto;
+  padding: 0 16px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #FFFFFF;
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 6px 25px #91A8D023;
+}
+
+h2 {
+  font-size: 21px;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--pink);
+}
+
+label {
+  display: block;
+  margin: 18px 0 7px;
+  font-size: 16px;
+}
+
+input, select, textarea, button {
+  font: inherit;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px 15px;
+  color: var(--ink);
+  background: #FCFBFE;
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  font-size: 16px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.85;
+}
+
+.classes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(74px,1fr));
+  gap: 9px;
+}
+
+.class-btn {
+  background: #F0F4FB;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  color: var(--ink);
+  padding: 11px 6px;
+  cursor: pointer;
+}
+
+.class-btn.active {
+  background: var(--pink);
+  border-color: #C78698;
+}
+
+.class-btn:hover {
+  background: #FBE3E9;
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 8px 0;
+}
+
+.info {
+  padding: 12px 16px;
+  background: #EDF2FB;
+  border-radius: 13px;
+  margin-top: 15px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.btn {
+  border: 0;
+  padding: 14px 20px;
+  border-radius: 16px;
+  color: var(--ink);
+  cursor: pointer;
+  flex: 1;
+  min-width: 130px;
+  transition: background .15s;
+}
+
+.btn:hover { filter: brightness(.96); }
+.btn:focus-visible { outline: 3px solid #526A91; }
+
+.pink { background: var(--pink); }
+.blue { background: var(--blue); }
+.light { background: #EDF2FA; }
+
+.generate {
+  width: 100%;
+  margin-top: 24px;
+  background: linear-gradient(110deg,var(--pink),var(--blue));
+  font-size: 19px;
+}
+
+#preview {
+  min-height: 510px;
+  background: #FFFCFE;
+  border: 1.5px solid #E9DDE8;
+}
+
+#status {
+  min-height: 28px;
+  margin-top: 12px;
+  text-align: center;
+  color: #455F82;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 15px 15px 35px;
+  font-size: 13px;
+}
+
+footer a {
+  color: #526A91;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .card { padding: 18px; }
+  header { padding-top: 25px; }
+  .actions { gap: 8px; }
+  #preview { min-height: 620px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="diamond">💎</div>
+  <h1>教師專用公告產生器</h1>
+  <div class="subtitle">✦ 高中歷史自主學習平台 ✦</div>
+  <div>♡ Rose Quartz &amp; Serenity ♡</div>
+</header>
+
+<main>
+
+<section class="card">
+  <h2>📚 01｜選擇學習教材</h2>
+
+  <label for="course">課程與章節</label>
+  <select id="course">
+    <option value="required7">
+      必修歷史第一冊｜第7章（龍騰版）
+    </option>
+    <option value="elective6">
+      選修歷史Ⅰ｜第6章
+    </option>
+  </select>
+
+  <div class="info" id="courseInfo"></div>
+
+  <label for="scope">學習範圍（可修改）</label>
+  <textarea id="scope" rows="3"></textarea>
+
+  <label for="lessonURL">自主學習教材網址</label>
+  <input id="lessonURL" type="url">
+
+  <label for="formURL">額外 Google 表單網址（選填）</label>
+  <input id="formURL" type="url"
+         placeholder="若表單已內建於教材，可留空">
+</section>
+
+<section class="card">
+  <h2>🏫 02｜選擇班級</h2>
+
+  <div class="classes" id="classList"></div>
+
+  <p class="hint" id="selectedClass">
+    尚未選擇班級
+  </p>
+
+  <label for="classCode">班級驗證碼</label>
+  <input id="classCode" type="password"
+         autocomplete="off"
+         placeholder="請輸入該班的驗證碼">
+
+  <label class="check">
+    <input id="showCode" type="checkbox">
+    顯示驗證碼
+  </label>
+
+  <p class="hint">
+    驗證碼僅在本次網頁操作使用，不寫入原始碼或瀏覽器儲存空間。
+  </p>
+</section>
+
+<section class="card">
+  <h2>📅 03｜學習期限與補充說明</h2>
+
+  <label for="deadline">完成期限</label>
+  <input id="deadline" type="date">
+
+  <label for="teacher">教師署名（選填）</label>
+  <input id="teacher" type="text"
+         placeholder="例如：歷史科任老師">
+
+  <label for="extra">其他提醒（選填）</label>
+  <textarea id="extra" rows="3"
+    placeholder="可依各班需求增加提醒事項"></textarea>
+
+  <button class="btn generate" id="generate">
+    ✦ 產生班級公告 ✦
+  </button>
+</section>
+
+<section class="card">
+  <h2>💌 04｜公告內容預覽</h2>
+
+  <p class="hint">
+    產生後可直接修改以下文字，再一鍵複製至 LINE 或 Google Classroom。
+  </p>
+
+  <textarea id="preview"
+    aria-label="公告內容預覽"
+    placeholder="選擇教材與班級後，公告將顯示在這裡。">
+  </textarea>
+
+  <div class="actions">
+    <button class="btn blue" id="copyFull">
+      📋 複製完整公告
+    </button>
+
+    <button class="btn pink" id="copyLine">
+      💬 複製 LINE 公告
+    </button>
+
+    <button class="btn light" id="reset">
+      ↺ 重新設定
+    </button>
+  </div>
+
+  <div id="status" role="status" aria-live="polite"></div>
+</section>
+
+</main>
+
+<footer>
+  💎 CARAT Teacher Edition · V1.0<br>
+  ♡ Happy Teaching, Happy Learning ♡<br>
+  <a href="../">返回歷史自主學習平台</a><br>
+  <a href="https://github.com/ButTaiwan/gensen-font"
+     target="_blank" rel="noopener">
+    源泉圓體｜SIL Open Font License
+  </a>
+</footer>
+
+<script>
+const courses = {
+  required7: {
+    title: "必修歷史第一冊 第7章 文學、藝術發展與信仰",
+    scope: "7-1、7-2、7-3（全章）",
+    url: "https://lightmin0924-klsh.github.io/history-learning/",
+    classes: [
+      "101","103","104","105","106",
+      "107","108","109","110","202","301"
+    ],
+    deadline: "2027-01-20",
+    time: "每節約25～35分鐘",
+    steps: [
+      "閱讀各節課文解說，完成教材中的互動練習及節末測驗。",
+      "依序完成7-1、7-2及7-3三節的學習任務。",
+      "完成各節課後自我檢核表單，每節10題。",
+      "確認所有指定學習任務均已完成。"
+    ]
+  },
+
+  elective6: {
+    title: "選修歷史Ⅰ 第6章 國家暴力與轉型正義",
+    scope: "6-1 現代的國家暴力（課本P.122～129）\n6-2 轉型正義的追求與反思（課本P.130～141）",
+    url: "https://lightmin0924-klsh.github.io/history-learning/chapter06.html",
+    classes: ["303","304","307","308"],
+    deadline: "2027-01-06",
+    time: "全章約55～70分鐘",
+    steps: [
+      "閱讀課文解說，完成隨堂練習及節末測驗。",
+      "6-1及6-2每節各完成18題，共36題網頁互動練習。",
+      "各節完成後，填寫該節Google表單自我檢核，每份10題，兩份皆須完成。",
+      "確認雲端學習紀錄及課後自我檢核均已完成。"
+    ]
+  }
+};
+
+const $ = id => document.getElementById(id);
+let currentClass = "";
+let timer;
+
+function getCourse() {
+  return courses[$("course").value];
+}
+
+function setStatus(text) {
+  clearTimeout(timer);
+  $("status").textContent = text;
+  if (text) {
+    timer = setTimeout(() => {
+      $("status").textContent = "";
+    }, 6000);
+  }
+}
+
+function loadCourse() {
+  const c = getCourse();
+
+  currentClass = "";
+  $("classCode").value = "";
+  $("selectedClass").textContent = "尚未選擇班級";
+  $("courseInfo").textContent = c.title + "｜" + c.time;
+  $("scope").value = c.scope;
+  $("lessonURL").value = c.url;
+  $("deadline").value = c.deadline;
+  $("formURL").value = "";
+  $("preview").value = "";
+
+  const list = $("classList");
+  list.replaceChildren();
+
+  c.classes.forEach(cls => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "class-btn";
+    btn.textContent = cls;
+    btn.setAttribute("aria-pressed","false");
+
+    btn.addEventListener("click", () => {
+      if (currentClass !== cls) {
+        $("classCode").value = "";
+      }
+
+      currentClass = cls;
+
+      list.querySelectorAll("button").forEach(b => {
+        const selected = b === btn;
+        b.classList.toggle("active", selected);
+        b.setAttribute("aria-pressed",String(selected));
+      });
+
+      $("selectedClass").textContent =
+        "已選擇：" + cls + " 班";
+
+      updatePreview();
+    });
+
+    list.appendChild(btn);
+  });
+
+  updatePreview();
+}
+
+function formatDate(value) {
+  if (!value) return "由任課教師另行公告";
+
+  const parts = value.split("-").map(Number);
+  const day = new Date(
+    parts[0],parts[1]-1,parts[2]
+  ).getDay();
+
+  const weeks = ["日","一","二","三","四","五","六"];
+
+  return value.replaceAll("-","/") +
+         "（" + weeks[day] + "）";
+}
+
+function makeAnnouncement() {
+  const c = getCourse();
+
+  if (!currentClass) return "";
+
+  const scope = $("scope").value.trim();
+  const url = $("lessonURL").value.trim();
+  const code = $("classCode").value.trim();
+  const form = $("formURL").value.trim();
+  const teacher = $("teacher").value.trim();
+  const extra = $("extra").value.trim();
+
+  let text = `📢 歷史科自主學習通知
+
+【${c.title}】
+
+適用班級：${currentClass}班
+
+請同學自行安排時間完成以下學習任務。
+
+📚 學習範圍
+${scope}
+
+🔗 自主學習教材
+${url}
+
+🔑 班級驗證碼
+${code || "（請老師輸入驗證碼）"}
+
+📝 學習步驟
+
+1. 進入教材，選擇「指定自主學習」。
+2. 輸入自己的班級、座號及老師提供的班級驗證碼。
+${c.steps.map((s,i) => `${i+3}. ${s}`).join("\n")}
+
+⏰ 預估學習時間
+${c.time}
+
+📅 完成期限
+${formatDate($("deadline").value)}
+
+📌 注意事項
+本次自主學習及課後自我檢核僅作為學習完成紀錄，不列入正式學業成績。`;
+
+  if (form) {
+    text += "\n\n📝 額外課後自我檢核表單\n" + form;
+  }
+
+  if (extra) {
+    text += "\n\n📍 補充提醒\n" + extra;
+  }
+
+  if (teacher) {
+    text += "\n\n" + teacher;
+  }
+
+  return text;
+}
+
+function updatePreview() {
+  $("preview").value = makeAnnouncement();
+}
+
+function validate() {
+  if (!currentClass) {
+    setStatus("請先選擇班級。");
+    return false;
+  }
+
+  if (!$("classCode").value.trim()) {
+    setStatus("請先輸入該班的驗證碼。");
+    return false;
+  }
+
+  if (!$("scope").value.trim()) {
+    setStatus("請填寫學習範圍。");
+    return false;
+  }
+
+  if (!$("deadline").value) {
+    setStatus("請設定完成期限。");
+    return false;
+  }
+
+  if (!$("lessonURL").value.trim() ||
+      !$("lessonURL").checkValidity() ||
+      !$("formURL").checkValidity()) {
+    setStatus("請確認教材及表單網址格式。");
+    return false;
+  }
+
+  return true;
+}
+
+async function copyAnnouncement(lineMode) {
+  if (!validate()) return;
+
+  let text = $("preview").value.trim();
+
+  if (!text || text.includes("（請老師輸入驗證碼）")) {
+    setStatus("請重新產生完整公告。");
+    return;
+  }
+
+  if (lineMode) {
+    text = text.replace(/\n{3,}/g,"\n\n");
+  }
+
+  try {
+    if (!navigator.clipboard) throw new Error();
+    await navigator.clipboard.writeText(text);
+    setStatus("💎 已複製，可直接貼上公告！");
+  } catch {
+    const temp = document.createElement("textarea");
+    temp.value = text;
+    temp.style.position = "fixed";
+    temp.style.left = "-9999px";
+    document.body.appendChild(temp);
+    temp.select();
+
+    let success = false;
+
+    try {
+      success = document.execCommand("copy");
+    } catch {}
+
+    temp.remove();
+
+    if (success) {
+      setStatus("💎 已複製，可直接貼上公告！");
+    } else {
+      $("preview").focus();
+      $("preview").select();
+      setStatus("請按 Ctrl+C 或使用手機的複製功能。");
+    }
+  }
+}
+
+$("course").addEventListener("change",loadCourse);
+
+[
+  "scope","lessonURL","formURL","classCode",
+  "deadline","teacher","extra"
+].forEach(id => {
+  $(id).addEventListener("input",updatePreview);
+});
+
+$("showCode").addEventListener("change",() => {
+  $("classCode").type =
+    $("showCode").checked ? "text" : "password";
+});
+
+$("generate").addEventListener("click",() => {
+  if (!validate()) return;
+
+  updatePreview();
+
+  $("preview").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  setStatus("♡ 公告已產生！");
+});
+
+$("copyFull").addEventListener("click",() => {
+  copyAnnouncement(false);
+});
+
+$("copyLine").addEventListener("click",() => {
+  copyAnnouncement(true);
+});
+
+$("reset").addEventListener("click",() => {
+  if (!confirm("確定重新設定公告內容？")) return;
+
+  $("teacher").value = "";
+  $("extra").value = "";
+  $("showCode").checked = false;
+  $("classCode").type = "password";
+
+  loadCourse();
+  setStatus("已重新設定。");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+loadCourse();
+</script>
+
+</body>
+</html>
