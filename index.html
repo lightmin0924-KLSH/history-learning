@@ -14,6 +14,20 @@
 #course[data-course] h2{border-left-color:var(--course-accent,#b89b68);color:var(--course-accent,inherit)}
 #course[data-course] .lesson{border-left:4px solid var(--course-accent,#d8dedf)}
 #course[data-course] .lesson a{color:var(--course-accent,#235d88)}
+</style><style id="reading-size-v1">
+body{font-size:20px;line-height:1.85}
+header h1{font-size:clamp(32px,5vw,53px)}
+h2{font-size:30px}h3{font-size:24px}h4{font-size:20px}
+header p,.v5gate p,.v5info p{font-size:19px}
+small,.meta,.small,.mini,.legend,.chip,.eyebrow,.tags span,.tocitem .state{font-size:16px}
+.nav,.progressrow{font-size:16px}.tocitem{font-size:19px}
+.branch,.flow div,.q label,.question button.option,.question label.option,.feedback,table,button,a.btn,.v4question label{font-size:18px}
+.q h3,.question>p{font-size:21px}
+.v5gate input,.v5gate select,.v5gate button,.v5info button{font-size:18px}
+.v5gate input,.v5gate select{min-width:0;max-width:100%}
+.tile strong{font-size:23px}.tile small{font-size:17px}footer,.footer{font-size:16px}
+@media(max-width:650px){body{font-size:19px}header h1{font-size:clamp(29px,7vw,38px)}h2{font-size:26px}h3{font-size:22px}h4{font-size:19px}header p,.v5gate p,.v5info p,.tocitem{font-size:18px}small,.meta,.small,.mini,.legend,.chip,.eyebrow,.tags span,.tocitem .state,.nav,.progressrow{font-size:15px}.progressrow{flex-wrap:wrap;align-items:center}.branch,.flow div,.q label,.question button.option,.question label.option,.feedback,table,button,a.btn,.v4question label{font-size:17px}.q h3,.question>p{font-size:20px}.tile strong{font-size:20px}.tile small{font-size:16px}}
+@media print{body{font-size:16px}h2{font-size:24px}h3{font-size:20px}table,.feedback{font-size:15px}}
 </style></head><body><header><div><small>HISTORY LEARNING PLATFORM</small><h1>高中歷史自主學習平台</h1><p>自主閱讀 × 互動練習 × 歷史探究</p></div></header><main><section id="home"><p class="notice">請選擇你的課程專區，依照教師指定的章節進行學習。</p><div id="groups"></div></section><section id="course" hidden><button class="back" id="back">← 返回課程首頁</button><h2 id="courseTitle" tabindex="-1"></h2><div id="lessons"></div></section></main><footer>高中歷史自主學習平台 · 教學使用</footer><script>
 // To add a published lesson, insert an object with title, description and relative url into its course's lessons array.
 const courses=[
