@@ -4,11 +4,7 @@
 </style></head><body><header><div><small>HISTORY LEARNING PLATFORM</small><h1>高中歷史自主學習平台</h1><p>自主閱讀 × 互動練習 × 歷史探究</p></div></header><main><section id="home"><p class="notice">請選擇你的課程專區，依照教師指定的章節進行學習。</p><div id="groups"></div></section><section id="course" hidden><button class="back" id="back">← 返回課程首頁</button><h2 id="courseTitle" tabindex="-1"></h2><div id="lessons"></div></section></main><footer>高中歷史自主學習平台 · 教學使用</footer><script>
 // To add a published lesson, insert an object with title, description and relative url into its course's lessons array.
 const courses=[
-  { id:'book1', name:'第一冊', group:'必修歷史', icon:'📘', lessons:[
-    {title:'7-1 文學發展演變', description:'課本P.152～158｜自主學習與歷屆大考解析', url:'ch07/7-1.html'},
-    {title:'7-2 藝術發展的多樣化', description:'課本P.159～166｜自主學習與歷屆大考解析', url:'ch07/7-2.html'},
-    {title:'7-3 禮天祀地崇諸神', description:'課本P.167～175｜自主學習與歷屆大考解析', url:'ch07/7-3.html'}
-  ] },
+  { id:'book1', name:'第一冊', group:'必修歷史', icon:'📘', lessons:[{title:'第7章 文學、藝術發展與信仰', description:'三節獨立教材｜自由複習開放；指定自主學習依教師任務設定', url:'ch07/index.html'}] },
 { id:'book2', name:'第二冊', group:'必修歷史', icon:'📗', lessons:[] },
 { id:'book3', name:'第三冊', group:'必修歷史', icon:'📙', lessons:[{title:'第6章 冷戰後的世界局勢', description:'三節獨立教材｜自由複習開放；指定自主學習依教師任務設定', url:'book3/ch06/index.html'}] },
 { id:'elective1', name:'選修歷史 I', group:'選修歷史', icon:'📚', lessons:[{title:'第6章 國家暴力與轉型正義',description:'V5新版｜全章2節・約55～70分鐘・36題互動練習・20題課後自我檢核｜支援雲端進度保存及個人錯題複習',url:'chapter06.html'}] },

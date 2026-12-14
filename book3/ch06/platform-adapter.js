@@ -2,11 +2,26 @@
 (()=>{
 const ids=Object.keys(all),freeState=state,localSave=save,baseRefresh=refresh;
 let who=null,cloud=null,busy=false,dirty=false,paused=false,seconds=0,delay,lastActivity=Date.now();
-const main=document.querySelector('main'),sticky=document.querySelector('.sticky'),gate=document.createElement('section');
-gate.id='platform-gate';gate.style.cssText='max-width:950px;margin:20px auto;padding:24px';
-gate.innerHTML='<h2>選擇學習模式</h2><p>指定自主學習須依教師開放任務登入；自由複習不傳送紀錄。</p><div class="notice"><h3>指定自主學習</h3><form id="cloudlogin"><label>班級 <input id="cloudclass" required inputmode="numeric" pattern="[0-9]{3}" maxlength="3" placeholder="三位數班級"></label><label>座號 <input id="cloudseat" required type="number" min="1" max="100"></label><label>班級驗證碼 <input id="cloudcode" required type="password" autocomplete="off"></label><button id="cloudsubmit" class="primary" type="submit">驗證並開始學習</button></form><p id="cloudmsg" role="status"></p></div><h3>自由複習</h3><p>不需驗證碼、班級或座號，保留本機紀錄。</p><button id="freebegin" class="primary">直接開始複習</button><p><a href="../../index.html#book3">返回第三冊專區</a></p>';
+const main=document.querySelector('main'),sticky=document.querySelector('.sticky'),gate=document.createElement('div');
+gate.id='platform-gate';gate.className='v5gate';
+gate.innerHTML='<a class="v5back" href="../../index.html">← 返回平台首頁</a><section><p>第三冊｜第6章｜V5</p><h1></h1><p>請選擇學習模式。</p></section><section><h2>指定自主學習</h2><p>老師指定的學習任務。驗證後恢復雲端作答，完成所有題目再提交 Google 表單。教師可查看班級、座號、作答及學習紀錄；不列正式學業成績。</p><form id="cloudlogin"><label for="cloudclass">班級</label><input id="cloudclass" required inputmode="numeric" pattern="[0-9]{3}" maxlength="3" placeholder="三位數班級"><label for="cloudseat">座號</label><input id="cloudseat" required inputmode="numeric" type="number" min="1" max="100"><label for="cloudcode">班級驗證碼</label><input id="cloudcode" required type="password" autocomplete="off" minlength="8" maxlength="64"><p id="cloudmsg" class="v5notice" role="status"></p><button id="cloudsubmit" type="submit">驗證並開始學習</button></form></section><section><h2>自由複習</h2><p>不限班級，直接閱讀、練習及下載錯題單。紀錄僅留在本機，不傳送教師、不必提交 Google 表單。</p><button id="freebegin" type="button">直接開始複習</button></section>';
+gate.querySelector('h1').textContent=DATA.title;
 main.before(gate);main.hidden=true;sticky.hidden=true;
-const info=document.createElement('section');info.hidden=true;info.innerHTML='<h2 id="cloudmode"></h2><p id="cloudstatus" role="status"></p><button id="cloudsave" class="primary">立即同步</button> <button id="cloudswitch">返回模式選擇／登出</button>';main.prepend(info);
+const info=document.createElement('div');info.id='cloudinfo';info.className='v5info';info.hidden=true;info.innerHTML='<strong id="cloudmode"></strong><p id="cloudstatus" role="status"></p><button id="cloudsave" type="button">立即同步</button><button id="cloudswitch" type="button">返回模式選擇／登出</button><p>閱讀標記供自我檢核；雲端完成狀態依全部題目作答計算。</p>';main.before(info);
+
+// Presentation only: build the same learning map and responsive table containers as elective I.
+const links=[...$('toclinks').querySelectorAll('a')];
+links.forEach((link,i)=>{
+ link.className='tocitem';
+ if(i>=units.length)return;
+ const currentStatus=$('unitstatus'+i),num=document.createElement('span'),name=document.createElement('span'),page=document.createElement('small');
+ num.className='num';num.textContent=String(i+1).padStart(2,'0');name.textContent=units[i].title;
+ page.textContent='P.'+units[i].p;name.append(document.createElement('br'),page);
+ currentStatus.className='state';link.replaceChildren(num,name,currentStatus);
+});
+const map=$('summarybody').querySelector('.flow');if(map)$('details').before(map.cloneNode(true));
+main.querySelectorAll('table').forEach(table=>{if(table.parentElement.classList.contains('tablewrap'))return;const wrap=document.createElement('div');wrap.className='tablewrap';table.before(wrap);wrap.append(table)});
+
 const enabled=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(window.HISTORY_API_URL||'');
 if(!enabled){$('cloudsubmit').disabled=true;$('cloudmsg').textContent='指定模式尚未開通。'}
 const status=t=>$('cloudstatus').textContent=t;
