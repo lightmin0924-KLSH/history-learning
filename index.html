@@ -8,6 +8,7 @@
 [data-course="book3"]{--course-accent:#85452f;--course-light:#f8ede5}
 [data-course="elective1"]{--course-accent:#164c43;--course-light:#e9f3ef}
 [data-course="elective2"]{--course-accent:#426579;--course-light:#edf3f6}
+[data-course="travel-history"]{--course-accent:#176b63;--course-light:#fff6e8}
 .tile[data-course]{border-top:4px solid var(--course-accent,#a5b5bd);background:var(--course-light,#fff)}
 .tile[data-course] strong{color:var(--course-accent,inherit)}
 .tile[data-course]:hover,.tile[data-course]:focus-visible{border-color:var(--course-accent,#587b90)}
@@ -37,7 +38,7 @@ const courses=[
 { id:'elective1', name:'選修歷史 I', group:'選修歷史', icon:'📚', lessons:[{title:'第6章 國家暴力與轉型正義',description:'V5新版｜全章2節・約55～70分鐘・36題互動練習・20題課後自我檢核｜支援雲端進度保存及個人錯題複習',url:'chapter06.html'}] },
 { id:'elective2', name:'選修歷史 II', group:'選修歷史', icon:'📖', lessons:[] },
 { id:'inquiry', name:'探究與實作', group:'多元選修與專題課程', icon:'🔎', lessons:[] },
-{ id:'travel-history', name:'行旅文史', group:'多元選修與專題課程', icon:'🗺️', lessons:[] },
+{ id:'travel-history', name:'行旅文史', group:'多元選修與專題課程', icon:'🗺️', lessons:[{title:'看見基隆移工・餐桌上的爪哇',description:'115學年度第二學期｜AI輔助自主探究與跨文化實踐｜專區建置中',url:'travel-history/index.html'}] },
 { id:'migration-taiwan', name:'移起在臺灣', group:'多元選修與專題課程', icon:'🌏', lessons:[] }
 ];
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
