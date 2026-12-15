@@ -26,3 +26,10 @@ button,input,select,textarea{font-family:inherit}
 .brand-art{width:29px;height:29px;object-fit:contain;vertical-align:middle}
 @media(max-width:650px){.cycle-heading{gap:11px}.cycle-art,.extension-art{width:76px;height:76px}.cycle-heading h3{font-size:24px}.step-art{width:72px}.extension{gap:12px}}
 @media print{.cycle-art,.extension-art,.step-art{width:54px;height:54px}}
+
+/* Seven approved watercolor miniature illustrations; 4 columns x 2 rows. */
+.watercolor-mini{background-image:url("section-icons.webp");background-size:400% 200%;background-repeat:no-repeat;background-color:transparent;aspect-ratio:1/1;display:block;flex-shrink:0;border-radius:13px}
+.cycle-art,.extension-art,.step-art{background-color:transparent}
+.mini-0{background-position:0% 0%}.mini-1{background-position:33.333333% 0%}.mini-2{background-position:66.666667% 0%}.mini-3{background-position:100% 0%}.mini-4{background-position:0% 100%}.mini-5{background-position:33.333333% 100%}.mini-6{background-position:66.666667% 100%}
+.step .watercolor-mini{height:auto;aspect-ratio:1/1}
+@media print{.watercolor-mini{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
