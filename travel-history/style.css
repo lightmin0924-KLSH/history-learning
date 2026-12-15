@@ -7,3 +7,8 @@
 .tool{overflow:hidden}
 @media(max-width:650px){.hero-mascot{width:min(64%,220px);max-height:220px;margin:6px auto 10px}.tool .tool-art{border-radius:9px}}
 @media print{.hero-mascot{display:none}}
+
+/* GenSen Rounded TC Bold: local first, official upstream font via CDN. */
+@font-face{font-family:"Travel GenSen";src:local("GenSenRounded2 TC B"),local("GenSenRounded2TC-B"),local("源泉圓體丹 B"),url("https://cdn.jsdelivr.net/gh/ButTaiwan/gensen-font@master/otf/TC/GenSenRounded2TC-B.otf") format("opentype");font-style:normal;font-weight:400 800;font-display:swap}
+body{font-family:"Travel GenSen","源泉圓體丹 B","GenSenRounded2 TC B","GenSen Rounded TC Bold","GenSen",system-ui,-apple-system,"Microsoft JhengHei",sans-serif}
+button,input,select,textarea{font-family:inherit}
