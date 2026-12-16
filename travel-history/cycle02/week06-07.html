@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#176b63"><title>第6～7週｜餐桌上的爪哇・印尼料理實作與文化交流</title><link rel="stylesheet" href="../style.css?v=20261215-3"><link rel="stylesheet" href="../learning.css?v=1"><style>
+.lesson-main{overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:bold;color:#176b63;padding:10px 0}
+.pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.pick .btn{display:block;padding:10px 4px;overflow-wrap:anywhere}
+.pick span{display:block;font-size:16px}
+.card{background:#fff6e8;border-left:5px solid #f2b544;border-radius:12px;padding:14px 18px;margin-top:14px}
+.card h3{margin:0 0 6px}
+.row{display:grid;grid-template-columns:8em 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed #a2c9bf}
+.row b{color:#176b63;font-variant-numeric:tabular-nums}
+.tick{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #e0ede7;cursor:pointer;padding:6px}
+.tick input{width:22px;height:22px;flex:none;accent-color:#176b63}
+.tick:has(:checked){background:#edf7e9}
+#notes{white-space:pre-wrap}
+#recipe{max-width:100%;font:inherit;padding:8px;border-radius:8px;background:white;color:#176b63}
+@media(max-width:680px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-hero img{width:17vw}.lesson-hero h1{font-size:23px}.lesson-hero .wrap{gap:6px}.lesson-main{padding-inline:12px}.row{grid-template-columns:1fr;gap:0}.panel{padding:16px}.panel h2{font-size:23px}}
+</style></head><body><nav class="top"><div class="wrap"><span class="brand"><img class="brand-art" src="../lumi.webp" alt="" width="29" height="29">行旅文史・基隆高中</span><div class="lesson-nav"><a class="back" href="../index.html">← 行旅文史首頁</a><a class="back" href="../../index.html">歷史平台</a></div></div></nav><header class="lesson-hero"><div class="wrap"><div><span class="eyebrow">115學年度第二學期・教師預覽</span><h1>第6～7週｜餐桌上的爪哇<br>印尼料理實作與文化交流</h1><p>第二循環・社會實踐｜校內烹飪教室</p></div><img src="../lumi.webp" alt="小旅 Lumi"></div></header>
+<main class="wrap lesson-main" id="start">
+<div class="notice"><strong>今天一起做五道菜</strong>　每組負責一道，人人動手、輪流拍攝、一起收拾。這份手冊供現場查閱，不必填學習單或使用 AI。</div>
+<nav class="outline" aria-label="實作手冊"><a href="week05.html">← 第五週</a><a href="#time">今日時程</a><a href="#menu">我的料理</a><a href="#team">分工與交流</a><a href="#camera">拍攝提醒</a><a href="#table">共享餐桌</a><a href="#clean">清潔檢核</a></nav>
+<section class="panel" id="time"><span class="tag">入場前・先看時間</span><h2>今天怎麼安排？</h2>
+<div class="actions" id="times"><button class="btn" aria-pressed="true">09:00～13:00 主方案</button><button class="btn alt" aria-pressed="false">09:50～13:10 備案</button></div>
+<p class="small">時間暫定，含用餐與打掃。請依老師當天公告選擇。</p>
+<div id="timeline" aria-live="polite"></div>
+<details><summary>老師備課｜如何錯開示範？</summary>先和 MEGA 老闆核對五道菜、半成品與預煮程度。依料理耗時逐組示範，先安排需久燉的組別，適合現做的菜最後下鍋。各組同步燉煮，老闆逐組指導。採備案時，先調整備料量，保留用餐與清潔時間。</details></section>
+<section class="panel" id="menu"><span class="tag">組內共學・一組一道</span><h2>找到我們這組的料理</h2>
+<p id="source"></p><div class="pick" id="groups"></div>
+<div class="field"><label for="recipe">查閱歷年料理提示</label><select id="recipe"><option value="">依本組菜單顯示</option></select></div>
+<div class="card" id="dish" aria-live="polite"></div>
+<p class="small">參考《印尼料理教學講義》與第五週教材。歷年做法只供觀察，當日食材、順序與操作請依 MEGA 老闆示範。課程以爪哇為題，菜色可能來自印尼不同地區。</p>
+<a href="week05.html#dish">教師試排菜單｜回第五週調整並儲存 →</a>
+</section>
+<section class="panel" id="team"><span class="tag">洗切、燉煮與交流</span><h2>等示範時，我們能做什麼？</h2>
+<p>先洗手，確認哪些是半成品、哪些要自己洗切。依老師指示備料，等本組看完示範再開火。生熟食器具分開使用，操作爐具時由專人照看。</p>
+<div class="lesson-grid"><div class="card"><h3>輪流動手</h3>洗切、烹調、擺盤和拍攝輪替進行。負責拍攝的人先跟組員交接，讓每個人都有機會下廚。</div>
+<div class="card"><h3>找一個變化</h3>留意食材的氣味、顏色或質地。和第五週讀到的做法相比，有哪一步和你預想的不同？</div></div>
+<details id="saved"><summary>查看本組第五週的分工與提問</summary><p id="notes"></p><a href="week05.html#ask">回第五週查看原稿 →</a></details>
+<h3>先聽老闆說，再接著問</h3>
+<p>「在臺灣做這道菜，您怎麼挑食材？」</p>
+<div class="lesson-grid"><div><b>如果提到換了食材</b><p>「您怎麼找到現在用的材料？換了以後，哪個步驟也跟著變了？」</p></div><div><b>如果一直沿用原來的做法</b><p>「您最早跟誰學的？哪個步驟是您最想保留下來的？」</p></div></div>
+<p>趁對方方便時再問。若不方便回答，改記自己的觀察。個人的經驗可以說明一種做法，料理的歷史起源還需要其他證據。</p></section>
+<section class="panel" id="camera"><span class="tag">影像紀錄・自由選拍</span><h2>從食材到上桌，留下幾個畫面</h2>
+<p>先拍食材和雙手就好。記錄談話、錄音、拍攝人物與公開分享要分別取得同意。避開姓名、名牌與未同意入鏡的人。</p>
+<div id="photos"></div><p class="small">勾選方便交接，無須全部拍齊。照片和影片由小組自行保管，這裡不會上傳檔案。</p></section>
+<section class="panel" id="table"><span class="tag">組間互學・一起吃飯</span><h2>用一分鐘介紹這盤菜</h2>
+<div class="card">「我們做的是＿＿。今天用到一種特別的食材＿＿。原本以為＿＿，動手做之後才發現＿＿。」</div>
+<p>上桌前說明實際使用的材料，別忘了醬料和半成品。飲食禁忌或過敏需求請私下告知老師，成分不確定就先不試吃。也可以用觀察參與交流。</p></section>
+<section class="panel" id="clean"><span class="tag">全組一起完成</span><h2>把烹飪教室整理好</h2><div id="tasks"></div>
+<p id="count" role="status"></p>
+<div class="card"><h3>帶到第八週</h3>確認照片與影片能開啟，保留一個現場發現。下次再比較「原先想法、現場發現、如何修正」。今天不必剪片或另做簡報。第八週教材準備中。</div></section>
+<p class="small" id="privacy">教師預覽・未登入、未繳交。時程、組別與勾選只保存在本機瀏覽器。共用設備離開前請清除本頁紀錄，第五週草稿請回原頁管理。</p>
+<div class="actions"><button class="btn alt" id="clear">清除本頁紀錄</button><a class="btn" href="#start">回到手冊目錄 ↑</a><a href="../index.html#journey">回課程首頁</a></div><p role="status" id="msg"></p>
+</main><script src="week06-07.js"></script></body></html>
