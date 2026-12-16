@@ -58,7 +58,7 @@ function load(){
  $('source').textContent=(menu===published?'菜單待 MEGA 老闆確認。':'第五週本機試排，僅供參考。')+'選擇組別後，會切換分工、拍攝和清潔紀錄。';
  $('groups').replaceChildren();menu.forEach((n,i)=>{const b=el('button','第 '+(i+1)+' 組');b.className='btn';b.append(el('span',n||'待確認'));b.onclick=()=>{group=i;select();save()};$('groups').append(b)});time();select()
 }
-$('clear').onclick=()=>{if(!confirm('清除這台裝置第六、七週所有組別的勾選和時程設定？第五週資料會保留。'))return;
+$('clear').onclick=()=>{if(!confirm('清除這台裝置料理手冊中所有組別的勾選和時程設定？第五週資料會保留。'))return;
  try{localStorage.removeItem(key);state={};group=plan=0;load();$('msg').textContent='已清除本頁紀錄。'}catch{$('msg').textContent='清除失敗。'}}
 load();window.addEventListener('pageshow',e=>{if(e.persisted)load()});
 })();
