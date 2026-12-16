@@ -23,6 +23,21 @@ button{font:inherit}.radios label{cursor:pointer}.lesson-grid>*{min-width:0}.fie
 #cards small{color:var(--green)}#cards h3{font-size:20px}.panel .mini-card p{margin:4px 0}
 #menu summary{color:var(--green)}#menu .field{margin:8px 0}.lesson-main .dock{box-shadow:0 -8px 14px #fff6e8}
 @media(max-width:650px){.field .radios{gap:6px 12px}.panel iframe{min-height:200px}.panel .field select{font-size:16px}.lesson-main .panel{padding:14px}}
+#cinema .actions{gap:6px;margin:8px 0}
+#cinema .btn{font-size:16px;padding:8px 12px;min-height:44px}
+#cinema button:disabled{opacity:.6;cursor:default}
+#cinema #captions{white-space:pre-line;font-size:clamp(18px,2.1vw,26px);color:#153f37;line-height:1.45;min-height:3.7em;display:grid;align-items:center;margin-top:6px}
+#cinema #captions[hidden]{display:none}
+#cueList{max-height:16rem;overflow:auto;overscroll-behavior:contain}
+#cueList button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #ded8c8;padding:10px;color:#174f48;background:#fff;font:inherit;cursor:pointer;font-size:17px}
+#cueList button:hover,#cueList button:focus-visible,#cueList button[aria-current]{background:#fff0ce}
+body.projecting{overflow:hidden}
+#cinema.big{position:fixed;inset:0;z-index:9999;background:#fff6e8;padding:10px;overflow:auto}
+#cinema.big iframe{width:min(100%,112vh);max-height:calc(100dvh - 235px);margin:auto}
+#cinema.big .actions{justify-content:center}
+#cinema.big #project{position:sticky;top:0}
+#cinema.big #captions{background:#173e39;color:white}
+@media(max-height:520px){#cinema.big iframe{min-height:160px;max-height:52dvh;width:92dvh;max-width:100%}#cinema.big{padding:4px}}
 </style></head><body><nav class="top"><div class="wrap"><span class="brand"><img class="brand-art" src="../lumi.webp" alt="" width="29" height="29">行旅文史・基隆高中</span><div class="lesson-nav"><a class="back" href="../index.html">← 行旅文史首頁</a><a class="back" href="../../index.html">歷史平台</a></div></div></nav><header class="lesson-hero"><div class="wrap"><div><span class="eyebrow">115學年度第二學期・教師預覽</span><h1>第5週｜舌尖上的歷史<br>飲食文化探究</h1><p>第二循環・餐桌上的爪哇・社會實踐・100 分鐘</p></div><img src="../lumi.webp" alt="小旅 Lumi"></div></header><main class="wrap lesson-main">
 <div class="notice"><strong>教師預覽｜試填用</strong>　資料只在這台裝置的瀏覽器手動儲存。未登入、未正式繳交，也不會同步到其他組員的裝置。請勿填寫學生或受訪者個資。</div>
 
@@ -44,13 +59,30 @@ button{font:inherit}.radios label{cursor:pointer}.lesson-grid>*{min-width:0}.fie
 <section class="panel" id="watch"><span class="tag">個人自學・觀影 10 分鐘＋WSQ 15 分鐘</span><h2>② 食物也會旅行</h2>
 <h3>《印尼美食畫布與隱藏的閩南根源》</h3>
 <p>為什麼相隔千里的臺灣與印尼，會出現彼此熟悉的味道？留意名稱、食材、做法和影片提出的解釋，先記關鍵詞。</p>
-<iframe id="video" src="https://www.youtube.com/embed/HbaLFDgBSVQ?playsinline=1" loading="lazy" title="印尼美食畫布與隱藏的閩南根源" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<div class="small" id="captions">繁體中文同步字幕準備中，目前請觀看原片。</div>
+<div id="cinema">
+<iframe id="video" title="印尼美食畫布與隱藏的閩南根源" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/HbaLFDgBSVQ?playsinline=1&amp;enablejsapi=1"></iframe>
+<div id="captions" lang="zh-Hant">選取本機 SRT 後，字幕會跟著影片播放。</div>
+<div class="actions">
+<button class="btn" type="button" id="openSrt">載入字幕（SRT）</button>
+<button class="btn alt" type="button" id="project" aria-pressed="false">投影模式</button>
+<button class="btn alt" type="button" id="ccToggle" disabled>隱藏字幕</button>
+<button class="btn alt" type="button" id="ccFont">字級・一般</button>
+<button class="btn alt" type="button" id="again" disabled>重播本句</button>
+</div>
+<div class="small" role="status" id="ccStatus">字幕僅在此頁讀取，不會上傳。重新開啟時請再選檔。</div>
+<details id="sync"><summary>校準時間與逐句回看</summary>
+<p class="small">請選 YouTube 試對版（UTF-8）。字幕比聲音晚出現就按「提早」，反之按「延後」。手機請使用投影模式，YouTube 全螢幕不會顯示網頁字幕。</p>
+<div class="actions"><button type="button" class="btn alt" id="earlier">提早 0.5 秒</button><b id="delay" aria-live="polite">0.0 秒</b><button type="button" class="btn alt" id="later">延後 0.5 秒</button><button type="button" class="btn alt" id="zero">歸零</button><button type="button" class="btn danger" id="unload" disabled>移除字幕</button></div>
+<div id="cueList" aria-label="字幕索引">載入字幕後可點選句子回看。</div></details>
+</div>
+
 <p class="small">Indonesia Culture and Migrant Workers・8 分 41 秒　<a target="_blank" rel="noopener" href="https://youtu.be/HbaLFDgBSVQ">無法播放？另開 YouTube 原片 ↗</a></p>
-<h3>我的 WSQ 學習單</h3><p>用自己的話簡答，不限字數。可以不同意影片的解釋。</p>
-<div class="field"><label for="w">W｜哪個細節讓你想到熟悉的食物？</label><small id="wTip">描述一個名稱、食材或做法。若沒有熟悉的例子，寫下最陌生的細節。</small><textarea rows="2" id="w" aria-describedby="wTip"></textarea></div>
-<div class="field"><label for="s">S｜影片怎麼解釋印尼飲食和閩南文化的關係？</label><small id="sTip">舉一個例子，分開寫出影片的說法和你對人口移動的理解。</small><textarea rows="2" id="s" aria-describedby="sTip"></textarea></div>
-<div class="field"><label for="q">Q｜你還想查證什麼？</label><small id="qTip">帶著這個問題和組員討論。</small><textarea rows="2" id="q" aria-describedby="qTip"></textarea></div>
+<details><summary>小旅的觀影筆記｜挑一段回看</summary>
+<p class="small">時間為約略位置。點選後回到影片，首次觀看請按播放。下列是影片提出的線索，歷史關係仍需查證。</p>
+<div class="actions" id="chapters"><button type="button" class="btn alt" data-time="195">3:15　聽名字｜米粉、粿條、潤餅</button><button type="button" class="btn alt" data-time="270">4:30　看食材｜豆腐與天貝</button><button type="button" class="btn alt" data-time="305">5:05　換食材｜飲食習慣</button><button type="button" class="btn alt" data-time="354">5:54　辨推論｜Bacang 與 Lemper</button><button type="button" class="btn alt" data-time="444">7:24　看流通｜Indomie</button></div></details><h3>我的 WSQ 學習單</h3><p>用自己的話簡答，不限字數。可以不同意影片的解釋。</p>
+<div class="field"><label for="w">W｜哪個細節讓你想到熟悉的食物？</label><small id="wTip">從 Bihun、Kwetiau、Lumpia 的發音，或豆腐與天貝的外觀，選一個細節，描述你觀察到的相似或差異。也可自選例子。</small><textarea rows="2" id="w" aria-describedby="wTip"></textarea></div>
+<div class="field"><label for="s">S｜影片怎麼解釋印尼飲食和閩南文化的關係？</label><small id="sTip">選一個片中例子，先寫影片怎麼解釋人口移動與飲食的關係，再寫你認為哪些做法被保留或改變了。</small><textarea rows="2" id="s" aria-describedby="sTip"></textarea></div>
+<div class="field"><label for="q">Q｜你還想查證什麼？</label><small id="qTip">挑一個你想查證的說法，提出一個問題。例如，怎麼判斷兩種包葉糯米料理有沒有傳承關係？</small><textarea rows="2" id="q" aria-describedby="qTip"></textarea></div>
 </section></form>
 <section class="panel" id="dish"><span class="tag">組內共學・10 分鐘</span><h2>③ 一組一道菜，一道菜一個問題</h2>
 <p>沿用走讀小組，推派一人在同一台裝置記錄小組共識。每人保留自己的規劃與 WSQ。下方可單獨匯出小組紀錄。</p>
@@ -70,7 +102,7 @@ button{font:inherit}.radios label{cursor:pointer}.lesson-grid>*{min-width:0}.fie
 <details><summary>提示一・從餐桌找線索</summary>名稱、食材、做法、吃的場合，哪一項讓你想起在基隆看到的東西？</details>
 <details><summary>提示二・回想歷史</summary>想一想人、商品和技術怎麼跨海移動。這和你學過的哪段歷史有關？</details>
 <details><summary>提示三・選一個方向就好</summary>人口移動、海洋貿易、哥倫布大交換、香料貿易、宗教習慣、料理在地化。找不到關聯時，先比較具體做法。</details>
-<details><summary>提示四・怎樣才算證據？</summary>兩道菜看起來像，足以證明誰先傳給誰嗎？找有時間、地點或人物記載的資料，再看看有沒有其他解釋。</details></div></div>
+<details><summary>提示四・怎樣才算證據？</summary>兩道菜看起來像，足以證明誰先傳給誰嗎？用影片的 Bacang 和 Lemper 試試看。先分清楚「都用葉子包糯米」與「一種由另一種演變而來」。若要支持後者，還需哪些有年代、地點或交流紀錄的資料？</details></div></div>
 </form></section>
 <form id="research" autocomplete="off">
 <section class="panel" id="check"><span class="tag">第二節・組內共學 20 分鐘</span><h2>④ 和小旅 Lumi 查證一個說法</h2>
@@ -106,4 +138,5 @@ button{font:inherit}.radios label{cursor:pointer}.lesson-grid>*{min-width:0}.fie
 <h3>本機草稿</h3><p class="small">按「儲存草稿」後，同一瀏覽器重開會還原。文字檔只供留存，無法匯入。小組檔不含個人規劃與 WSQ。共用設備離開前請清除草稿。</p>
 <div class="actions"><button class="btn" id="personal">匯出個人紀錄</button><button class="btn alt" id="shared">匯出小組紀錄</button><button class="btn danger" id="clear">清除本週草稿</button><a href="#plan">回到規劃單</a></div></section>
 <div class="dock"><span role="status" id="status">本機試填・未繳交</span><button class="btn" id="save">儲存草稿</button></div></main>
-<script src="week05.js"></script></body></html>
+<input type="file" id="srtFile" accept=".srt" hidden><script src="week05-captions.js"></script><script src="week05.js"></script></body></html>
+
