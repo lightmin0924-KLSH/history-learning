@@ -23,7 +23,7 @@ button{font:inherit}.radios label{cursor:pointer}.lesson-grid>*{min-width:0}.fie
 #cards small{color:var(--green)}#cards h3{font-size:20px}.panel .mini-card p{margin:4px 0}
 #menu summary{color:var(--green)}#menu .field{margin:8px 0}.lesson-main .dock{box-shadow:0 -8px 14px #fff6e8}
 @media(max-width:650px){.field .radios{gap:6px 12px}.panel iframe{min-height:200px}.panel .field select{font-size:16px}.lesson-main .panel{padding:14px}}
-#cinema .actions{gap:6px;margin:8px 0}
+#remember[hidden]{display:none}#ccMode{margin-top:6px}#cinema .actions{gap:6px;margin:8px 0}
 #cinema .btn{font-size:16px;padding:8px 12px;min-height:44px}
 #cinema button:disabled{opacity:.6;cursor:default}
 #cinema #captions{white-space:pre-line;font-size:clamp(18px,2.1vw,26px);color:#153f37;line-height:1.45;min-height:3.7em;display:grid;align-items:center;margin-top:6px}
@@ -61,18 +61,19 @@ body.projecting{overflow:hidden}
 <p>為什麼相隔千里的臺灣與印尼，會出現彼此熟悉的味道？留意名稱、食材、做法和影片提出的解釋，先記關鍵詞。</p>
 <div id="cinema">
 <iframe id="video" title="印尼美食畫布與隱藏的閩南根源" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/HbaLFDgBSVQ?playsinline=1&amp;enablejsapi=1"></iframe>
-<div id="captions" lang="zh-Hant">選取本機 SRT 後，字幕會跟著影片播放。</div>
+<b id="ccMode" class="tag">教學重點字幕・非逐字稿</b><div id="captions" lang="zh-Hant">印尼的餐桌上，藏著哪些熟悉的味道？</div>
 <div class="actions">
-<button class="btn" type="button" id="openSrt">載入字幕（SRT）</button>
+<button class="btn" type="button" id="openSrt">改用本機逐字稿（SRT）</button>
 <button class="btn alt" type="button" id="project" aria-pressed="false">投影模式</button>
-<button class="btn alt" type="button" id="ccToggle" disabled>隱藏字幕</button>
+<button class="btn alt" type="button" id="ccToggle">隱藏字幕</button>
 <button class="btn alt" type="button" id="ccFont">字級・一般</button>
 <button class="btn alt" type="button" id="again" disabled>重播本句</button>
 </div>
-<div class="small" role="status" id="ccStatus">字幕僅在此頁讀取，不會上傳。重新開啟時請再選檔。</div>
-<details id="sync"><summary>校準時間與逐句回看</summary>
+<div class="small" role="status" id="ccStatus">教學重點字幕會自動顯示。請在網頁內播放或使用投影模式。</div>
+<button type="button" class="btn alt" id="remember" hidden>記住本機字幕</button>
+<details id="sync"><summary>校準時間、逐句回看與清除本機字幕</summary>
 <p class="small">請選 YouTube 試對版（UTF-8）。字幕比聲音晚出現就按「提早」，反之按「延後」。手機請使用投影模式，YouTube 全螢幕不會顯示網頁字幕。</p>
-<div class="actions"><button type="button" class="btn alt" id="earlier">提早 0.5 秒</button><b id="delay" aria-live="polite">0.0 秒</b><button type="button" class="btn alt" id="later">延後 0.5 秒</button><button type="button" class="btn alt" id="zero">歸零</button><button type="button" class="btn danger" id="unload" disabled>移除字幕</button></div>
+<div class="actions"><button type="button" class="btn alt" id="earlier">提早 0.5 秒</button><b id="delay" aria-live="polite">0.0 秒</b><button type="button" class="btn alt" id="later">延後 0.5 秒</button><button type="button" class="btn alt" id="zero">歸零</button><button type="button" class="btn danger" id="unload" disabled>回到教學重點並清除本機字幕</button></div>
 <div id="cueList" aria-label="字幕索引">載入字幕後可點選句子回看。</div></details>
 </div>
 
@@ -138,5 +139,5 @@ body.projecting{overflow:hidden}
 <h3>本機草稿</h3><p class="small">按「儲存草稿」後，同一瀏覽器重開會還原。文字檔只供留存，無法匯入。小組檔不含個人規劃與 WSQ。共用設備離開前請清除草稿。</p>
 <div class="actions"><button class="btn" id="personal">匯出個人紀錄</button><button class="btn alt" id="shared">匯出小組紀錄</button><button class="btn danger" id="clear">清除本週草稿</button><a href="#plan">回到規劃單</a></div></section>
 <div class="dock"><span role="status" id="status">本機試填・未繳交</span><button class="btn" id="save">儲存草稿</button></div></main>
-<input type="file" id="srtFile" accept=".srt" hidden><script src="week05-captions.js"></script><script src="week05.js"></script></body></html>
+<input type="file" id="srtFile" accept=".srt" hidden><script src="week05-captions.js?v=5-02"></script><script src="week05.js"></script></body></html>
 
