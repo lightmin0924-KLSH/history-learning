@@ -8,12 +8,23 @@
 
 .lumi-chat-preview{background:#fffefb;border:1px solid #a9c9c1;border-radius:12px;padding:12px;margin:0 0 16px;min-width:0}.lumi-chat-head{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;justify-content:space-between;color:var(--green)}.lumi-chat-status{font-size:14px;font-weight:700;background:#fff0ce;border:1px solid #ead3a4;color:#665023;border-radius:999px;padding:3px 10px;white-space:nowrap}.lumi-chat-mode{font-size:14px;color:#53655f;margin:6px 0 10px!important}.lumi-chat-welcome{background:#e1f1eb;color:#244e46;border-radius:10px 10px 10px 3px;padding:10px 12px;font-size:17px;line-height:1.65}.lumi-chat-note{margin:10px 0!important}.lumi-chat-compose{display:flex;align-items:stretch;gap:8px}.lumi-chat-compose textarea{flex:1;min-width:0;width:100%;font:inherit;font-size:15px;line-height:1.5;border:1px solid #b9c9c0;border-radius:9px;background:#f3f5f2;color:#53655f;padding:8px;resize:none;opacity:1;cursor:not-allowed}.lumi-chat-compose .lumi-send:disabled{flex:none;background:#e5e9e5;border-color:#c6d0c9;color:#59645e;opacity:1;cursor:not-allowed}.lumi-backup-heading{font-size:18px;color:var(--green);margin:6px 0 4px}.lumi-chat-compose textarea::placeholder{color:#63716a;opacity:1}@media(max-width:410px){.lumi-chat-preview{clear:both;padding:10px}.lumi-chat-compose{flex-wrap:wrap}.lumi-chat-compose textarea{flex-basis:100%}.lumi-chat-compose .lumi-send{margin-left:auto}.lumi-chat-welcome{font-size:16px}}@media print{.lumi-chat-compose{display:none}}
 .song-sample img{width:32%;aspect-ratio:1;object-fit:contain;align-self:flex-start}.song-versions{display:grid;gap:10px;margin:12px 0}.song-versions>div{background:#fffefb;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.song-versions a{margin-top:5px}.song-prompt-example{background:#fff6e8;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}.song-prompt-example>summary{padding:4px 0;display:block;min-height:0;cursor:pointer}.song-prompt-example>summary:after{content:" ＋"}.song-prompt-example[open]>summary:after{content:" －"}.song-prompt{background:#fffefb;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:15px;line-height:1.65;overflow-wrap:anywhere;font-family:system-ui,sans-serif}@media(max-width:650px){.song-sample img{width:100%;max-width:320px;margin:0 auto 12px;aspect-ratio:1}}
+#c-reader{background:#123f40;color:white;border-radius:16px;overflow:hidden;margin:16px auto 6px;max-width:760px;display:flex;flex-direction:column}
+.c-bar{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 12px;flex:none;font-size:16px}
+.c-bar button,.c-bar select{border:0;border-radius:10px;background:#fff6e8;color:#164942;font:inherit;font-weight:bold;min-height:44px;padding:6px 12px;cursor:pointer;width:auto;margin:0}
+.c-bar select{min-width:0;flex:1;max-width:310px}.c-bar label{color:white;margin:0}.c-bar button{flex:none}.c-bar button:disabled{opacity:.47;cursor:default}
+#c-next{background:#f2b544;color:#263730}.c-bar :focus-visible{outline:3px solid #78bdb5;outline-offset:2px}
+.c-stage{height:clamp(360px,72vh,920px);min-height:0;background:#0c2e33;display:grid;place-items:center;grid-template-rows:minmax(0,1fr)}
+#c-img{display:block;width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}
+#c-reader:fullscreen,#c-reader.c-wide{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;margin:0;z-index:2147483646;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
+#c-reader:fullscreen .c-stage,#c-reader.c-wide .c-stage{flex:1;height:auto}
+.c-case{background:#fffaf2;padding:12px;border:1px solid #c2d6ce;border-radius:12px;margin:10px 0}.c-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.c-pair figure{margin:0;text-align:center;font-weight:bold;color:#176b63}.c-pair figure:first-child{color:#97462e}.c-pair img{width:100%;max-width:360px;display:block;margin:6px auto;border-radius:8px}
+@media(max-width:540px){.c-pair{grid-template-columns:100%}.c-bar{padding:6px;font-size:15px}.c-bar button,.c-bar select{padding:4px 7px}.c-stage{height:min(132vw,70dvh)}}
 </style></head>
 <body>
 <nav class="top" aria-label="平台導覽"><div class="wrap"><span class="brand"><img class="brand-art" src="../lumi.webp" alt="" width="29" height="29">行旅文史・基隆高中</span><div class="lesson-nav"><a class="back" href="../index.html">← 行旅文史首頁</a><a class="back" href="week07.html">第7週</a><a class="back" href="../../index.html">歷史平台</a></div></div></nav>
 <header class="lesson-hero w8-hero"><div class="wrap"><div><span class="eyebrow">115學年度第二學期・教師預覽</span><h1>第8週｜AI跨文化專題創作工坊</h1><p>第二循環｜創作與實踐・100分鐘<br>從真實經驗出發，把你的發現變成作品。</p></div><img src="../lumi.webp" alt="基中百年校慶版小旅 Lumi"></div></header>
 <main class="wrap lesson-main" id="start">
-<p class="notice"><strong>教師預覽：</strong>八種專題已列出初版操作指引、小旅提示詞、站內對話介面預覽及完成標準；內嵌小旅尚未串接，請先使用複製提示詞功能。A已完成教師試作與雙版本示範，B提供《雨港人生》互動遊戲，C～G示範作品準備中，H沿用第五週影片。學生端帳號、權限與工具尚待實測。本站草稿只存在本機，不算正式繳交。外部工具另依各平台規則處理資料。</p>
+<p class="notice"><strong>教師預覽：</strong>八種專題已列出初版操作指引、小旅提示詞、站內對話介面預覽及完成標準；內嵌小旅尚未串接，請先使用複製提示詞功能。A已完成教師試作與雙版本示範，B提供《雨港人生》互動遊戲，C提供《鏡頭之外的我》漫畫與修訂對照，D～G示範作品準備中，H沿用第五週影片。學生端帳號、權限與工具尚待實測。本站草稿只存在本機，不算正式繳交。外部工具另依各平台規則處理資料。</p>
 <nav class="outline" aria-label="本週內容"><a href="#teacher">教師備課</a><a href="#journey">學生任務</a><a href="#choices">八選一</a><a href="#workcard">我的創作工作卡</a><a href="#finish">進度檢核</a></nav>
 <details class="panel" id="teacher"><summary>教師備課｜兩節課怎麼安排？</summary>
 <h2>共同示範＋分流自學＋個別指導</h2><p>以第五週《舌尖上的歷史》V3.3 的生成、查證及人工修正為示範；節選約2～3分鐘，不重做第五週 WSQ。讓學生先思考，再依自己的專題選用工具。</p>
@@ -28,7 +39,7 @@
 <p class="check-note">先思考，再使用 AI。不得提供姓名、座號、學號或未經同意的訪談與影像。可以使用公開資料或已授權的真實學習素材；不能捏造田野資料、假裝AI生成是真實紀錄。</p><p class="small">歷史解釋依專題性質適度結合既有臺灣史、東亞史與世界史，不強行建立歷史因果。主題以跨文化理解為核心，不限國家或地區。</p></section>
 <section class="panel" id="choices"><h2>八種專題創作方向</h2><p>選擇一張專題卡，展開示範、操作教學、站內小旅對話介面預覽、目前可用的專屬提示詞及第九週完成標準。</p><div class="project-grid"><a class="project-tile" style="--tile:#fff0ce" href="#project-a"><div class="tile-head"><span class="project-letter">A</span><h3>跨文化主題曲</h3></div><p class="tile-tool">Suno</p><p>以自己的文字和音樂傳達一項跨文化學習發現。</p><span class="tile-status ready">已提供教師示範<span aria-hidden="true"> →</span></span></a>
 <a class="project-tile" style="--tile:#e1f1eb" href="#project-b"><div class="tile-head"><span class="project-letter">B</span><h3>移工人生選擇題</h3></div><p class="tile-tool">Padlet Arcade（Wildcard）</p><p>用真實資料設計角色、情境、選擇及不同結果。</p><span class="tile-status ready">已提供教師示範<span aria-hidden="true"> →</span></span></a>
-<a class="project-tile" style="--tile:#fbe0d5" href="#project-c"><div class="tile-head"><span class="project-letter">C</span><h3>雨港生命故事</h3></div><p class="tile-tool">NotebookLM 漫畫</p><p>將文化故事或田野觀察轉化為有依據的圖像敘事。</p><span class="tile-status ">示範作品準備中<span aria-hidden="true"> →</span></span></a>
+<a class="project-tile" style="--tile:#fbe0d5" href="#project-c"><div class="tile-head"><span class="project-letter">C</span><h3>雨港生命故事</h3></div><p class="tile-tool">NotebookLM 漫畫</p><p>將文化故事或田野觀察轉化為有依據的圖像敘事。</p><span class="tile-status ready">已提供教師示範<span aria-hidden="true"> →</span></span></a>
 <a class="project-tile" style="--tile:#e7efd9" href="#project-d"><div class="tile-head"><span class="project-letter">D</span><h3>舌尖上的歷史</h3></div><p class="tile-tool">NotebookLM、Canva</p><p>從餐桌出發，探究食材、人口移動與文化交流。</p><span class="tile-status ">示範作品準備中<span aria-hidden="true"> →</span></span></a>
 <a class="project-tile" style="--tile:#ddeff3" href="#project-e"><div class="tile-head"><span class="project-letter">E</span><h3>多語文化走讀</h3></div><p class="tile-tool">Google My Maps、生成式 AI</p><p>將基隆走讀或其他文化據點整理成可分享的導覽。</p><span class="tile-status ">示範作品準備中<span aria-hidden="true"> →</span></span></a>
 <a class="project-tile" style="--tile:#fff0ce" href="#project-f"><div class="tile-head"><span class="project-letter">F</span><h3>聆聽不同文化的聲音</h3></div><p class="tile-tool">NotebookLM 語音摘要</p><p>用資料有據的聲音節目，讓聽眾理解跨文化議題。</p><span class="tile-status ">示範作品準備中<span aria-hidden="true"> →</span></span></a>
@@ -78,18 +89,31 @@
 <div class="actions"><button class="btn pick-project" data-project="B" type="button">選擇 B 專題・記錄我的構想</button><a class="btn alt" href="#choices">回八種專題</a></div>
 </div></details>
 <details class="panel project-detail" id="project-c">
-<summary><span class="project-letter" style="background:#fbe0d5">C</span><span class="summary-title"><strong>雨港生命故事</strong><span class="small">NotebookLM 漫畫｜漫畫／圖文小誌</span></span><span class="summary-state">示範作品準備中</span></summary>
+<summary><span class="project-letter" style="background:#fbe0d5">C</span><span class="summary-title"><strong>雨港生命故事</strong><span class="small">NotebookLM 漫畫｜漫畫／圖文小誌</span></span><span class="summary-state">已提供教師示範</span></summary>
 <div class="project-body">
 <h3>教師示範作品</h3>
-<div class="sample pending-sample"><img src="../icon-projects.webp" alt="" loading="lazy" width="76" height="95"><div><strong>示範作品準備中</strong><p class="small">將在教師試作與授權確認後補上；目前已可閱讀初版操作指引。</p></div></div>
+<div class="c-intro"><strong>《鏡頭之外的我》</strong>　　三支手機，三段人生，同一座島嶼
+<p>伊達拍下煙火，妮妮拍下海，小翠在基隆的廚房開直播。三個人拿起手機時，想讓誰看見什麼？</p>
+<p class="small">教師示範共 12 頁。你的作品可以是 4～6 格漫畫或相當篇幅的圖文小誌。人物經歷取材自報導，AI 繪製的外貌與場景僅供示意。</p></div>
+<section id="c-reader" aria-label="鏡頭之外的我漫畫閱讀器" tabindex="0">
+<div class="c-bar"><label for="c-page">跳頁</label><select id="c-page"><option value="1">1｜封面</option><option value="2">2｜伊達與煙火</option><option value="3">3｜清晨五點</option><option value="4">4｜兩種鏡頭</option><option value="5">5｜妮妮與海</option><option value="6">6｜鏡頭前的準備</option><option value="7">7｜我很好</option><option value="8">8｜深夜的月台</option><option value="9">9｜基隆的小翠</option><option value="10">10｜晚上九點</option><option value="11">11｜互助網絡</option><option value="12">12｜提問與出處</option></select><button type="button" id="c-full">全螢幕</button></div>
+<div class="c-stage"><img id="c-img" src="w08-comic/1.webp" alt="封面，三位主角與臺北、新豐、基隆的風景" loading="lazy"></div>
+<div class="c-bar"><button type="button" id="c-prev" disabled>上一頁</button><span aria-live="polite" id="c-count">1 / 12</span><button type="button" id="c-next">下一頁</button></div>
+</section>
+<p class="small">可用左右方向鍵翻頁。想看清楚小字，可<a href="w08-comic/1.webp" id="c-zoom" target="_blank" rel="noopener">另開本頁大圖 ↗</a>。</p>
+<h3>AI 畫了什麼？回到原文找證據</h3>
+<p>先看初稿，再對照修訂版。哪個細節讓你以為自己知道了報導沒說的事？</p>
+<details class="c-case"><summary>第 6 頁｜妮妮的家人是誰？</summary><div class="c-pair"><figure><figcaption>AI 初稿・待查證</figcaption><a href="w08-comic/106.webp" target="_blank" rel="noopener"><img loading="lazy" src="w08-comic/106.webp" alt="初稿畫出長輩和孩子，另開大圖"></a></figure><figure><figcaption>修訂版</figcaption><a href="w08-comic/6.webp" target="_blank" rel="noopener"><img loading="lazy" src="w08-comic/6.webp" alt="修訂版以燈光和訊號表現遠方的聯繫，另開大圖"></a></figure></div><p>報導提到妮妮想讓家人安心，沒有交代家中有哪些人。用燈光表現距離，仍能說出她想傳達的心意。</p></details><details class="c-case"><summary>第 1 頁｜「近九成」指的是誰？</summary><div class="c-pair"><figure><figcaption>AI 初稿・待查證</figcaption><a href="w08-comic/101.webp" target="_blank" rel="noopener"><img loading="lazy" src="w08-comic/101.webp" alt="初稿將印尼籍看護與休假比例接在一起，另開大圖"></a></figure><figure><figcaption>修訂版</figcaption><a href="w08-comic/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="w08-comic/1.webp" alt="修訂版改由三人的直播經驗提問，另開大圖"></a></figure></div><p>原報導引用的休假數據談的是外籍看護工。初稿容易讓人誤讀為只在說印尼籍看護。引用數字前，先找調查年份和對象。</p></details><details class="c-case"><summary>第 5 頁｜哪一年來臺已滿十二年？</summary><div class="c-pair"><figure><figcaption>AI 初稿・待查證</figcaption><a href="w08-comic/105.webp" target="_blank" rel="noopener"><img loading="lazy" src="w08-comic/105.webp" alt="初稿把年資放在 2015 年的場景，另開大圖"></a></figure><figure><figcaption>修訂版</figcaption><a href="w08-comic/5.webp" target="_blank" rel="noopener"><img loading="lazy" src="w08-comic/5.webp" alt="修訂版用旁白分開工作經歷，另開大圖"></a></figure></div><p>2015 年是新豐工廠的回憶，來臺十二年是 2020 年報導中的描述。改寫她的話時，拿掉引號，讓讀者知道這是旁白。</p></details>
+<p class="small">核對來源　<a href="https://sdgs.udn.com/sdgs/story/120965/4370321" target="_blank" rel="noopener">江婉琦〈外勞怎麼都在直播？〉（2020）</a> · <a href="https://sdgs.udn.com/sdgs/story/120965/4379806" target="_blank" rel="noopener">報導後記</a> · <a href="https://www.cna.com.tw/culture/article/20230212w003" target="_blank" rel="noopener">中央社專訪（2023）</a></p>
 <h3>AI 工具操作教學</h3><div class="actions tool-links"><a class="btn alt" href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">前往 NotebookLM ↗</a><a class="btn alt" href="https://support.google.com/gemininotebook/answer/19048732" target="_blank" rel="noopener noreferrer">漫畫官方操作說明 ↗</a><a class="btn alt" href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">備用 Canva ↗</a></div>
-<ol><li>選擇有文化意義的故事或田野觀察，移除個資；先規劃故事節點與分鏡。</li><li>匯入有權使用的來源到 NotebookLM，於工作室選擇漫畫（Comic），設定畫風、語言及格式。</li><li>檢查生成畫面、文字、人物與故事事實；利用修訂功能調整必要頁面，或用 Canva 整理。</li><li>下載漫畫或圖文小誌，標示 AI 圖像及資料來源。</li></ol>
+<ol><li>先寫出你想讓讀者理解的一件事。從教師核可且有權使用的來源，核對人物、時間、地點與原話。避免輸入個資及未經同意的訪談或影像。</li><li>自己畫出分鏡草稿，每格列出畫面、旁白和依據。標出哪些是受訪者原話，哪些是你的詮釋或虛構情節。</li><li>在 NotebookLM 建立筆記本並加入來源。開啟「工作室」→「漫畫」，選取來源，填入已核對的分鏡。教師試作使用水彩、中文（繁體）、直向、長篇。你的設定可依故事調整。</li><li>先看預估用量，再按「立即生成」。逐頁查對文字與圖像，按「修改」，點選各頁縮圖，分別寫下要更動與保留的部分。核對「待變更項目」與用量，再按「生成修訂版漫畫」。</li><li>下載後再檢查頁序、字句和人物是否一致，列出資料來源與 AI 生成說明。留下一例修改前後的差異及理由，供成果展分享。</li></ol>
+<p class="small">第八週先完成初稿或開始生成即可。額度不足時，先保留分鏡與提示詞，無須自費。</p>
 <p class="check-note small"><strong>使用及查證提醒：</strong>漫畫功能與使用資格須用學生帳號確認；若未開放，可用 Canva、自繪或其他教師核准的圖像工具。未經同意不重現受訪者可辨識面貌或對話。</p>
 <h3>請小旅協助我創作</h3>
-<div class="ai-box"><img src="../lumi.webp" alt="小旅 Lumi" loading="lazy"><div><section class="lumi-chat-preview" data-lumi-project="C" aria-label="小旅站內對話介面預覽｜雨港生命故事"><div class="lumi-chat-head"><strong>小旅 Lumi｜站內對話</strong><span class="lumi-chat-status">準備中</span></div><p class="lumi-chat-mode">專題 C｜雨港生命故事</p><div class="lumi-chat-welcome">我會先聽你的構想，一次問一個問題。等你回答後，再一起整理專屬生成指令。</div><p class="small lumi-chat-note" id="lumi-note-C">此為內嵌對話介面預覽，尚未串接 AI 服務。待學校帳號取得並確認技術、權限與安全後，才會啟用；目前不會傳送、儲存或生成訊息。</p><div class="lumi-chat-compose"><textarea rows="2" disabled aria-describedby="lumi-note-C" aria-label="小旅訊息輸入（尚未開放）" placeholder="內嵌式對話尚未開放"></textarea><button type="button" class="btn lumi-send" disabled aria-describedby="lumi-note-C">傳送</button></div></section><h4 class="lumi-backup-heading">目前可用｜複製提示詞</h4><p class="small">複製本專題的指令至教師核准的外部 AI 對話平台。外部平台（含因材網）僅作為替代方案；不用等待站內對話開放才能創作。</p><label class="small" for="short-C">學科任務短指令（教師核准的平台）</label><textarea id="short-C" class="prompt-output" rows="5" readonly>請當行旅文史小旅專題教練，先問我的想法，一次一問，每次原則200字內，等我回覆。區分事實與推論、提醒資料查證和隱私、不代寫或虛構資料。 專題：雨港生命故事。逐步確認探究問題、受眾、真實來源、作品設計與查證方式；我確認後才整理適用於NotebookLM 漫畫的生成指令，不替我決定內容。</textarea><div class="actions"><button type="button" class="btn" data-copy="short-C">複製小旅短指令</button><span class="small">142 字</span></div><details class="full-prompt"><summary>完整角色提示詞（支援長指令的平台）</summary><label class="sr-only" for="full-C">完整角色提示詞</label><textarea id="full-C" class="prompt-output" rows="9" readonly>你是行旅文史的專屬學伴小旅 Lumi，也是我的高中歷史與公民專題創作教練。使用臺灣繁體中文與臺灣慣用語。一次只問一個主要問題，每次原則200字以內，等我回答後再追問。先聽我的想法與真實證據，再提供提示；不代寫完整專題、不虛構資料、不把未證實的推論當事實。提醒移除個資及未經同意的影音、遵守授權，區分實訪、公開資料、個人觀點與AI生成。完成討論後，才根據我已確認的內容協助整理專用生成指令，讓我自己複製到指定工具；遇到未知資料標明待查。生成後請引導我查證與修正，保留採納／修正／拒絕的理由。
+<div class="ai-box"><img src="../lumi.webp" alt="小旅 Lumi" loading="lazy"><div><section class="lumi-chat-preview" data-lumi-project="C" aria-label="小旅站內對話介面預覽｜雨港生命故事"><div class="lumi-chat-head"><strong>小旅 Lumi｜站內對話</strong><span class="lumi-chat-status">準備中</span></div><p class="lumi-chat-mode">專題 C｜雨港生命故事</p><div class="lumi-chat-welcome">我會先聽你的構想，一次問一個問題。等你回答後，再一起整理專屬生成指令。</div><p class="small lumi-chat-note" id="lumi-note-C">此為內嵌對話介面預覽，尚未串接 AI 服務。待學校帳號取得並確認技術、權限與安全後，才會啟用；目前不會傳送、儲存或生成訊息。</p><div class="lumi-chat-compose"><textarea rows="2" disabled aria-describedby="lumi-note-C" aria-label="小旅訊息輸入（尚未開放）" placeholder="內嵌式對話尚未開放"></textarea><button type="button" class="btn lumi-send" disabled aria-describedby="lumi-note-C">傳送</button></div></section><h4 class="lumi-backup-heading">目前可用｜複製提示詞</h4><p class="small">複製本專題的指令至教師核准的外部 AI 對話平台。外部平台（含因材網）僅作為替代方案；不用等待站內對話開放才能創作。</p><label class="small" for="short-C">學科任務短指令（教師核准的平台）</label><textarea id="short-C" class="prompt-output" rows="5" readonly>請當行旅文史小旅專題教練，先問我的想法，一次一問，每次原則200字內，等我回覆。區分事實與推論、提醒資料查證和隱私、不代寫或虛構資料。 專題：雨港生命故事。逐步確認受眾、故事來源、人物時序與分鏡，追問畫面依據；我確認後才整理適用於NotebookLM 漫畫的生成指令，不替我決定內容。</textarea><div class="actions"><button type="button" class="btn" data-copy="short-C">複製小旅短指令</button><span class="small">142 字</span></div><details class="full-prompt"><summary>完整角色提示詞（支援長指令的平台）</summary><label class="sr-only" for="full-C">完整角色提示詞</label><textarea id="full-C" class="prompt-output" rows="9" readonly>你是行旅文史的專屬學伴小旅 Lumi，也是我的高中歷史與公民專題創作教練。使用臺灣繁體中文與臺灣慣用語。一次只問一個主要問題，每次原則200字以內，等我回答後再追問。先聽我的想法與真實證據，再提供提示；不代寫完整專題、不虛構資料、不把未證實的推論當事實。提醒移除個資及未經同意的影音、遵守授權，區分實訪、公開資料、個人觀點與AI生成。完成討論後，才根據我已確認的內容協助整理專用生成指令，讓我自己複製到指定工具；遇到未知資料標明待查。生成後請引導我查證與修正，保留採納／修正／拒絕的理由。
 
 本次專題：雨港生命故事｜NotebookLM 漫畫。
-先請學生分享故事的真實依據、希望傳達的觀點與讀者，再逐格規劃學生自己的故事發展、角色、場景、畫風及文字。最後整理可貼入 NotebookLM 漫畫生成的指令；將虛構與事實分開，禁止捏造受訪者言論、避免族群刻板印象。</textarea><div class="actions"><button type="button" class="btn alt" data-copy="full-C">複製完整提示詞</button></div></details><p class="status-live" data-copy-result aria-live="polite"></p></div></div>
+先請學生分享故事的真實依據、希望傳達的觀點與讀者，再逐格規劃學生自己的故事發展、角色、場景、畫風及文字。每次只檢視一格，追問人物、年代、引語和圖像細節的依據。資料沒有交代的部分，先問我能否改用象徵畫面。等我確認分鏡後才整理生成指令。試作後，引導我說明要改哪一頁、理由及哪些細節要保留。將虛構與事實分開，禁止捏造受訪者言論、避免族群刻板印象。</textarea><div class="actions"><button type="button" class="btn alt" data-copy="full-C">複製完整提示詞</button></div></details><p class="status-live" data-copy-result aria-live="polite"></p></div></div>
 <h3>第9週成果完成標準</h3><ul><li>4～6格漫畫或相當篇幅的圖文小誌（頁數依工具調整）。</li><li>故事依據、創作意圖與 AI 標示。</li><li>重要修改及查證紀錄。</li></ul>
 <div class="actions"><button class="btn pick-project" data-project="C" type="button">選擇 C 專題・記錄我的構想</button><a class="btn alt" href="#choices">回八種專題</a></div>
 </div></details>
@@ -198,6 +222,31 @@
 const key="travel-history-week08-workcard-v1";
 const ids=["project","topic","question","evidence","revision"];
 const $=id=>document.getElementById(id);
+const reader=$("c-reader"),picker=$("c-page"),full=$("c-full");
+const desc=["三位主角與臺北、新豐、基隆的風景","伊達和同鄉直播臺北跨年煙火","跨年後伊達清晨五點起床工作","伊達比較雇主家中的監視器與手機的自由","2015 年妮妮從新豐工廠宿舍拍下海景","妮妮整理儀容，想讓家人放心","阿公過世，妮妮回覆作者「我很好」","隔天妮妮在臺北車站月台直播，說 Aku sendiri，我一個人","小翠在基隆的廚房準備直播","小翠每週一、三晚上九點分享勞資訊息","煙火、海景與訊息呈現自由、思念與互助","看見一個人低頭滑手機時，還有什麼是我們沒有看見的？末頁附來源及 AI 插畫說明。"];
+function turnComic(n){
+if(n<1||n>12)return;
+picker.value=n;
+$("c-img").src=$("c-zoom").href="w08-comic/"+n+".webp";
+$("c-img").alt=desc[n-1];$("c-count").textContent=n+" / 12";
+$("c-prev").disabled=n===1;$("c-next").disabled=n===12;
+}
+picker.onchange=()=>turnComic(+picker.value);
+$("c-prev").onclick=()=>turnComic(+picker.value-1);
+$("c-next").onclick=()=>turnComic(+picker.value+1);
+function updateFull(){full.textContent=document.fullscreenElement===reader||reader.classList.contains("c-wide")?"退出全螢幕":"全螢幕"}
+function wide(on){reader.classList.toggle("c-wide",on);document.body.style.overflow=on?"hidden":"";updateFull();full.focus()}
+full.onclick=async()=>{
+if(document.fullscreenElement===reader){await document.exitFullscreen();return}
+if(reader.classList.contains("c-wide"))return wide(false);
+try{await reader.requestFullscreen()}catch{wide(true)}
+};
+document.addEventListener("fullscreenchange",updateFull);
+reader.addEventListener("keydown",e=>{
+if(e.key==="Escape"&&reader.classList.contains("c-wide"))wide(false);
+if(e.target!==picker&&["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();turnComic(+picker.value+(e.key==="ArrowLeft"?-1:1))}
+});
+
 const checks=[...document.querySelectorAll(".check")];
 const status=$("record-status");
 function tell(msg){status.textContent=msg;}
