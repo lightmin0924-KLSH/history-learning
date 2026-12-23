@@ -43,16 +43,40 @@
 .g-demo .g-review{padding:10px 14px;border-left:4px solid #f2b544;background:#fffaf1}
 @media(max-width:600px){.g-demo .sample{display:block}.g-demo .sample>img{float:right;width:55px;margin:0 0 5px 6px}.g-demo .sample strong{font-size:18px;text-wrap:balance}.g-demo .g-question,.g-demo .g-answer{margin:9px 0;padding:12px}#project-g .g-demo summary{padding:10px}.g-demo details>div{padding:5px 10px 12px}}
 </style>
+<style>
+#project-h .h-show{line-height:1.75;overflow-wrap:anywhere}
+.h-show h4{font-size:1.12em;color:#175f58;margin:1em 0 .4em}
+.h-show p{margin:.5em 0}
+.h-show .h-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.h-show .h-clip{font:inherit;padding:14px 16px;color:#184f49;background:#fff9ed;border:2px solid #d4dfd6;border-radius:14px;text-align:left;cursor:pointer}
+.h-show .h-clip:hover,.h-show .h-clip[aria-pressed=true]{border-color:#176b63;background:#e1f1eb}
+.h-clip b,.h-clip span{display:block}
+.h-clip b{font-size:1.08em}.h-clip span{font-size:.92em}.h-clip .h-time{font-variant-numeric:tabular-nums;font-weight:700;color:#854122}
+.h-show video{display:block;width:100%;max-height:65vh;aspect-ratio:16/9;object-fit:contain;background:#122d30;border-radius:12px}
+#h-screen[hidden],#h-retry[hidden],#h-progress[hidden]{display:none}
+#h-screen{scroll-margin-top:72px}
+.h-show progress{width:100%;accent-color:#176b63}
+.h-show details{border:1px solid #bfd4cb;background:#fff;border-radius:12px;margin:10px 0}
+#project-h .h-show summary{display:flex;justify-content:space-between;flex-wrap:nowrap;min-height:48px;font-size:1em;padding:12px 15px;line-height:1.55}
+.h-show summary::-webkit-details-marker{display:none}
+.h-show summary:after{content:'＋';flex:none}.h-show details[open]>summary:after{content:'－'}
+.h-show details[open]>summary{background:#e1f1eb;border-radius:12px 12px 0 0}
+.h-show details>div{padding:6px 14px 12px}
+.h-show .h-note{border-left:4px solid #e97a5d;border-radius:4px 12px 12px 4px;padding:10px 14px;background:#fff4e2}
+.h-show a:not(.btn){color:#176b63;text-decoration:underline}
+.h-show li{margin:.5em 0}.h-show ol{padding-left:1.45em}
+@media(max-width:620px){.h-show .h-cards{grid-template-columns:1fr;gap:8px}.h-show .h-clip{padding:10px 12px}#project-h .h-show summary{padding:10px}.h-show details>div{padding:4px 10px 10px}}
+</style>
 </head>
 <body>
 <nav class="top" aria-label="平台導覽"><div class="wrap"><span class="brand"><img class="brand-art" src="../lumi.webp" alt="" width="29" height="29">行旅文史・基隆高中</span><div class="lesson-nav"><a class="back" href="../index.html">← 行旅文史首頁</a><a class="back" href="week07.html">第7週</a><a class="back" href="../../index.html">歷史平台</a></div></div></nav>
 <header class="lesson-hero w8-hero"><div class="wrap"><div><span class="eyebrow">115學年度第二學期・教師預覽</span><h1>第8週｜AI跨文化專題創作工坊</h1><p>第二循環｜創作與實踐・100分鐘<br>從真實經驗出發，把你的發現變成作品。</p></div><img src="../lumi.webp" alt="基中百年校慶版小旅 Lumi"></div></header>
 <main class="wrap lesson-main" id="start">
-<p class="notice"><strong>教師預覽：</strong>八種專題已列出初版操作指引、小旅提示詞、站內對話介面預覽及完成標準；內嵌小旅尚未串接，請先使用複製提示詞功能。A已完成教師試作與雙版本示範，B提供《雨港人生》互動遊戲，C提供《鏡頭之外的我》漫畫與修訂對照，D提供仁當資訊圖與雙語菜單，E提供《雨港裡的南洋日常》互動地圖與三站雙語導覽，F提供《兩間廚房，兩種人生》Podcast 與查證歷程，G提供《雨港裡的南洋日常》AI 導覽問答與查證紀錄，H沿用第五週影片。學生端帳號、權限與工具尚待實測。本站草稿只存在本機，不算正式繳交。外部工具另依各平台規則處理資料。</p>
+<p class="notice"><strong>教師預覽：</strong>八種專題已列出初版操作指引、小旅提示詞、站內對話介面預覽及完成標準；內嵌小旅尚未串接，請先使用複製提示詞功能。A已完成教師試作與雙版本示範，B提供《雨港人生》互動遊戲，C提供《鏡頭之外的我》漫畫與修訂對照，D提供仁當資訊圖與雙語菜單，E提供《雨港裡的南洋日常》互動地圖與三站雙語導覽，F提供《兩間廚房，兩種人生》Podcast 與查證歷程，G提供《雨港裡的南洋日常》AI 導覽問答與查證紀錄，H提供第五週影片兩段精選、查證對照與製作指引。學生端帳號、權限與工具尚待實測。本站草稿只存在本機，不算正式繳交。外部工具另依各平台規則處理資料。</p>
 <nav class="outline" aria-label="本週內容"><a href="#teacher">教師備課</a><a href="#journey">學生任務</a><a href="#choices">八選一</a><a href="#workcard">我的創作工作卡</a><a href="#finish">進度檢核</a></nav>
 <details class="panel" id="teacher"><summary>教師備課｜兩節課怎麼安排？</summary>
-<h2>共同示範＋分流自學＋個別指導</h2><p>以第五週《舌尖上的歷史》V3.3 的生成、查證及人工修正為示範；節選約2～3分鐘，不重做第五週 WSQ。讓學生先思考，再依自己的專題選用工具。</p>
-<div class="actions"><a class="btn" href="week05.html#watch">教師示範：第五週 V3.3 影片</a><a class="btn alt" href="week07.html#reflect">回看第二循環反思</a></div>
+<h2>共同示範＋分流自學＋個別指導</h2><p>以第五週《舌尖上的歷史》V3.3 的生成、查證及人工修正為示範；兩段節選合計約 3 分 19 秒，不重做第五週 WSQ。讓學生先思考，再依自己的專題選用工具。</p>
+<div class="actions"><a class="btn" href="#project-h">觀看 V3.3 兩段精選</a><a class="btn alt" href="week07.html#reflect">回看第二循環反思</a></div>
 <div class="lesson-table-wrap"><table class="lesson-table"><caption class="sr-only">第八週課程安排</caption><thead><tr><th scope="col">時間</th><th scope="col">活動</th><th scope="col">四學</th></tr></thead><tbody>
 <tr><td>第一節 5 分</td><td>回顧前七週成果</td><td>教師導學</td></tr><tr><td>10 分</td><td>八種專題介紹、第五週影片示範</td><td>教師導學</td></tr><tr><td>10 分</td><td>選定專題及核心問題</td><td>學生自學／組內共學</td></tr><tr><td>10 分</td><td>共同練習來源、提示詞、生成與查證</td><td>教師導學</td></tr><tr><td>15 分</td><td>分流閱讀操作教材、第一次生成</td><td>學生自學／組內共學</td></tr><tr><td>第二節 25 分</td><td>專題創作、查證、教師個別指導</td><td>學生自學／組內共學</td></tr><tr><td>10 分</td><td>初稿互看與同儕回饋</td><td>組間互學</td></tr><tr><td>10 分</td><td>依回饋修正作品</td><td>學生自學／組內共學</td></tr><tr><td>5 分</td><td>儲存初稿、檢核進度及下週準備</td><td>教師導學</td></tr></tbody></table></div>
 <p class="small"><strong>課前檢核：</strong>以學生實際帳號確認功能、年齡、授權、用量及分享權限；禁止為取得功能而更改年齡或繞過管理限制。參考各專題的替代工具。正式分組方式及評量依教師公告，尚未定案。</p>
@@ -68,7 +92,7 @@
 <a class="project-tile" style="--tile:#ddeff3" href="#project-e"><div class="tile-head"><span class="project-letter">E</span><h3>多語文化走讀</h3></div><p class="tile-tool">Google My Maps、生成式 AI</p><p>將基隆走讀或其他文化據點整理成可分享的導覽。</p><span class="tile-status ready">地圖與三站雙語導覽<span aria-hidden="true"> →</span></span></a>
 <a class="project-tile" style="--tile:#fff0ce" href="#project-f"><div class="tile-head"><span class="project-letter">F</span><h3>聆聽不同文化的聲音</h3></div><p class="tile-tool">NotebookLM 語音摘要</p><p>用資料有據的聲音節目，讓聽眾理解跨文化議題。</p><span class="tile-status ready">收聽 Podcast 與查證歷程<span aria-hidden="true"> →</span></span></a>
 <a class="project-tile" style="--tile:#e1f1eb" href="#project-g"><div class="tile-head"><span class="project-letter">G</span><h3>AI文化導覽員</h3></div><p class="tile-tool">NotebookLM 知識庫</p><p>設計專屬導覽規則，測試能否從可靠來源回答問題。</p><span class="tile-status ready">教師示範｜實際問答與查證<span aria-hidden="true"> →</span></span></a>
-<a class="project-tile" style="--tile:#fbe0d5" href="#project-h"><div class="tile-head"><span class="project-letter">H</span><h3>AI跨文化知識型影片</h3></div><p class="tile-tool">NotebookLM 影片摘要</p><p>像第五週教師示範一樣，從資料、生成到查證修正。</p><span class="tile-status ready">已有教師示範<span aria-hidden="true"> →</span></span></a></div><p class="small">以 NotebookLM 為共同示範核心，其餘工具依專題分流使用。工具可替換，作品品質重在內容、證據、文化尊重與修正，不以工具難度計分。</p></section>
+<a class="project-tile" style="--tile:#fbe0d5" href="#project-h"><div class="tile-head"><span class="project-letter">H</span><h3>AI跨文化知識型影片</h3></div><p class="tile-tool">NotebookLM 影片摘要</p><p>像第五週教師示範一樣，從資料、生成到查證修正。</p><span class="tile-status ready">兩段精選與查證示範<span aria-hidden="true"> →</span></span></a></div><p class="small">以 NotebookLM 為共同示範核心，其餘工具依專題分流使用。工具可替換，作品品質重在內容、證據、文化尊重與修正，不以工具難度計分。</p></section>
 <details class="panel project-detail" id="project-a">
 <summary><span class="project-letter" style="background:#fff0ce">A</span><span class="summary-title"><strong>跨文化主題曲</strong><span class="small">Suno｜原創跨文化歌曲</span></span><span class="summary-state">已提供教師示範</span></summary>
 <div class="project-body">
@@ -345,13 +369,62 @@
 <div class="actions"><button class="btn pick-project" data-project="G" type="button">選擇 G 專題・記錄我的構想</button><a class="btn alt" href="#choices">回八種專題</a></div>
 </div></details>
 <details class="panel project-detail" id="project-h">
-<summary><span class="project-letter" style="background:#fbe0d5">H</span><span class="summary-title"><strong>AI跨文化知識型影片</strong><span class="small">NotebookLM 影片摘要｜跨文化知識型影片</span></span><span class="summary-state">已有教師示範</span></summary>
+<summary><span class="project-letter" style="background:#fbe0d5">H</span><span class="summary-title"><strong>AI跨文化知識型影片</strong><span class="small">NotebookLM 影片摘要｜跨文化知識型影片</span></span><span class="summary-state">兩段精選與查證示範</span></summary>
 <div class="project-body">
 <h3>教師示範作品</h3>
-<div class="sample ready-sample"><img src="w05-cover.jpg" alt="舌尖上的歷史影片封面" loading="lazy" width="320" height="180"><div><strong>《舌尖上的歷史》V3.3</strong><p class="small">第五週既有影片・8分21秒。運用 NotebookLM 旁白、人工分鏡、字幕及查證修正，作為本週創作流程示範。連回原教材播放，不需重新作答。</p><a class="btn" href="week05.html#watch">觀看已完成的示範影片 →</a></div></div>
-<h3>AI 工具操作教學</h3><div class="actions tool-links"><a class="btn alt" href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">前往 NotebookLM ↗</a><a class="btn alt" href="https://support.google.com/gemininotebook/answer/16454555?hl=zh-Hant" target="_blank" rel="noopener noreferrer">影片摘要官方操作說明 ↗</a></div>
-<ol><li>決定影片想傳達的探究問題及觀眾，整理可信、合法的資料。</li><li>建立 NotebookLM 筆記本，在工作室選擇影片摘要；設定臺灣繁體中文及內容方向。</li><li>第一節就開始生成；等待時整理自己的證據及展示重點。檢查旁白、圖像、歷史、文化資訊與發音。</li><li>修正來源與提示詞，必要時再生成。下載影片或教師核准之展示版本；保留生成與修正紀錄。</li></ol>
-<p class="check-note small"><strong>使用及查證提醒：</strong>影片生成可能超過30分鐘；工具的年齡、功能及分享限制須先確認。毋須比照教師 V3.3 進行額外配音、字幕或人工重製；影片未完成可保留初稿及後續計畫。</p>
+<section class="h-show" aria-label="舌尖上的歷史精選與製作示範">
+<div class="sample ready-sample"><img src="w05-cover.jpg" alt="舌尖上的歷史影片封面" loading="lazy" width="320" height="180"><div><strong>《舌尖上的歷史》V3.3｜食物也會旅行嗎？</strong><p>一張餅皮、一鍋仁當，能告訴我們哪些人口移動的故事？從熟悉的食物出發，看看影片如何提出問題，也試著找出旁白說得太肯定的地方。</p><p class="small">教師示範・8 分 21 秒・NotebookLM 旁白、AI 插畫、人工分鏡與繁體字幕</p></div></div>
+<h4>選一段看，留意旁白怎麼使用證據</h4>
+<p class="small">點選後載入第五週原片（約 33 MB），播到選段結尾會暫停。可重播或換段，不必重做 WSQ。</p>
+<div class="h-cards">
+<button type="button" class="h-clip" aria-controls="h-screen" aria-pressed="false" data-from="113.06" data-to="251.61"><span class="h-time">▶ 播放 01　01:53–04:11</span><b>潤餅與 Lumpia</b><span>名字和餡料相似，能證明傳播方向嗎？</span></button>
+<button type="button" class="h-clip" aria-controls="h-screen" aria-pressed="false" data-from="370.17" data-to="431.47"><span class="h-time">▶ 播放 02　06:10–07:11</span><b>仁當牛肉與遠行</b><span>人們帶它上路，就能知道當初為何發明它嗎？</span></button>
+</div>
+<div id="h-screen" hidden>
+<strong id="h-title"></strong>
+<video id="h-video" controls playsinline preload="metadata" poster="w05-cover.jpg" aria-labelledby="h-title">可改看第五週逐句字幕。</video>
+<progress id="h-progress" max="44" value="0" aria-label="原片載入進度"></progress>
+<p id="h-status" class="small" role="status"></p>
+<button type="button" id="h-retry" class="btn alt" hidden>重試載入</button>
+</div>
+<div class="actions"><a class="btn alt" href="week05.html#watch">回第五週看全片與逐句字幕 →</a><a class="btn alt" href="w05-v33.srt" download>下載原片字幕（SRT）</a></div>
+<h4>AI 查證與修正｜回到影片找一句話</h4>
+<div class="h-note"><strong>06:53 附近｜從旅糧推到發明，少了什麼證據？</strong>
+<p>原片旁白節錄「為何會發明這種料理方式的絕佳歷史解釋」。這裡把遠行的需求說得太確定了。</p>
+<p><strong>定稿後再查證</strong>　研究記載米南加保人曾攜帶仁當遠行。這能說明仁當的用途與傳播。要解釋發明動機，還需要早期做法、使用情境等史料。</p>
+<p><strong>建議改寫</strong>　「人們曾帶著仁當遠行，這道料理也隨著人口移動傳到其他地方。至於它最初為何出現，仍有不同解釋。」</p>
+<p class="small">此處保留原片與字幕，讓你對照修訂理由。下方可查閱兩篇研究。</p></div>
+<details><summary>01｜潤餅與春捲，如何保留推論的界線？</summary><div>
+<p><strong>先聽 03:55–04:11</strong>　影片從名稱、餡料和華人移動談起，最後特別提醒，相似的線索無法證明印尼 Lumpia 由臺灣潤餅直接傳入。</p>
+<p><strong>查證後保留</strong>　名稱相近可引出飲食交流的問題。若要畫出傳播路線，還須找哪些人在何時、何地帶入了哪些做法。今天的配料也不能直接當成早期配方。</p>
+<p><strong>換一個例子</strong>　豆腐和天貝都用黃豆，就能推定製作技術相同嗎？試著回到原片 04:11，比較製作過程。</p></div></details>
+<details><summary>02｜原始資料與延伸查證</summary><div>
+<p>影片以印尼觀光介紹帶出遠行故事。以下另列後續對讀的研究，方便分辨地方介紹、學者解釋與自己的推論。</p>
+<ul><li><a href="https://www.indonesia.travel/gb/en/travel-ideas/gastronomy/rendang-the-legendary-dish-from-west-sumatra" target="_blank" rel="noopener noreferrer">印尼觀光網站｜西蘇門答臘的仁當 ↗</a></li>
+<li><a href="https://doi.org/10.1016/j.jef.2017.10.005" target="_blank" rel="noopener noreferrer">Nurmufida 等人（2017）｜仁當與米南加保飲食 ↗</a>、<a href="https://doi.org/10.1186/s42779-020-00065-1" target="_blank" rel="noopener noreferrer">Rahman（2020）｜仁當的起源與發展 ↗</a>。比較兩篇文章如何討論旅糧、移居與料理起源。</li>
+<li><a href="https://e-journal.hamzanwadi.ac.id/index.php/fhs/article/view/33969" target="_blank" rel="noopener noreferrer">Handayani 與 Wijayati（2026）｜三寶壟春捲的普及 ↗</a>。關注不同族群如何接受這道食物，不能用來證明從臺灣直接傳入。</li></ul></div></details>
+<details><summary>03｜教師如何把探究問題做成 V3.3？</summary><div>
+<ol><li><strong>選問題</strong>　從高中生熟悉的潤餅出發，追問食物如何跟著人移動。</li>
+<li><strong>讀資料</strong>　整理料理名稱、做法、地方介紹與人口移動的線索，區分已知和待查。</li>
+<li><strong>產生初稿</strong>　以 NotebookLM 協助整理內容及旁白，找出需要配圖的段落。</li>
+<li><strong>回查原文</strong>　檢查地名、時間、因果與文化差異，例如潤餅的讀音能支持哪一種推論。</li>
+<li><strong>人工編修</strong>　安排分鏡、AI 插畫與字幕。剪輯時逐句對照旁白，確認圖中的食材、做法與文字相符。</li>
+<li><strong>定稿與再檢核</strong>　V3.3 加入第五週的章節與 WSQ。後續研究發現仁當的起源說法需要限縮，兩週都保留補充說明。</li></ol>
+<p class="small">這是教師製作過程的整理。只有明確標示為原片節錄的文字引自原片，改寫示例供比較。</p></div></details>
+<h3>學生操作指引｜用 NotebookLM 做一支知識型影片</h3>
+<p>建議成品 3～5 分鐘或適當節選。可直接使用查證後的影片摘要，無須另外剪輯、配音、繪圖、製作字幕或購買付費方案。第八週先做出初稿即可。</p>
+<div class="actions tool-links"><a class="btn alt" href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">前往 NotebookLM ↗</a><a class="btn alt" href="https://support.google.com/gemininotebook/answer/16454555?hl=zh-Hant" target="_blank" rel="noopener noreferrer">影片摘要官方操作說明 ↗</a></div>
+<ol><li><strong>先想再做。</strong>選一個觀眾和一個問題，先說出自己的初步解釋。準備教師核可、能合法使用的資料，記下作者、日期與支持你說法的段落。</li>
+<li><strong>建立筆記本。</strong>加入來源，檢查匯入的是全文或摘要。第一節就到「工作室」選「影片摘要」，依畫面可用選項設定繁體中文，填入下方修改過的提示詞，再產生影片。</li>
+<li><strong>等待時先查證。</strong>生成可能超過 30 分鐘。先挑一句最容易說錯的內容，找出支持它的證據。若帳號無法生成，可先保留分鏡、來源和提示詞，與老師討論展示方式。</li>
+<li><strong>播放並修正。</strong>聽人名與外語發音，對照原文檢查年代、因果與數字，再看畫面是否造成刻板印象。修正來源或提示詞，必要時重新生成，保留一例「原句 → 原文證據 → 修改理由 → 修正版」。</li>
+<li><strong>準備展示。</strong>下載影片或使用教師核准的展示方式，交代主題、來源、AI 協助項目與自己修改的部分。人物影像、錄音、AI 處理與公開展示須分別確認同意。</li></ol>
+<details><summary>可複製｜影片摘要提示詞範本</summary><div>
+<label for="h-template">先換掉【】內的文字，再貼到影片摘要的自訂欄位。</label>
+<textarea id="h-template" class="prompt-output" readonly rows="8">請以臺灣繁體中文，為【觀眾】規劃約 3～5 分鐘的知識型影片，探討【我的問題】。從【生活中的觀察】開場，聚焦【想比較的兩項線索】。只使用已選來源，說明哪些是記載、哪些是學者解釋，哪些仍待查證。請勿把外觀相似當成直接傳承，或把後來的用途當成最初發明的原因。優先使用【我已核對的證據】，資料不足時明說。畫面尊重文化差異，不捏造訪談或人物關係。結尾請觀眾思考【我想留下的問題】。</textarea>
+<div class="actions"><button class="btn alt" type="button" data-copy="h-template">複製影片提示詞</button></div>
+<p class="status-live" data-copy-result aria-live="polite"></p></div></details>
+</section>
 <h3>請小旅協助我創作</h3>
 <div class="ai-box"><img src="../lumi.webp" alt="小旅 Lumi" loading="lazy"><div><section class="lumi-chat-preview" data-lumi-project="H" aria-label="小旅站內對話介面預覽｜AI跨文化知識型影片"><div class="lumi-chat-head"><strong>小旅 Lumi｜站內對話</strong><span class="lumi-chat-status">準備中</span></div><p class="lumi-chat-mode">專題 H｜AI跨文化知識型影片</p><div class="lumi-chat-welcome">我會先聽你的構想，一次問一個問題。等你回答後，再一起整理專屬生成指令。</div><p class="small lumi-chat-note" id="lumi-note-H">此為內嵌對話介面預覽，尚未串接 AI 服務。待學校帳號取得並確認技術、權限與安全後，才會啟用；目前不會傳送、儲存或生成訊息。</p><div class="lumi-chat-compose"><textarea rows="2" disabled aria-describedby="lumi-note-H" aria-label="小旅訊息輸入（尚未開放）" placeholder="內嵌式對話尚未開放"></textarea><button type="button" class="btn lumi-send" disabled aria-describedby="lumi-note-H">傳送</button></div></section><h4 class="lumi-backup-heading">目前可用｜複製提示詞</h4><p class="small">複製本專題的指令至教師核准的外部 AI 對話平台。外部平台（含因材網）僅作為替代方案；不用等待站內對話開放才能創作。</p><label class="small" for="short-H">學科任務短指令（教師核准的平台）</label><textarea id="short-H" class="prompt-output" rows="5" readonly>請當行旅文史小旅專題教練，先問我的想法，一次一問，每次原則200字內，等我回覆。區分事實與推論、提醒資料查證和隱私、不代寫或虛構資料。 專題：AI跨文化知識型影片。逐步確認探究問題、受眾、真實來源、作品設計與查證方式；我確認後才整理適用於NotebookLM 影片摘要的生成指令，不替我決定內容。</textarea><div class="actions"><button type="button" class="btn" data-copy="short-H">複製小旅短指令</button><span class="small">148 字</span></div><details class="full-prompt"><summary>完整角色提示詞（支援長指令的平台）</summary><label class="sr-only" for="full-H">完整角色提示詞</label><textarea id="full-H" class="prompt-output" rows="9" readonly>你是行旅文史的專屬學伴小旅 Lumi，也是我的高中歷史與公民專題創作教練。使用臺灣繁體中文與臺灣慣用語。一次只問一個主要問題，每次原則200字以內，等我回答後再追問。先聽我的想法與真實證據，再提供提示；不代寫完整專題、不虛構資料、不把未證實的推論當事實。提醒移除個資及未經同意的影音、遵守授權，區分實訪、公開資料、個人觀點與AI生成。完成討論後，才根據我已確認的內容協助整理專用生成指令，讓我自己複製到指定工具；遇到未知資料標明待查。生成後請引導我查證與修正，保留採納／修正／拒絕的理由。
 
@@ -418,7 +491,7 @@ function data(){return {fields:Object.fromEntries(ids.map(id=>[id,$(id).value]))
 function save(){try{localStorage.setItem(key,JSON.stringify(data()));tell("第八週文字草稿及進度已儲存於此瀏覽器・未繳交");}catch(e){tell("此瀏覽器無法儲存草稿，請匯出文字工作卡。");}}
 function load(){try{const raw=localStorage.getItem(key);if(!raw)return;const d=JSON.parse(raw);for(const id of ids){if(typeof d.fields?.[id]==="string")$(id).value=d.fields[id];}checks.forEach((el,i)=>el.checked=d.checked?.[i]===true);tell("已載入此瀏覽器的第八週草稿，請確認是自己的內容。");}catch(e){tell("無法載入本機草稿，請手動填寫或匯出。");}}
 function exportText(){const d=data();const p=$("project").selectedOptions[0]?.textContent||"尚未選定";const body=["行旅文史｜第8週專題創作工作卡（本機草稿・未繳交）","專題："+p,"名稱："+d.fields.topic,"核心問題："+d.fields.question,"資料與證據："+d.fields.evidence,"AI協作、修正及下一步："+d.fields.revision,"進度檢核：",...checks.map((el,i)=>(d.checked[i]?"[完成] ":"[待完成] ")+el.nextElementSibling.textContent),"提醒：檢查個資、授權與來源後再依老師公告繳交。"].join("\n\n");const url=URL.createObjectURL(new Blob(["\ufeff",body],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="行旅文史_第8週專題創作工作卡.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);tell("已產生文字工作卡下載；本機匯出並非正式繳交。");}
-async function copy(btn){const area=$(btn.dataset.copy);const msg=btn.closest(".ai-box").querySelector("[data-copy-result]");try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(area.value);}else{area.focus();area.select();if(!document.execCommand("copy"))throw Error("copy failed");}msg.textContent="已複製，請貼到教師核准的 AI 對話平台；站內對話尚未開放。";}catch(e){area.focus();area.select();msg.textContent="無法自動複製，請長按或使用 Ctrl/Cmd+C 手動複製已選文字。";}}
+async function copy(btn){const area=$(btn.dataset.copy);const msg=btn.closest(".ai-box,.h-show").querySelector("[data-copy-result]");try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(area.value);}else{area.focus();area.select();if(!document.execCommand("copy"))throw Error("copy failed");}msg.textContent=area.id==="h-template"?"已複製，請先替換【】中的文字。":"已複製，請貼到教師核准的 AI 對話平台；站內對話尚未開放。";}catch(e){area.focus();area.select();msg.textContent="無法自動複製，請長按或使用 Ctrl/Cmd+C 手動複製已選文字。";}}
 function openTarget(){let hash=location.hash.slice(1);if(!hash)return;let el=$(hash);if(el?.tagName==="DETAILS"){if(hash==="f-transcript")$("project-f").open=true;el.open=true;if(hash==="f-transcript")el.scrollIntoView();}}
 document.querySelectorAll("[data-copy]").forEach(btn=>btn.addEventListener("click",()=>copy(btn)));
 document.querySelectorAll(".pick-project").forEach(btn=>btn.addEventListener("click",()=>{$("project").value=btn.dataset.project;tell("已選擇 "+btn.dataset.project+" 專題，請記錄構想；若需保留，按儲存。");location.hash="workcard";$("project").focus({preventScroll:true});}));
@@ -431,4 +504,100 @@ $("rain-game").appendChild(frame);this.hidden=true;this.style.display="none";fra
 checks.forEach(el=>el.addEventListener("change",progress));load();progress();openTarget();window.addEventListener("hashchange",openTarget);
 document.querySelectorAll(".project-tile").forEach(a=>a.addEventListener("click",()=>{const el=$(a.hash.slice(1));if(el)el.open=true;}));
 })();
-</script></body></html>
+</script><script>
+(()=> {
+ const $=id=>document.getElementById('h-'+id),v=$('video'),panel=document.getElementById('project-h');
+ const buttons=[...panel.querySelectorAll('.h-clip')];
+ let active=null,loading=false,loaded=false,stopTimer;
+ const message=s=>{$('status').textContent=s};
+ function start(){
+  if(!active||!panel.open||!loaded)return;
+  const selected=active;
+  v.currentTime=+active.dataset.from;
+  message('播放到選段結尾會暫停。');
+  v.play().catch(e=>{if(selected===active&&panel.open&&e.name!=='AbortError')message('已定位，請按影片的播放鍵。')});
+ }
+ function choose(btn){
+  active=btn;
+  v.pause();
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  $('screen').hidden=false;
+  $('title').textContent=btn.querySelector('b').textContent+' ｜ '+btn.querySelector('span').textContent.split('　').pop();
+  if(loaded)start();else loadVideo();
+  if($('screen').getBoundingClientRect().bottom>innerHeight)$('screen').scrollIntoView({block:'start'});
+ }
+ const parts=new Array(44), expected='f5bfab69fdff8bca3d6bc78f381c88c3da7a6e4a4898bc6dc1768a42b393ba3f';
+ async function loadVideo(){
+  if(loading||loaded)return;
+  loading=true;$('progress').hidden=false;$('retry').hidden=true;
+  const queue=Array.from(parts.keys()).filter(i=>!parts[i]);
+  let count=44-queue.length;
+  function progress(){
+   $('progress').value=count;
+   $('status').textContent='影片載入中 '+Math.floor(count/44*100)+'%';
+  }
+  progress();
+  async function worker(){
+   while(queue.length){
+    const i=queue.shift();
+    for(let attempt=0;attempt<3;attempt++){
+     try{
+      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+      try{
+       const r=await fetch('w05-media/part-'+String(i).padStart(2,'0'),{signal:controller.signal,cache:attempt?'reload':'default'});
+       if(!r.ok)throw Error();
+       const bytes=await r.arrayBuffer();
+       if(bytes.byteLength!==(i===43?349108:750000))throw Error();
+       parts[i]=bytes;count++;progress();break;
+      }finally{clearTimeout(timer)}
+     }catch{await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)))}
+    }
+   }
+  }
+  try{
+   await Promise.all(Array.from({length:5},worker));
+   if(count!==44)throw Error();
+   const file=new Blob(parts,{type:'video/mp4'});
+   if(window.crypto?.subtle){
+    const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+    if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!==expected){parts.fill(null);throw Error()}
+   }
+   const url=URL.createObjectURL(file);
+   parts.fill(null);loaded=true;
+
+   $('progress').hidden=true;
+   v.onloadedmetadata=start;
+   v.src=url;
+   message('影片已載入。');
+  }catch{
+   message('載入中斷，請重試或回第五週看逐句字幕。');
+   $('retry').hidden=false;
+  }finally{loading=false}
+ }
+ function checkEnd(){
+  clearTimeout(stopTimer);
+  if(!active||v.paused||v.seeking)return;
+  const remaining=Number(active.dataset.to)-v.currentTime;
+  if(remaining<=0.02){
+    v.pause();
+    message('選段結束。點選上方片段可重播或換段。');
+  }else if(v.playbackRate>0)stopTimer=setTimeout(checkEnd,Math.min(1000,remaining*1000/v.playbackRate));
+ }
+ v.addEventListener('play',()=>{
+  if(!active||!panel.open){v.pause();return}
+  if(v.currentTime>=+active.dataset.to-.02||v.currentTime<+active.dataset.from-.05)v.currentTime=+active.dataset.from;
+  message('播放到選段結尾會暫停。');
+ });
+ for(const event of ['timeupdate','playing','ratechange','seeked'])v.addEventListener(event,checkEnd);
+ v.addEventListener('seeking',()=>{
+  if(active&&v.currentTime<+active.dataset.from-.05)v.currentTime=+active.dataset.from;
+  if(active&&v.currentTime>+active.dataset.to+.15)v.currentTime=+active.dataset.to;
+ });
+ v.addEventListener('pause',()=>clearTimeout(stopTimer));
+ v.addEventListener('error',()=>{message('這台裝置無法播放，請回第五週查看逐句字幕。')});
+ buttons.forEach(b=>b.addEventListener('click',()=>choose(b)));
+ $('retry').onclick=()=>choose(active);
+ panel.addEventListener('toggle',()=>{if(!panel.open)v.pause()});
+})();
+</script>
+</body></html>
