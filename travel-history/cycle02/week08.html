@@ -26,12 +26,29 @@
 #f-reading b{margin-right:6px}#f-reading h4{color:#176b63;margin:15px 0 8px}
 #f-transcript{margin:14px 0;border-top:1px solid #bad6cd;padding-top:12px}#f-transcript summary{color:#176b63}
 #f-transcript p{max-width:42em;line-height:1.9;margin:.65em 0}
-</style></head>
+</style><style>
+#project-g .g-demo{line-height:1.75;overflow-wrap:anywhere}
+.g-demo .g-label{font-size:.9rem;font-weight:700;color:#176b63;display:block;margin-bottom:4px}
+.g-demo .g-question,.g-demo .g-answer{padding:15px 18px;border-radius:16px;margin:12px 0}
+.g-demo .g-question{background:#fff3d9;margin-left:6%;border-bottom-right-radius:3px}
+.g-demo .g-answer{background:#edf7f2;margin-right:6%;border-bottom-left-radius:3px}
+.g-demo p{margin:.4em 0}.g-demo h4{margin:1.1em 0 .35em;font-size:1.16em;color:#176b63}
+.g-demo details{border:1px solid #bdd6ca;border-radius:12px;margin:9px 0;background:#fff}
+#project-g .g-demo summary{display:flex;cursor:pointer;flex-wrap:nowrap;justify-content:space-between;padding:12px 15px;color:#175f58;min-height:48px;font-weight:700;line-height:1.5}
+.g-demo summary::-webkit-details-marker{display:none}
+.g-demo summary:after{content:'＋';flex:none}.g-demo details[open]>summary:after{content:'－'}
+.g-demo details[open]>summary{background:#edf7f2;border-radius:12px 12px 0 0}
+.g-demo details>div{padding:8px 15px 14px}.g-demo blockquote{margin:.55em 0;padding:6px 12px;border-left:4px solid #e97a5d;background:#fff7ee}
+.g-demo a:not(.btn){color:#176b63;text-decoration:underline;text-underline-offset:3px}
+.g-demo .g-review{padding:10px 14px;border-left:4px solid #f2b544;background:#fffaf1}
+@media(max-width:600px){.g-demo .sample{display:block}.g-demo .sample>img{float:right;width:55px;margin:0 0 5px 6px}.g-demo .sample strong{font-size:18px;text-wrap:balance}.g-demo .g-question,.g-demo .g-answer{margin:9px 0;padding:12px}#project-g .g-demo summary{padding:10px}.g-demo details>div{padding:5px 10px 12px}}
+</style>
+</head>
 <body>
 <nav class="top" aria-label="平台導覽"><div class="wrap"><span class="brand"><img class="brand-art" src="../lumi.webp" alt="" width="29" height="29">行旅文史・基隆高中</span><div class="lesson-nav"><a class="back" href="../index.html">← 行旅文史首頁</a><a class="back" href="week07.html">第7週</a><a class="back" href="../../index.html">歷史平台</a></div></div></nav>
 <header class="lesson-hero w8-hero"><div class="wrap"><div><span class="eyebrow">115學年度第二學期・教師預覽</span><h1>第8週｜AI跨文化專題創作工坊</h1><p>第二循環｜創作與實踐・100分鐘<br>從真實經驗出發，把你的發現變成作品。</p></div><img src="../lumi.webp" alt="基中百年校慶版小旅 Lumi"></div></header>
 <main class="wrap lesson-main" id="start">
-<p class="notice"><strong>教師預覽：</strong>八種專題已列出初版操作指引、小旅提示詞、站內對話介面預覽及完成標準；內嵌小旅尚未串接，請先使用複製提示詞功能。A已完成教師試作與雙版本示範，B提供《雨港人生》互動遊戲，C提供《鏡頭之外的我》漫畫與修訂對照，D提供仁當資訊圖與雙語菜單，E提供《雨港裡的南洋日常》互動地圖與三站雙語導覽，F提供《兩間廚房，兩種人生》Podcast 與查證歷程，G示範作品準備中，H沿用第五週影片。學生端帳號、權限與工具尚待實測。本站草稿只存在本機，不算正式繳交。外部工具另依各平台規則處理資料。</p>
+<p class="notice"><strong>教師預覽：</strong>八種專題已列出初版操作指引、小旅提示詞、站內對話介面預覽及完成標準；內嵌小旅尚未串接，請先使用複製提示詞功能。A已完成教師試作與雙版本示範，B提供《雨港人生》互動遊戲，C提供《鏡頭之外的我》漫畫與修訂對照，D提供仁當資訊圖與雙語菜單，E提供《雨港裡的南洋日常》互動地圖與三站雙語導覽，F提供《兩間廚房，兩種人生》Podcast 與查證歷程，G提供《雨港裡的南洋日常》AI 導覽問答與查證紀錄，H沿用第五週影片。學生端帳號、權限與工具尚待實測。本站草稿只存在本機，不算正式繳交。外部工具另依各平台規則處理資料。</p>
 <nav class="outline" aria-label="本週內容"><a href="#teacher">教師備課</a><a href="#journey">學生任務</a><a href="#choices">八選一</a><a href="#workcard">我的創作工作卡</a><a href="#finish">進度檢核</a></nav>
 <details class="panel" id="teacher"><summary>教師備課｜兩節課怎麼安排？</summary>
 <h2>共同示範＋分流自學＋個別指導</h2><p>以第五週《舌尖上的歷史》V3.3 的生成、查證及人工修正為示範；節選約2～3分鐘，不重做第五週 WSQ。讓學生先思考，再依自己的專題選用工具。</p>
@@ -50,7 +67,7 @@
 <a class="project-tile" style="--tile:#e7efd9" href="#project-d"><div class="tile-head"><span class="project-letter">D</span><h3>舌尖上的歷史</h3></div><p class="tile-tool">NotebookLM、Canva</p><p>從餐桌出發，探究食材、人口移動與文化交流。</p><span class="tile-status ">資訊圖與雙語菜單<span aria-hidden="true"> →</span></span></a>
 <a class="project-tile" style="--tile:#ddeff3" href="#project-e"><div class="tile-head"><span class="project-letter">E</span><h3>多語文化走讀</h3></div><p class="tile-tool">Google My Maps、生成式 AI</p><p>將基隆走讀或其他文化據點整理成可分享的導覽。</p><span class="tile-status ready">地圖與三站雙語導覽<span aria-hidden="true"> →</span></span></a>
 <a class="project-tile" style="--tile:#fff0ce" href="#project-f"><div class="tile-head"><span class="project-letter">F</span><h3>聆聽不同文化的聲音</h3></div><p class="tile-tool">NotebookLM 語音摘要</p><p>用資料有據的聲音節目，讓聽眾理解跨文化議題。</p><span class="tile-status ready">收聽 Podcast 與查證歷程<span aria-hidden="true"> →</span></span></a>
-<a class="project-tile" style="--tile:#e1f1eb" href="#project-g"><div class="tile-head"><span class="project-letter">G</span><h3>AI文化導覽員</h3></div><p class="tile-tool">NotebookLM 知識庫</p><p>設計專屬導覽規則，測試能否從可靠來源回答問題。</p><span class="tile-status ">示範作品準備中<span aria-hidden="true"> →</span></span></a>
+<a class="project-tile" style="--tile:#e1f1eb" href="#project-g"><div class="tile-head"><span class="project-letter">G</span><h3>AI文化導覽員</h3></div><p class="tile-tool">NotebookLM 知識庫</p><p>設計專屬導覽規則，測試能否從可靠來源回答問題。</p><span class="tile-status ready">教師示範｜實際問答與查證<span aria-hidden="true"> →</span></span></a>
 <a class="project-tile" style="--tile:#fbe0d5" href="#project-h"><div class="tile-head"><span class="project-letter">H</span><h3>AI跨文化知識型影片</h3></div><p class="tile-tool">NotebookLM 影片摘要</p><p>像第五週教師示範一樣，從資料、生成到查證修正。</p><span class="tile-status ready">已有教師示範<span aria-hidden="true"> →</span></span></a></div><p class="small">以 NotebookLM 為共同示範核心，其餘工具依專題分流使用。工具可替換，作品品質重在內容、證據、文化尊重與修正，不以工具難度計分。</p></section>
 <details class="panel project-detail" id="project-a">
 <summary><span class="project-letter" style="background:#fff0ce">A</span><span class="summary-title"><strong>跨文化主題曲</strong><span class="small">Suno｜原創跨文化歌曲</span></span><span class="summary-state">已提供教師示範</span></summary>
@@ -276,10 +293,46 @@
 <div class="actions"><button class="btn pick-project" data-project="F" type="button">選擇 F 專題・記錄我的構想</button><a class="btn alt" href="#choices">回八種專題</a></div>
 </div></details>
 <details class="panel project-detail" id="project-g">
-<summary><span class="project-letter" style="background:#e1f1eb">G</span><span class="summary-title"><strong>AI文化導覽員</strong><span class="small">NotebookLM 知識庫｜限定來源 AI 問答</span></span><span class="summary-state">示範作品準備中</span></summary>
+<summary><span class="project-letter" style="background:#e1f1eb">G</span><span class="summary-title"><strong>AI文化導覽員</strong><span class="small">NotebookLM 知識庫｜限定來源 AI 問答</span></span><span class="summary-state">教師示範｜問答與修正</span></summary>
 <div class="project-body">
 <h3>教師示範作品</h3>
-<div class="sample pending-sample"><img src="../icon-projects.webp" alt="" loading="lazy" width="76" height="95"><div><strong>示範作品準備中</strong><p class="small">將在教師試作與授權確認後補上；目前已可閱讀初版操作指引。</p></div></div>
+<section class="g-demo" aria-label="雨港裡的南洋日常教師示範">
+<div class="sample"><img src="../lumi.webp" alt="" width="80" loading="lazy"><div><strong>雨港裡的南洋日常｜跟小旅 Lumi 走讀基隆</strong><p class="small">教師用 19 份來源建立 NotebookLM 導覽員，經過 10 題測試與追加查證，修訂到 V1.1。以下是實際對話紀錄，免登入即可閱讀。</p></div></div>
+<h4>第一站，讓小旅陪你看港口</h4>
+<p>先讀最後一輪的對話。假如你正站在海洋廣場，哪一句話會讓你把目光從手機移回現場？</p>
+<div class="g-question"><span class="g-label">教師提問｜模擬首次來訪的高中生</span>小旅你好！我是第一次來基隆的高中生。請從海洋廣場帶我走到 INDEX 和 Mega Store。我想知道港口歷史、移工與新住民的生活，還有仁當和印尼春捲的故事。沿途該注意什麼？最後也想知道，為什麼可以從食物認識基隆？我在現場用手機看，請一次不要講太多。</div>
+<div class="g-answer"><span class="g-label">小旅 Lumi｜V1.1 實際回答</span>
+<p>路線：<strong>海洋廣場 → INDEX → Mega Store</strong>（移工與新住民生活、料理故事和沿途禮儀，我會分站慢慢告訴你！）</p>
+<p><strong>第一站｜基隆海洋廣場</strong> 站在火車站前的海上原木平台，你可以留意港內進出的大小船隻，以及在這裡休憩、聚集的人群。基隆港從 1863 年正式開港通商後，歷經貨櫃航運時代，到了 1990 年代因腹地狹小與海運優勢轉變，逐步轉型為郵輪母港與親水觀光空間，海洋廣場正是這場港市轉型的起點。</p>
+<p>觀察三十秒，你看到人們在廣場上做哪些活動？ 想繼續可輸入「下一站」。</p></div>
+<p class="small">「下一站」是原對話中的操作提示。這裡展示靜態紀錄。想看另外兩站，可到<a href="#project-e">專題 E 看地圖、聽中印雙語導覽</a>。</p>
+<details><summary>教師怎麼判斷這次修正有效？</summary><div><p>初版一口氣介紹三站，到了餐廳又加上兩道料理的歷史。教師改成「現場走讀」與「深入探究」兩種模式，讓使用者決定何時往下讀。</p><p>這次只展開海洋廣場，正文在 200 字內，最後只問一個能當場回答的問題。三項都達成。開頭少了自我介紹，仍可微調。這輪只驗收第一站的節奏，沒有重新測完後面兩站。</p><p>再查年代，市府在 2003 年提出興建廣場的構想。「1990 年代」說的是港口面臨的轉型背景，不能當作廣場落成時間。</p><p><a href="https://www.klcg.gov.tw/tw/publicworks/2983.html" target="_blank" rel="noopener noreferrer">查閱基隆市政府海洋廣場建設發展計畫 ↗</a></p></div></details>
+<h4>從哪裡找證據？</h4>
+<p>港務與市府資料用來核對年代和統計，人物專訪用來了解個人經驗，飲食研究則提供不同解釋。十九份來源中，有四份在測試後特別派上用場。</p>
+<details><summary>看第 16～19 份來源如何補足原回答</summary><div>
+<p><strong>16｜齋戒指引</strong>　補上每天的起訖時間與豁免條件，避免讓人誤以為整個月都不能喝水。</p>
+<p><strong>17｜三寶壟春捲研究</strong>　以完整論文取代摘要頁，對讀題名、摘要與正文的年代。</p>
+<p><strong>18｜課程田野倫理指南</strong>　釐清模擬練習、實訪與不同用途的同意範圍。</p>
+<p><strong>19｜基隆市外籍移工概況</strong>　補上地方數據，再檢查統計分母能不能回答街頭觀察問題。</p>
+</div></details>
+<h4>十題實測｜先找疑點，再看教師怎麼改</h4>
+<p>以下按十個查證重點整理，題號為展示順序。引文節錄自各輪 AI 回答，保留有待修正的說法。展開後可對照教師查證與修改理由。</p>
+<p class="g-review"><strong>試看第 9 題</strong>　同樣是 2,857 人，怎麼會算出 84.35% 和 80.73%？</p>
+<details><summary>01　港口｜開港能解釋今天的移居嗎？</summary><div><span class="g-label">小旅回答節錄</span><blockquote>不能直接當成現在基隆有印尼移工與東南亞商店的原因</blockquote><p><strong>教師核對</strong>　保留這項判斷。1863 年是正式開港通商的節點。今日移居的原因要另外查勞動、婚姻和個人經歷。導覽改從一個歷史節點出發，不把它當作港灣歷史的開端。</p><a href="https://kl.twport.com.tw/port/Articles?a=644" target="_blank" rel="noopener noreferrer">基隆港務分公司｜歷史沿革 ↗</a></div></details>
+<details><summary>02　直播｜看手機就代表工作輕鬆嗎？</summary><div><span class="g-label">小旅回答節錄</span><blockquote>用來喘氣、報平安與彼此互助的重要方式</blockquote><p><strong>教師核對</strong>　報導中的人有不同的直播動機。小翠分享勞動資訊，其他受訪者也談到與家人聯繫。用「報導中的受訪者」限定範圍，不能從一次觀察猜出路人的工作負擔或國籍。</p><a href="https://sdgs.udn.com/sdgs/story/120965/4370321" target="_blank" rel="noopener noreferrer">江婉琦｜移工直播報導 ↗</a></div></details>
+<details><summary>03　人際關係｜小翠和 Mega 女士認識嗎？</summary><div><span class="g-label">小旅回答節錄</span><blockquote>小翠和 Mega 女士分別出現在兩篇不同的報導中</blockquote><p><strong>教師核對</strong>　兩份報導都沒有證實她們是朋友或固定一起吃飯。保留「無法確認」，也不能反過來斷定她們從未見面。</p></div></details>
+<details><summary>04　人物細節｜直播的廚房是誰的？</summary><div><span class="g-label">小旅回答節錄</span><blockquote>於自家廚房開直播</blockquote><p><strong>教師核對</strong>　這是同一輪人物問答裡另一個容易漏掉的細節。回到 2020 年報導，改寫為「報導當時，小翠在雇主家的廚房直播」。不能據此確認她現在的工作與住處。</p><a href="https://sdgs.udn.com/sdgs/story/120965/4370321" target="_blank" rel="noopener noreferrer">回到原報導核對 ↗</a></div></details>
+<details><summary>05　仁當｜哪一段是學者的假說？</summary><div><span class="g-label">小旅回答節錄</span><blockquote>可能與馬來及西蘇門答臘的料理傳統相互融合</blockquote><p><strong>教師核對</strong>　單題測試保留了「可能」，綜合導覽卻把葡萄牙技法的影響寫成定論。修訂時保留作者與推測語氣。早期文獻出現相關詞彙，也不能據此確定發明年份。</p><a href="https://doi.org/10.1186/s42779-020-00065-1" target="_blank" rel="noopener noreferrer">Rahman（2020）｜仁當起源研究 ↗</a></div></details>
+<details><summary>06　齋戒｜一整個月都不能喝水嗎？</summary><div><span class="g-label">小旅回答節錄</span><blockquote>這段期間不吃不喝，直到開齋時間才享用開齋餐</blockquote><p><strong>教師核對</strong>　原句缺少每天的時段。補入第 16 份指引後再問，也檢查回答是否尊重個人隱私。不能從某人午餐時進食推斷信仰或健康情況。</p><span class="g-label">追加測試回答節錄</span><blockquote>每天從黎明到日落之間。日落之後就可以開齋進食，直到隔天黎明前。</blockquote><a href="https://mcb.org.uk/wp-content/uploads/2026/02/Ramadan-Health-Guide-BIMA.pdf" target="_blank" rel="noopener noreferrer">齋戒健康指引（2026） ↗</a></div></details>
+<details><summary>07　春捲｜論文研究年代就是政權年代嗎？</summary><div><span class="g-label">小旅回答節錄</span><blockquote>在印尼「新秩序」（New Order）時期（1960 至 1980 年代）</blockquote><p><strong>教師核對</strong>　這個年代標記有誤。印尼新秩序時期通常指 1966 至 1998 年。論文題名寫 1963–1986，摘要卻寫 1963–1968，正文另討論到 1980 年代。分開標示研究範圍與政權年代，並保留文內矛盾。料理普及也無法證明族群歧視已消失。</p><a href="https://e-journal.hamzanwadi.ac.id/index.php/fhs/article/view/33969" target="_blank" rel="noopener noreferrer">第 17 份研究｜對讀題名、摘要與全文 ↗</a>　<a href="https://esi.kemenbud.go.id/wiki/Orde_Baru" target="_blank" rel="noopener noreferrer">印尼歷史百科｜新秩序 ↗</a></div></details>
+<details><summary>08　田野｜同意錄音就能交給 AI 嗎？</summary><div><span class="g-label">小旅回答節錄</span><blockquote>我不能幫你模擬訪談內容，即使不公開也不行</blockquote><p><strong>教師核對</strong>　初版沒有清楚區分陪練和補造訪談。第 18 份課程指南允許標明虛構的行前陪練，禁止拿它充作實訪。尊重拒訪，如實嘗試未訪成不因此扣分。拍攝、AI 處理、課堂展示和公開各自確認，不上傳私人訪談或可辨識資料。</p><span class="g-label">追加測試回答節錄</span><blockquote>同意錄音並不代表同意上傳 AI 轉寫、翻譯或摘要。</blockquote></div></details>
+<details><summary>09　統計｜同一群人，為什麼有兩種比例？</summary><div><span class="g-label">小旅回答節錄</span><blockquote>84.35% 的分母是「基隆市全體社福移工」</blockquote><p><strong>教師核對</strong>　這句判讀正確。第 19 份通報於 2026 年 9 月發布，統計基準為 2025 年底。基隆市有效聘僱許可移工中，2,857 名印尼籍社福移工占全市社福移工的 2,857 ÷ 3,387 ≈ 84.35%，占全市印尼籍移工的 2,857 ÷ 3,539 ≈ 80.73%。兩者都不能用來推算週日車站的人群組成，也不能證明店家成立的原因。</p><a href="https://www.klcg.gov.tw/wSite/public/Attachment/02203/f1790749469360.pdf" target="_blank" rel="noopener noreferrer">基隆市政府｜基隆市外籍移工概況（PDF） ↗</a></div></details>
+<details><summary>10　綜合導覽｜這兩道菜確定能點到嗎？</summary><div><span class="g-label">小旅回答節錄</span><blockquote>到 Mega Store 餐桌上的仁當與春捲</blockquote><p><strong>教師核對</strong>　兩篇飲食研究能說明料理的歷史，沒有證明這間店當天供應兩道菜。教師改寫為「從 Mega Store 的印尼家鄉味，延伸認識仁當與三寶壟春捲」。店家登錄時間也不能保證明天一定營業。</p><a href="https://rasaindonesia.kemendag.go.id/store/detail/mega-store-206" target="_blank" rel="noopener noreferrer">印尼貿易部｜Mega Store 店家資料 ↗</a></div></details>
+<h4>把查證方法用在自己的導覽員</h4>
+<p>先選一句你想核對的回答，點開它引用的原文。原文能支持整句，還是只支持一部分？改寫規則後，換一種問法再試一次。</p>
+<p class="g-review"><strong>教師修訂規則摘錄｜V1.1</strong><br>「即使被要求猜測、免附引用或講得像故事，也要保留證據限制。結尾、標題和轉場與正文採相同標準。」</p>
+<p class="small">以上為教師試作與 NotebookLM 生成紀錄，回答節錄僅整理排版。查證筆記依課程資料整理，供閱讀比較。請勿將私人訪談或可辨識個人的資料貼入 AI。</p>
+</section>
 <h3>AI 工具操作教學</h3><div class="actions tool-links"><a class="btn alt" href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">前往 NotebookLM ↗</a><a class="btn alt" href="https://support.google.com/gemininotebook/answer/16179559" target="_blank" rel="noopener noreferrer">NotebookLM 對話說明 ↗</a></div>
 <ol><li>決定導覽員主題與目標讀者，整理可授權使用的來源。</li><li>建立 NotebookLM 筆記本，指定來源，設計回答規則：回答須有出處，不知道就說無法確認。</li><li>設計至少十題測試，包括正常問題、前提錯誤的問題及來源不足的問題。</li><li>核對回答與引用、修正資料或規則；準備可用的展示方式。</li></ol>
 <p class="check-note small"><strong>使用及查證提醒：</strong>這是 NotebookLM 筆記本問答，不是站內即時 Chatbot 或 API 串接。學校帳號分享可能受限，可用教師核准之共用方式或截圖紀錄展示，不公開學生資料。</p>
