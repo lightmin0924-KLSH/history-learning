@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b63">
+<title>第9週｜AI 跨文化專題成果展｜行旅文史</title>
+<link rel="stylesheet" href="../style.css?v=20261215-3">
+<link rel="stylesheet" href="../learning.css?v=1">
+<style>
+.lesson-main{overflow-wrap:anywhere}
+button,select,input{font:inherit;max-width:100%}
+summary{cursor:pointer;color:var(--green);font-weight:bold}
+.outline a,button,select{min-height:44px}
+.cols,.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cols>div,.guide a,.slots>div{border-radius:14px;background:#f0f7f3;padding:14px}
+.cols h3{margin-top:0}.guide a{text-decoration:none}.guide a:nth-child(4n+2),.guide a:nth-child(4n+3){background:var(--paper)}
+.guide span{display:block;font-size:17px;color:var(--ink)}
+.guide a:hover{box-shadow:inset 0 0 0 2px var(--green)}
+#timer{background:#113f3c;text-align:center;color:white;border:none;--accent:#bde8b2}
+#timer h2,#phase,#digits{color:var(--accent)}
+#digits{display:block;font:700 clamp(64px,15vw,160px)/1.1 system-ui;font-variant-numeric:tabular-nums}
+#phase{font-size:clamp(22px,3vw,36px);margin:8px 0}
+#timer:fullscreen{margin:0;border-radius:0;overflow:auto;align-content:center}
+#timer:fullscreen #digits{font-size:min(28vw,36vh)}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px auto}
+#timer .btn{background:white;color:#113f3c;border:0}
+#timer #toggle{background:var(--gold);color:#253632}
+#timer :focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+#meter{height:9px;background:#426963;border-radius:9px;overflow:hidden;max-width:620px;margin:14px auto}
+#meter div{height:100%;background:var(--accent)}
+.slots{display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr));margin:12px 0}
+.slots>div{text-align:center;padding:8px;font-size:16px}
+.slots button{display:block;width:100%;padding:6px;border:1px solid var(--green);border-radius:8px;background:white;color:var(--green);cursor:pointer}
+.slots [aria-current=true]{background:var(--green);color:white}
+.slots a{display:block;padding:6px}
+#screen{max-width:900px;margin:auto}
+#screen img,#screen video,#screen audio{max-width:100%;max-height:37vh}
+#screen audio{width:100%}
+@media(max-width:760px){.cols,.guide{grid-template-columns:1fr}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-hero img{width:64px}.lesson-hero h1{font-size:26px}.panel h2{font-size:23px}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="平台導覽"><div class="wrap"><span class="brand"><img class="brand-art" src="../lumi.webp" alt="" width="29" height="29">行旅文史・基隆高中</span><div class="lesson-nav"><a class="back" href="../index.html">← 行旅文史首頁</a><a class="back" href="week08.html">第8週創作工坊</a></div></div></nav>
+<header class="lesson-hero"><div class="wrap"><div><span class="eyebrow">第二循環｜創作與實踐・教師預覽</span><h1>第9週｜AI 跨文化專題成果展</h1><p>從基隆出發，向世界說故事</p></div><img src="../lumi.webp" alt="行旅文史學伴小旅 Lumi"></div></header>
+<main class="wrap lesson-main">
+<p class="notice"><strong>每人獨立完成一件作品，全員上臺，每人 3 分鐘（含換場）。</strong><br>請在下課前繳交紙本評量表，完成 19 筆互評與 1 筆自評。未繳交將扣分。</p>
+<nav class="outline" aria-label="本週內容"><a href="#timer">開啟倒數計時器</a><a href="#journey">旅程回顧</a><a href="#plan">兩節課流程</a><a href="#stage">發表指引</a><a href="#show">作品展示</a><a href="#paper">紙本互評與下載</a><a href="#reflect">學習回顧</a></nav>
+<details class="panel"><summary>教師備課｜投影、紙本與時間掌握</summary>
+<p>先印 20 份<a href="week09-review.pdf">空白評量表</a>（A4 橫式、雙面、短邊翻頁）。排好發表順序，請下一位提前就位。開場可用已取得展示同意的課程照片，請學生說出一個曾改變自己想法的細節。</p>
+<p>先用教室電腦測試聲音與作品權限。投影前至作品展示區依序選取檔案，或預先開好互動作品分頁。切換分頁時倒數照常進行，可用分割視窗同時顯示。每人結束後手動切換下一位。</p>
+<p>第一節結束可追問「哪位創作者說清楚了資料能證明什麼？」第二節請同學先口頭交換建議，再完成自評。收回紙本核對繳交情形，妥善保管，勿上傳含個資的表單。未繳交的扣分額度依教師公告。</p></details>
+<section class="panel" id="journey"><h2>01｜我們一起走過的旅程</h2>
+<div class="cols"><div><h3>第 1～4 週｜誰在看誰？</h3>從《九槍》、直播主的故事，到走進基隆街區、分享田野發現。想一想，哪一件事是你親眼看見的？哪一部分是自己的推測？</div>
+<div><h3>第 5～9 週｜我如何介紹別人？</h3>從食材的旅行、印尼料理實作與分享，到 AI 創作工坊和今天的舞臺。選一個作品細節，說說你怎麼讓觀眾看見文化背後的人。</div></div>
+<p><strong>當我們用 AI 介紹另一種文化，如何兼顧創意、事實與對人的尊重？</strong></p></section>
+<section class="panel" id="plan"><h2>02｜今天的成果展</h2>
+<div class="cols"><div><h3>第一節｜第 01～10 位</h3>
+00–05　九週回顧與開場<br>05–10　領取評量表、確認設備<br>10–40　前十位發表，同步互評<br>40–45　補充評語、交流作品<br>45–50　教師回饋與緩衝</div>
+<div><h3>第二節｜第 11～20 位</h3>
+50–80　後十位發表，同步互評<br>80–85　完成自評、檢查互評<br>85–90　體驗作品、交流修正想法<br>90–97　回顧兩個學習循環<br>97–100　課程總結、交回評量表</div></div>
+<p class="small">時間以兩節課累計分鐘表示，不含下課時間。發表順序依老師安排，請對照紙本序號。</p></section>
+<section class="panel" id="stage"><h2>03｜三分鐘，向世界說故事</h2>
+<p>直接展示作品即可，無須另做簡報。先備好精選片段、原始來源與一則 AI 查證紀錄。</p>
+<ol><li><strong>0:00–0:30｜我為誰創作？</strong> 從一段走讀、閱讀或料理經驗，說出你想解答的問題。</li>
+<li><strong>0:30–1:30｜請看這個細節。</strong> 展示最重要的一段，連結你學過的歷史或社會議題。</li>
+<li><strong>1:30–2:30｜我怎麼判斷？</strong> 指出 AI 的說法、你查閱的原文與最後決定。查證後確認正確也可以，無須刻意找錯。</li>
+<li><strong>2:30–2:45｜我有什麼新理解？</strong> 用一句話說明自己的觀點。</li>
+<li><strong>2:45–3:00｜換場。</strong> 請下一位就位，回座後完成自己的評語。</li></ol>
+<details><summary>八種作品各挑哪 60 秒？點選專題可回看第八週規定</summary>
+<div class="guide">
+<a href="week08.html#project-a">A｜跨文化主題曲<span>播放副歌，解釋一句歌詞如何避免刻板印象。</span></a>
+<a href="week08.html#project-b">B｜移工人生選擇題<span>示範一次選擇，指出情境的資料依據。</span></a>
+<a href="week08.html#project-c">C｜雨港生命故事<span>選一格漫畫，區分人物經歷與創作想像。</span></a>
+<a href="week08.html#project-d">D｜舌尖上的歷史<span>對照一道菜的雙語名稱，說明食材或歷史來源。</span></a>
+<a href="week08.html#project-e">E｜多語文化走讀<span>播放一站導覽，說明如何核對地點與譯文。</span></a>
+<a href="week08.html#project-f">F｜聆聽不同文化的聲音<span>播放一段 Podcast，對照受訪者原話和摘要。</span></a>
+<a href="week08.html#project-g">G｜AI 文化導覽員<span>展示一則測試問答，說明資料不足時如何回應。</span></a>
+<a href="week08.html#project-h">H｜AI 跨文化知識型影片<span>播放關鍵片段，說明如何查核時序、因果或影像。</span></a>
+</div></details></section>
+<section class="panel" id="timer" aria-label="發表計時器">
+<h2>04｜第 <span id="who">01</span> 位 ／ 20</h2>
+<div id="screen"></div>
+<span id="digits" role="timer">03:00</span>
+<div id="meter" aria-hidden="true"><div></div></div>
+<div role="status" id="phase">準備發表</div>
+<div class="controls"><button class="btn" id="toggle">開始</button><button class="btn" id="reset">重設 3 分鐘</button><button class="btn" id="prev">上一位</button><button class="btn" id="next">下一位</button><button class="btn" id="full">全螢幕</button></div>
+<div id="mediaControl"></div>
+</section>
+<section class="panel" id="show"><h2>05｜跨文化作品展示</h2>
+<p>依發表順序點選號碼，切換到該位的計時器。全班欣賞時，請留意創作者做了哪一個 AI 無法代替的判斷。</p>
+<details><summary>教師操作｜準備本機展示檔</summary>
+<p>依序號選擇已取得班級展示同意、已核對來源及授權的圖片、影音或 PDF。選好後在計時器按「展示作品」。互動網站請另開教師核可的分頁，避免公開分享連結。</p>
+<p>檔案只在目前分頁使用，重新整理或關閉即清除。本站不登入、不上傳、不記錄評分，也不受理正式繳交。請勿使用含個資的檔案。</p>
+<label>發表順序 <select id="pick"></select></label> <input type="file" aria-label="選擇本機作品" id="file" accept="image/png,image/jpeg,image/webp,audio/*,video/*,application/pdf">
+<p id="fileStatus" role="status"></p><button class="btn alt" id="clear">移除此序號的作品</button></details>
+<div id="slots" class="slots"></div>
+<p class="small">學生作品不預設公開。未來收錄至多元文化數位博物館前，須另取得同意，完成查證、授權確認與教師審核。</p></section>
+<section class="panel" id="paper"><h2>06｜紙本自評暨同儕互評</h2>
+<p><a class="btn" href="week09-review.pdf" download>下載空白評量表（PDF）</a>　A4 橫式雙面、短邊翻頁</p>
+<ol><li>在紙本填寫班級、座號。正面記錄第 01～10 位，背面記錄第 11～20 位。在自己的發表序號旁加上 ★。</li>
+<li>每一列填專題代號 A～H，依<strong>文化理解、作品表現、AI 素養、口語表達</strong>各圈一個分數。請看作品內容與查證過程，避免依交情、人氣或工具難度打分。</li>
+<li>每人寫一句具體評語，包含自己。指出一個細節，再寫出收穫、肯定或建議。例如「你把兩個譯名並列，讓我看懂這道菜為什麼保留原名。」</li>
+<li>背面再寫下自己最滿意的部分與原因，以及想改進的地方。檢查 19 筆互評和 1 筆自評。</li></ol>
+<p class="tag">5 非常好　4 良好　3 符合基本要求　2 仍需加強　1 明顯不足</p>
+<p><strong>請於下課前繳交本表，未繳交將扣分。</strong>同儕評分僅供教師參考，不直接計入作品成績。</p></section>
+<section class="panel" id="reflect"><h2>07｜從基隆出發，向世界說故事</h2>
+<p>體驗一件感興趣的作品，和創作者交換建議。說說什麼值得<strong>保留</strong>、哪裡需要<strong>修正</strong>、什麼問題想<strong>再思考</strong>。先記下修正方向，不必當場重新生成作品。</p>
+<h3>從「誰在看誰？」到「我如何介紹別人？」</h3>
+<p>回看兩次反思，用自己的話口頭分享或整理至既有學習紀錄。無須另交反思單，請勿讓 AI 代寫。</p>
+<ol><li>哪一次具體經驗改變或加深了你對移工、新住民或不同文化的理解？</li><li>哪一則 AI 建議讓你回頭找證據？最後你如何判斷？</li><li>下次遇到不同背景的人，或讀到相關消息時，你想採取什麼行動？</li></ol>
+<p>下次走過基隆街頭，想想今天聽見的故事。介紹一個人之前，先分清楚哪些是對方說的，哪些是自己的推測。</p>
+<strong>從歷史理解當代，從在地走向世界。</strong></section>
+<a href="#timer">回到計時器 ↑</a>　<a href="../index.html">返回行旅文史首頁</a>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const files=new Map(), slots=[];
+let current=1, left=180000, end=0, tick=null;
+function render(){
+  if(tick!==null){
+    left=Math.max(0,end-Date.now());
+    if(!left) stop();
+  }
+  const s=Math.ceil(left/1000);
+  el('digits').textContent=pad(Math.floor(s/60))+':'+pad(s%60);
+  el('meter').firstElementChild.style.width=(left/1800)+'%';
+  el('timer').style.setProperty('--accent',!s?'#ffada5':s<=30?'#ffb981':s<=60?'#ffdf75':'#bde8b2');
+  let phase=!s?'時間到':s<=15?'請換場':s<=30?'剩 30 秒內｜個人收穫':s<=60?'剩 1 分鐘內｜AI 查證與修正':s<=90?'AI 查證與修正':s<=150?'作品精選展示':'創作動機';
+  if(tick===null&&s) phase=left===180000?'準備發表':'暫停｜'+phase;
+  if(el('phase').textContent!==phase) el('phase').textContent=phase;
+  el('toggle').textContent=tick!==null?'暫停':!s?'重新開始':left===180000?'開始':'繼續';
+  el('prev').disabled=current===1||tick!==null;
+  el('next').disabled=current===20||tick!==null;
+}
+function stop(){clearInterval(tick);tick=null}
+function reset(){stop();left=180000;render()}
+el('toggle').onclick=()=>{
+  if(tick!==null){left=Math.max(0,end-Date.now());stop()}
+  else{if(!left)left=180000;end=Date.now()+left;tick=setInterval(render,200)}
+  render();
+};
+el('reset').onclick=reset;
+document.addEventListener('visibilitychange',render);
+const timer=el('timer');
+el('full').hidden=!document.fullscreenEnabled;
+el('full').onclick=async()=>{
+  try{if(document.fullscreenElement) await document.exitFullscreen();else await timer.requestFullscreen()}
+  catch{el('full').textContent='無法全螢幕'}
+};
+document.addEventListener('fullscreenchange',()=>el('full').textContent=document.fullscreenElement?'退出全螢幕':'全螢幕');
+function media(){
+  el('screen').replaceChildren();el('mediaControl').replaceChildren();
+  const item=files.get(current);
+  if(!item)return;
+  if(item.kind==='pdf'){
+    const a=document.createElement('a');a.href=item.url;a.textContent='開啟 PDF（新分頁）';a.target='_blank';a.rel='noopener';a.className='btn';el('mediaControl').append(a);return;
+  }
+  const b=document.createElement('button');b.className='btn';b.textContent='展示作品';
+  b.onclick=()=>{
+    if(el('screen').childElementCount){media();return}
+    const node=document.createElement(item.kind);node.controls=true;node.alt='第 '+current+' 位作品';node.src=item.url;
+    node.onerror=()=>el('screen').textContent='此格式無法播放，請改用電腦的播放器。';
+    el('screen').append(node);b.textContent='收起作品';
+  };
+  el('mediaControl').append(b);
+}
+function select(n){
+  if(tick!==null&&!confirm('切換將重設倒數，確定切換嗎？'))return;
+  current=n;el('who').textContent=pad(n);
+  slots.forEach((b,i)=>b.setAttribute('aria-current',String(i+1===n)));
+  reset();media();
+}
+el('prev').onclick=()=>select(current-1);
+el('next').onclick=()=>select(current+1);
+for(let n=1;n<=20;n++){
+  el('pick').add(new Option(pad(n),n));
+  const box=document.createElement('div'),button=document.createElement('button');
+  button.textContent='第 '+pad(n)+' 位';
+  button.onclick=()=>{select(n);timer.scrollIntoView();el('toggle').focus({preventScroll:true})};
+  box.append(button);el('slots').append(box);slots.push(button);
+}
+function setFile(file){
+  const n=Number(el('pick').value),old=files.get(n);
+  const kind=file&&({'application/pdf':'pdf','image/jpeg':'img','image/png':'img','image/webp':'img'}[file.type]||/^(audio|video)\//.exec(file.type)?.[1]);
+  if(file&&!kind){el('fileStatus').textContent='請選擇 PNG、JPEG、WebP、影音或 PDF。';return}
+  if(old){URL.revokeObjectURL(old.url);files.delete(n)}
+  if(file)files.set(n,{kind,url:URL.createObjectURL(file)});
+  slots[n-1].textContent='第 '+pad(n)+' 位'+(file?' ✓':'');
+  el('fileStatus').textContent='第 '+pad(n)+' 位'+(file?' 已備妥。':' 已清除。');
+  if(n===current)media();
+}
+el('file').onchange=e=>{if(e.target.files.length)setFile(e.target.files[0]);e.target.value=''};
+el('clear').onclick=()=>setFile(null);
+select(1);
+</script>
+</body></html>
