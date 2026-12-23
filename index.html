@@ -1,39 +1,15 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#18354b"><title>高中歷史自主學習平台</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#203747;font-family:system-ui,-apple-system,"Microsoft JhengHei",sans-serif;line-height:1.65}header{background:#18354b;color:white;padding:48px 22px 42px;border-bottom:5px solid #c4a46b}header div,main,footer{max-width:1050px;margin:auto}header small{letter-spacing:.16em;color:#cbdce5}h1{font-size:clamp(26px,5vw,42px);margin:10px 0}header p{margin:0;color:#e0e9ee}main{padding:24px 20px 44px}h2{font-size:21px;margin:28px 0 14px;border-left:4px solid #b89b68;padding-left:12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tile{font:inherit;text-align:left;border:1px solid #d8dedf;background:#fff;border-radius:14px;padding:20px;cursor:pointer;color:inherit;min-height:145px;display:flex;flex-direction:column;gap:7px;box-shadow:0 3px 9px #18354b09}.tile:hover,.tile:focus-visible{border-color:#587b90;box-shadow:0 4px 14px #18354b18}.symbol{font-size:28px}.tile strong{font-size:21px}.tile small{color:#52636d}.notice{padding:14px 18px;background:#e8edf0;border-radius:10px;margin-top:22px}footer{padding:20px;text-align:center;color:#52636d;font-size:14px;border-top:1px solid #d8dedf}button:focus-visible,a:focus-visible{outline:3px solid #ad7834;outline-offset:3px}.back{font:inherit;background:white;border:1px solid #a5b5bd;border-radius:8px;padding:9px 15px;cursor:pointer;color:#18354b}.lesson{background:white;border:1px solid #d8dedf;border-radius:12px;padding:20px;margin:14px 0}.lesson a{color:#235d88;font-weight:700} [hidden]{display:none!important}@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:14px;min-height:135px}.tile strong{font-size:18px}header{padding:30px 20px}main{padding:16px 14px 30px}}@media(max-width:340px){.grid{grid-template-columns:1fr}}
-
-/* Course identity colors: consistent across homepage and chapter pages. */
-[data-course="book1"]{--course-accent:#33477b;--course-light:#eef1fa}
-[data-course="book2"]{--course-accent:#69467c;--course-light:#f4edf7}
-[data-course="book3"]{--course-accent:#85452f;--course-light:#f8ede5}
-[data-course="elective1"]{--course-accent:#164c43;--course-light:#e9f3ef}
-[data-course="elective2"]{--course-accent:#426579;--course-light:#edf3f6}
-[data-course="travel-history"]{--course-accent:#176b63;--course-light:#fff6e8}
-.tile[data-course]{border-top:4px solid var(--course-accent,#a5b5bd);background:var(--course-light,#fff)}
-.tile[data-course] strong{color:var(--course-accent,inherit)}
-.tile[data-course]:hover,.tile[data-course]:focus-visible{border-color:var(--course-accent,#587b90)}
-#course[data-course] h2{border-left-color:var(--course-accent,#b89b68);color:var(--course-accent,inherit)}
-#course[data-course] .lesson{border-left:4px solid var(--course-accent,#d8dedf)}
-#course[data-course] .lesson a{color:var(--course-accent,#235d88)}
-</style><style id="reading-size-v1">
-body{font-size:20px;line-height:1.85}
-header h1{font-size:clamp(32px,5vw,53px)}
-h2{font-size:30px}h3{font-size:24px}h4{font-size:20px}
-header p,.v5gate p,.v5info p{font-size:19px}
-small,.meta,.small,.mini,.legend,.chip,.eyebrow,.tags span,.tocitem .state{font-size:16px}
-.nav,.progressrow{font-size:16px}.tocitem{font-size:19px}
-.branch,.flow div,.q label,.question button.option,.question label.option,.feedback,table,button,a.btn,.v4question label{font-size:18px}
-.q h3,.question>p{font-size:21px}
-.v5gate input,.v5gate select,.v5gate button,.v5info button{font-size:18px}
-.v5gate input,.v5gate select{min-width:0;max-width:100%}
-.tile strong{font-size:23px}.tile small{font-size:17px}footer,.footer{font-size:16px}
-@media(max-width:650px){body{font-size:19px}header h1{font-size:clamp(29px,7vw,38px)}h2{font-size:26px}h3{font-size:22px}h4{font-size:19px}header p,.v5gate p,.v5info p,.tocitem{font-size:18px}small,.meta,.small,.mini,.legend,.chip,.eyebrow,.tags span,.tocitem .state,.nav,.progressrow{font-size:15px}.progressrow{flex-wrap:wrap;align-items:center}.branch,.flow div,.q label,.question button.option,.question label.option,.feedback,table,button,a.btn,.v4question label{font-size:17px}.q h3,.question>p{font-size:20px}.tile strong{font-size:20px}.tile small{font-size:16px}}
-@media print{body{font-size:16px}h2{font-size:24px}h3{font-size:20px}table,.feedback{font-size:15px}}
-</style></head><body><header><div><small>HISTORY LEARNING PLATFORM</small><h1>高中歷史自主學習平台</h1><p>自主閱讀 × 互動練習 × 歷史探究</p></div></header><main><section id="home"><p class="notice">請選擇你的課程專區，依照教師指定的章節進行學習。</p><div id="groups"></div></section><section id="course" hidden><button class="back" id="back">← 返回課程首頁</button><h2 id="courseTitle" tabindex="-1"></h2><div id="lessons"></div></section></main><footer>高中歷史自主學習平台 · 教學使用</footer><script>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#18354b"><title>高中歷史自主學習平台</title><link rel="stylesheet" href="assets/site/site.css"></head><body class="t-home">
+<div class="topbar"><div class="in"><b>高中歷史自主學習平台</b></div></div><div class="goldline"></div>
+<section id="home"><div class="hero "><div class="art"><div class="snaps"><figure><img src="assets/site/img/c_book1.webp" alt=""><figcaption>臺灣</figcaption></figure><figure><img src="assets/site/img/c_book2.webp" alt=""><figcaption>東亞</figcaption></figure><figure><img src="assets/site/img/c_book3.webp" alt=""><figcaption>世界</figcaption></figure></div></div><div class="in"><div class="txt"><p class="eye">自主閱讀・互動練習・歷史探究</p><h1>高中歷史<br>自主學習平台</h1><p>翻開一本書，走進一段歷史。<br>選好課程，就可以出發。</p><div class="chips"><span>必修歷史</span><span>選修歷史</span><span>專題課程</span></div></div></div><svg class="wave" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14Q125 34 250 14T500 14T750 14T1000 14V34H0Z" fill="#fff6e8"/></svg></div>
+<main class="main"><p class="card guide">請選擇你的課程專區，依照教師指定的章節進行學習。</p><div id="groups"></div></main></section>
+<section id="course" class="main" hidden><button class="back" id="back" type="button">← 返回課程首頁</button><div class="chead"><img id="coursePic" alt=""><div><h2 id="courseTitle" tabindex="-1"></h2><p id="courseIntro"></p></div></div><div id="lessons"></div></section>
+<footer class="foot">高中歷史自主學習平台 · 教學使用</footer>
+<script>
 // To add a published lesson, insert an object with title, description and relative url into its course's lessons array.
 const courses=[
   { id:'book1', name:'第一冊', group:'必修歷史', icon:'📘', lessons:[{title:'第7章 文學、藝術發展與信仰', description:'三節獨立教材｜自由複習開放；指定自主學習依教師任務設定', url:'ch07/index.html'}] },
-{ id:'book2', name:'第二冊', group:'必修歷史', icon:'📗', lessons:[] },
+{ id:'book2', name:'第二冊', group:'必修歷史', icon:'📗', lessons:[{title:'第二冊重修專區', description:'每一節 45 分鐘內完成｜目前開放第1、2節，可自由複習', url:'book2/retake/index.html'}] },
 { id:'book3', name:'第三冊', group:'必修歷史', icon:'📙', lessons:[{title:'第6章 冷戰後的世界局勢', description:'三節獨立教材｜自由複習開放；指定自主學習依教師任務設定', url:'book3/ch06/index.html'}] },
 { id:'elective1', name:'選修歷史 I', group:'選修歷史', icon:'📚', lessons:[{title:'第6章 國家暴力與轉型正義',description:'V5新版｜全章2節・約55～70分鐘・36題互動練習・20題課後自我檢核｜支援雲端進度保存及個人錯題複習',url:'chapter06.html'}] },
 { id:'elective2', name:'選修歷史 II', group:'選修歷史', icon:'📖', lessons:[] },
@@ -41,7 +17,46 @@ const courses=[
 { id:'travel-history', name:'行旅文史', group:'多元選修與專題課程', icon:'🗺️', lessons:[{title:'看見基隆移工・餐桌上的爪哇',description:'115學年度第二學期｜AI輔助自主探究與跨文化實踐｜專區建置中',url:'travel-history/index.html'}] },
 { id:'migration-taiwan', name:'移起在臺灣', group:'多元選修與專題課程', icon:'🌏', lessons:[] }
 ];
+// 首頁卡片的說明、插圖和狀態。status 空白時，自動顯示「進入教材」或「教材待新增」。
+const looks={
+  book1:{intro:'臺灣史', status:'第7章 開放中'},
+  book2:{intro:'中國與東亞史', status:'第1、2節 開放中'},
+  book3:{intro:'世界史', status:'第6章 開放中'},
+  elective1:{intro:'檔案、文獻與歷史記憶', status:'第6章 開放中'},
+  elective2:{intro:'文物、地圖與研究筆記'},
+  inquiry:{intro:'提問、找資料、做研究'},
+  'travel-history':{intro:'看見基隆移工・餐桌上的爪哇', status:'課程建置中', pic:'travel'},
+  'migration-taiwan':{intro:'移動的人與他們的故事', pic:'migration'}
+};
+const groupIntro={'必修歷史':'依照老師指定的章節學習。','選修歷史':'深入閱讀檔案、文物與史料。','多元選修與專題課程':'走出課本，自己動手探究。'};
+const look=c=>looks[c.id]||{},picName=c=>look(c).pic||c.id,picUrl=c=>'assets/site/img/c_'+picName(c)+'.webp';
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
-const groups=document.getElementById('groups');for(const group of [...new Set(courses.map(c=>c.group))]){const section=el('section');section.append(el('h2',group));const grid=el('div',null,'grid');for(const c of courses.filter(c=>c.group===group)){const b=el('button',null,'tile');b.type='button';b.dataset.course=c.id;const icon=el('span',c.icon,'symbol');icon.setAttribute('aria-hidden','true');b.append(icon,el('strong',c.name),el('small',c.lessons.some(l=>l.url)?'進入教材':c.id==='elective1'?'第6章教材準備中':'教材待新增'));b.addEventListener('click',()=>{location.hash=c.id});grid.append(b)}section.append(grid);groups.append(section)}
-function render(){const c=courses.find(c=>c.id===location.hash.slice(1));document.getElementById('home').hidden=!!c;document.getElementById('course').hidden=!c;if(!c)return;document.getElementById('course').dataset.course=c.id;const title=document.getElementById('courseTitle');title.textContent=c.name;const list=document.getElementById('lessons');list.replaceChildren();if(!c.lessons.length)list.append(el('p','目前尚無已發布教材，請依照教師公告進行學習。','notice'));for(const l of c.lessons){const item=el('article',null,'lesson');item.append(el('h3',l.title),el('p',l.description));if(l.url){const a=el('a','開始學習 →');a.href=l.url;item.append(a)}else item.append(el('small','尚未開放'));list.append(item)}title.focus();window.scrollTo(0,0)}document.getElementById('back').addEventListener('click',()=>{location.hash=''});window.addEventListener('hashchange',render);render();
+const byId=id=>document.getElementById(id);
+for(const group of [...new Set(courses.map(c=>c.group))]){
+  const grid=el('div',null,'grid');
+  for(const c of courses.filter(c=>c.group===group)){
+    const open=c.lessons.some(l=>l.url),a=el('a',null,'card course t-'+picName(c)),pic=el('div',null,'pic'),img=el('img'),bd=el('div',null,'bd');
+    a.href='#'+c.id;a.dataset.course=c.id;img.src=picUrl(c);img.alt='';img.loading='lazy';pic.append(img);
+    bd.append(el('h3',c.name),el('p',look(c).intro),el('span',open?(look(c).status||'進入教材')+' →':'教材待新增','go'+(open?'':' off')));
+    a.append(pic,bd);grid.append(a);
+  }
+  byId('groups').append(el('h2',group,'sech'),el('p',groupIntro[group],'sub'),grid);
+}
+function render(){
+  const c=courses.find(c=>c.id===location.hash.slice(1));
+  byId('home').hidden=!!c;byId('course').hidden=!c;
+  document.body.className=c?'entry t-'+picName(c):'t-home';
+  if(!c)return;
+  const title=byId('courseTitle'),list=byId('lessons');
+  title.textContent=c.name;byId('courseIntro').textContent=look(c).intro||'';byId('coursePic').src=picUrl(c);
+  list.replaceChildren();
+  if(!c.lessons.length)list.append(el('p','目前尚無已發布教材，請依照教師公告進行學習。','card guide'));
+  for(const l of c.lessons){
+    const item=el('article',null,'card lesson');item.append(el('h3',l.title),el('p',l.description));
+    if(l.url){const a=el('a','開始學習 →','go');a.href=l.url;item.append(a)}else item.append(el('span','尚未開放','go off'));
+    list.append(item);
+  }
+  title.focus();window.scrollTo(0,0);
+}
+byId('back').addEventListener('click',()=>{location.hash=''});window.addEventListener('hashchange',render);render();
 </script></body></html>
