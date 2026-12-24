@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多元文化數位博物館｜行旅文史・基隆高中</title>
+<link rel="stylesheet" href="../style.css?v=20261215-3">
+<link rel="stylesheet" href="../learning.css?v=1">
+<style>
+.gallery [hidden]{display:none!important}
+.gallery{padding-bottom:48px;font-size:17px;line-height:1.7}
+.gallery h2,.gallery h3{line-height:1.4;color:var(--green)}
+.gallery h2{font-size:clamp(23px,3vw,30px);margin:0 0 15px}
+.gallery h3{font-size:22px;margin:6px 0}
+.gallery p{margin:7px 0 14px}
+.rooms,.visit{display:flex;flex-wrap:wrap;gap:9px}
+.rooms{margin:18px 0}
+.rooms a,.visit a,.gallery button,dialog button{display:inline-block;font:inherit;font-weight:bold;font-size:16px;color:var(--green);background:white;border:1px solid #8ebdb5;border-radius:12px;padding:9px 13px;cursor:pointer;text-decoration:none;text-align:center}
+.rooms a{flex:1 1 auto}
+.visit .lead,button.lead{background:var(--green);color:white}
+.gallery a:hover,.gallery button:hover{text-decoration:underline}
+.room{margin-top:34px;scroll-margin:14px}
+.room h2 span{display:inline-block;background:var(--wash);padding:5px 12px;border-radius:9px;color:#234d46;margin-right:12px;font-size:16px;vertical-align:middle}
+.pairing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.exhibit{display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-radius:21px;overflow:hidden;box-shadow:0 5px 14px #5c411411}
+.art{display:flex;justify-content:center;align-items:center;gap:12px;background:var(--wash);height:202px;padding:12px}
+.art img{max-width:92%;height:100%;object-fit:contain;border-radius:8px}
+.art.duo img{max-width:45%}
+.art.duo img:first-child{transform:rotate(-4deg)}
+.art.duo img:last-child{transform:rotate(4deg)}
+.art.duo img,.art.cover img{box-shadow:0 3px 10px #503e2924}
+.art.wide{padding:0}
+.art.wide img{max-width:100%;border-radius:0}
+.ticket{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--wash);height:202px;color:#185046;flex-direction:column}
+.ticket b{font-size:20px}
+.ticket span{background:#fffaf1;border-radius:24px;padding:6px 18px;border:1px solid #e6cfad}
+.caption{padding:18px 20px;display:flex;flex-direction:column;flex:1}
+.caption small{font-size:15px;color:#53655f}
+.caption .visit{margin-top:auto}
+.caption audio{max-width:100%;width:100%;margin-bottom:12px}
+.caption .source{margin-top:14px;font-size:16px;align-self:start}
+.gallery .prompt{padding:12px 18px;border-left:5px solid var(--green);background:#ffffffac;border-radius:0 12px 12px 0;margin:16px 0}
+.gallery .prompt b{color:var(--green)}
+#students{background:#e4f3ee;border-radius:20px;padding:20px;margin:32px 0 16px}
+dialog{width:min(95vw,960px);border:0;padding:12px;background:var(--paper);border-radius:18px;color:var(--ink)}
+dialog::backdrop{background:#122e30dc}
+.reader-nav{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:16px}
+.reader-nav button:disabled{opacity:.45;cursor:default}
+#page{display:block;width:100%;height:68vh;height:68dvh;object-fit:contain;margin-bottom:10px}
+@media(max-width:730px){.pairing{grid-template-columns:1fr;gap:14px}.caption{padding:15px}.rooms a{flex:1 0 42%}.room h2 span{display:block;width:fit-content;margin-bottom:7px}.art,.ticket{height:178px}.reader-nav button{padding:8px}.reader-nav{gap:5px}.gallery .prompt{padding:12px}.room{margin-top:24px}}
+</style>
+</head>
+<body id="top">
+<nav class="top"><div class="wrap"><span class="brand">行旅文史・基隆高中</span><a class="back" href="../index.html#toolkit">← 回學習工具</a><a class="back" href="../projects/index.html">AI 專題創作工坊</a></div></nav>
+<header class="lesson-hero"><div class="wrap"><div>
+<span class="eyebrow">行旅文史｜教師示範展</span>
+<h1>多元文化數位博物館</h1>
+<p>從一支手機、一段港邊散步，到一張餐桌。八件作品，邀你從不同角度看基隆。</p>
+</div><img src="../icon-museum.webp" alt=""></div></header>
+<main class="wrap gallery">
+<nav class="rooms" aria-label="展廳導覽">
+<a href="#stories">01　人物故事</a><a href="#port">02　港邊走讀</a><a href="#food">03　餐桌歷史</a><a href="#sound">04　聲音展廳</a><a href="#students">學生作品展區</a>
+</nav>
+<p>每間展廳有兩件教師與 AI 協作的作品。任選一間，帶著問題看兩件作品，再比較它們讓你看見了什麼。展品代號對應第 8 週專題 A～H。</p>
+<section id="stories" class="room" style="--wash:#f9e2d8">
+<h2><span>01　人物故事</span>誰在說故事？</h2>
+<div class="pairing">
+<article class="exhibit">
+<div class="art duo"><img src="../cycle02/w08-comic/1.webp" alt="鏡頭之外的我漫畫封面"><img src="../cycle02/w08-comic/6.webp" alt="妮妮整理儀容，想讓家人放心"></div>
+<div class="caption"><small>C　報導改編漫畫・12 頁</small><h3>鏡頭之外的我</h3>
+<p>伊達拍煙火，妮妮拍海，小翠在廚房直播。三個人拿起手機時，各自想讓誰看見什麼？人物經歷取材自報導，外貌與場景由 AI 繪製，僅供示意。</p>
+<div class="visit"><button class="lead" id="read" hidden>翻閱漫畫</button><a href="../cycle02/w08-comic/1.webp" target="_blank" rel="noopener">看封面大圖 ↗</a></div>
+<a class="source" href="../cycle02/week08.html#project-c">對照原文與三處修訂 →</a></div>
+</article>
+<article class="exhibit">
+<div class="ticket" aria-hidden="true"><span>早餐的誤會</span><b>女兒的生日</b><span>港邊直播</span></div>
+<div class="caption"><small>B　互動遊戲・Padlet Arcade</small><h3>雨港人生：如果你是選擇者</h3>
+<p>替在基隆工作的虛構角色蒂薇做三次選擇。哪一次最讓你猶豫？試著找出她無法自己決定的條件。</p>
+<p><strong>請用匿名暱稱。</strong>其他玩家可能看見暱稱與分數，請勿輸入姓名、班級、座號或學號。</p>
+<div class="visit"><a class="lead" href="https://arcade.padlet.com/game/Xpo28MVYjZ?link_shared=1" target="_blank" rel="noopener noreferrer">到 Padlet 體驗 ↗</a></div>
+<a class="source" href="../cycle02/week08.html#project-b">查看遊戲說明與設計依據 →</a></div>
+</article></div>
+<p class="prompt"><b>兩件一起看</b>　漫畫裡的哪個細節能回到報導查證？遊戲中的哪一幕是為了讓你做選擇而設計的？</p>
+</section>
+<section id="port" class="room" style="--wash:#dceef3">
+<h2><span>02　港邊走讀</span>地圖上看得到誰的生活？</h2>
+<div class="pairing">
+<article class="exhibit">
+<div class="art"><img src="../icon-fieldwork.webp" loading="lazy" alt=""></div>
+<div class="caption"><small>E　三站雙語導覽・中文與印尼語</small><h3>雨港裡的南洋日常</h3>
+<p>從海洋廣場走向商店，聽聽家鄉的味道如何來到基隆。選一站，切換兩種語言，找出介紹同一件事時不同的說法。</p>
+<div class="visit"><a href="../cycle02/lumi/01.html">海洋廣場</a><a href="../cycle02/lumi/02.html">INDEX</a><a href="../cycle02/lumi/03.html">MEGA STORE</a></div>
+<a class="source" href="../cycle02/week08.html#project-e">開啟互動地圖與導覽說明 →</a></div>
+</article>
+<article class="exhibit">
+<div class="art"><img src="../lumi.webp" loading="lazy" alt="基隆高中百年校慶版小旅 Lumi"></div>
+<div class="caption"><small>G　AI 文化導覽員・實測紀錄</small><h3>跟小旅 Lumi 走讀基隆</h3>
+<p>同一條路線，換 AI 帶路。教師用 19 份來源建立知識庫，測試 10 道問題。當問題藏著錯誤的前提，導覽員能察覺嗎？</p>
+<p>本展品呈現實際問答與修訂紀錄，沒有即時對話功能。</p>
+<div class="visit"><a class="lead" href="../cycle02/week08.html#project-g">讀十題實測與修正 →</a></div></div>
+</article></div>
+<p class="prompt"><b>兩件一起看</b>　挑一句導覽詞，想想哪些內容站在現場就看得見，哪些還要查資料。看到多語招牌，能推定顧客的身分嗎？</p>
+</section>
+<section id="food" class="room" style="--wash:#ffedc7">
+<h2><span>03　餐桌歷史</span>食物也會旅行嗎？</h2>
+<div class="pairing">
+<article class="exhibit">
+<div class="art duo"><img loading="lazy" src="../cycle02/w08-rendang-info.webp" alt="仁當文化資訊圖"><img loading="lazy" src="../cycle02/w08-rendang-menu.webp" alt="仁當雙語菜單"></div>
+<div class="caption"><small>D　料理文化資訊圖與雙語菜單</small><h3>一道仁當，兩種讀法</h3>
+<p>一邊是 1917 年報刊留下的訂購線索，一邊是今天餐桌上的菜單。你想查一道菜的歷史，或向同桌的人介紹它，會分別打開哪一份？</p>
+<div class="visit"><a class="lead" href="../cycle02/w08-rendang-info.webp" target="_blank" rel="noopener">放大資訊圖 ↗</a><a href="../cycle02/w08-rendang-menu.pdf" target="_blank" rel="noopener">雙語菜單 PDF ↗</a></div>
+<a class="source" href="../cycle02/week08.html#project-d">比較初稿與校訂版 →</a></div>
+</article>
+<article class="exhibit">
+<div class="art wide"><img loading="lazy" src="../cycle02/w05-cover.jpg" alt="舌尖上的歷史影片封面"></div>
+<div class="caption"><small>H　AI 知識型影片・V3.3</small><h3>舌尖上的歷史</h3>
+<p>從潤餅與春捲看到仁當牛肉。兩種食物看來相似，還需要哪些證據，才能說明它們之間有交流？</p>
+<p>兩段精選合計約 3 分 19 秒。按播放會載入約 33 MB 的原片。</p>
+<div class="visit"><a class="lead" href="../cycle02/week08.html#project-h">觀看兩段精選與查證 →</a></div></div>
+</article></div>
+<p class="prompt"><b>兩件一起看</b>　找到一條有年份的資料。它能證明當時有人吃這道菜，還是能證明這道菜最早出現的時間？</p>
+</section>
+<section id="sound" class="room" style="--wash:#e3eed8">
+<h2><span>04　聲音展廳</span>閉上眼睛，你聽見什麼？</h2>
+<div class="pairing">
+<article class="exhibit">
+<div class="art cover"><img loading="lazy" src="../cycle02/w08-song-cover.webp" alt="從雨港走向世界歌曲封面"></div>
+<div class="caption"><small>A　跨文化主題曲・Suno</small><h3>從雨港走向世界</h3>
+<p>同一份歌詞，換了前奏與曲風。先聽教師選定的 V2A，再回頭聽 V1A，哪一版更像你心中的雨港？</p>
+<div class="visit"><a class="lead" href="https://suno.com/s/wVZcSGwY8RymL8Ts" target="_blank" rel="noopener noreferrer">試聽 V2A ↗</a><a href="https://suno.com/s/j6GQCznuqE24CVr9" target="_blank" rel="noopener noreferrer">試聽 V1A ↗</a></div>
+<a class="source" href="../cycle02/week08.html#project-a">比較兩版風格提示詞 →</a></div>
+</article>
+<article class="exhibit">
+<div class="ticket" aria-hidden="true"><span>00:26　小翠的直播間</span><b>從螢幕到餐桌</b><span>01:45　Mega 女士的家鄉味</span></div>
+<div class="caption"><small>F　Podcast・4 分 14 秒</small><h3>兩間廚房，兩種人生</h3>
+<p>小翠透過直播分享勞動權益資訊，Mega 女士在基隆經營印尼餐廳。兩間廚房各自連結了哪些人？</p>
+<p>這段聲音是 NotebookLM 生成、教師修訂的摘要，並非當事人的錄音。</p>
+<audio controls preload="none" aria-label="播放兩間廚房，兩種人生" src="../cycle02/w08-two-kitchens.mp3"></audio>
+<a class="source" href="../cycle02/week08.html#project-f">分段收聽、逐字稿與查證 →</a></div>
+</article></div>
+<p class="prompt"><b>兩件一起聽</b>　歌曲可以用想像表達心情。若要介紹真實人物，你會怎麼確認節目裡的話出自誰？</p>
+</section>
+<section id="students">
+<h2>學生作品展區｜尚未開展</h2>
+<p>目前公開展出的是教師示範。第 9 週上臺分享或在「我的學習歷程」選取附件，都不會自動公開作品。</p>
+<p>未來展出前，先取得創作者及相關當事人的公開展示同意，確認匿名處理、素材授權、資料來源與 AI 標示，再由教師審核。這裡不收件，也不讀取個人草稿。</p>
+<div class="visit"><a href="../cycle02/week09.html#stage">回看班級發表指引</a><a href="../projects/index.html">回創作工坊</a><a href="#top">回到展廳導覽 ↑</a></div>
+</section>
+</main>
+<dialog id="reader" aria-label="鏡頭之外的我漫畫閱讀器">
+<a id="large" href="../cycle02/w08-comic/1.webp" target="_blank" rel="noopener" aria-label="另開本頁大圖"><img id="page" alt=""></a>
+<div class="reader-nav"><button id="prev">上一頁</button><output id="counter"></output><button id="next">下一頁</button><button id="close">關閉</button></div>
+</dialog>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const reader=$('reader');
+if(!reader.showModal)return;
+const desc=["三位主角與臺北、新豐、基隆的風景","伊達和同鄉直播臺北跨年煙火","跨年後伊達清晨五點起床工作","伊達比較雇主家中的監視器與手機的自由","2015 年妮妮從新豐工廠宿舍拍下海景","妮妮整理儀容，想讓家人放心","阿公過世，妮妮回覆作者「我很好」","隔天妮妮在臺北車站月台直播，說 Aku sendiri，我一個人","小翠在基隆的廚房準備直播","小翠每週一、三晚上九點分享勞資訊息","煙火、海景與訊息呈現自由、思念與互助","看見一個人低頭滑手機時，還有什麼是我們沒有看見的？末頁附來源及 AI 插畫說明。"];
+let n=1;
+function show(i){
+ n=Math.max(1,Math.min(i,desc.length));
+ $('large').href=$('page').src='../cycle02/w08-comic/'+n+'.webp';
+ $('page').alt=desc[n-1];
+ $('counter').textContent=n+' / '+desc.length;
+ $('prev').disabled=n===1;
+ $('next').disabled=n===desc.length;
+}
+$('read').hidden=false;
+$('read').onclick=()=>{show(1);reader.showModal()};
+$('prev').onclick=()=>show(n-1);
+$('next').onclick=()=>show(n+1);
+$('close').onclick=()=>reader.close();
+document.addEventListener("keydown",e=>{
+ if(!reader.open)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();show(n+(e.key==='ArrowLeft'?-1:1));
+ }
+});
+})();
+</script>
+</body>
+</html>
