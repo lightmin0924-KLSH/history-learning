@@ -91,4 +91,4 @@ document.getElementById("practice-copy").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(promptBox.textContent);status.textContent="已複製，請貼到 AI 對話工具。"}
  catch{const range=document.createRange();range.selectNodeContents(promptBox);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent="請手動複製已選取的文字。";}
 });
-</script></body></html>
+</script><script src="../lumi-guide.js?v=20261224" data-week="2"></script></body></html>

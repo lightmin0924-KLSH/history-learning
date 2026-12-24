@@ -112,4 +112,4 @@ $('export').onclick=()=>{
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').textContent);$('copied').textContent=' 已複製'}catch{$('copied').textContent=' 請手動選取上方文字複製'}};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 })();
-</script></body></html>
+</script><script src="../lumi-guide.js?v=20261224" data-week="4"></script></body></html>

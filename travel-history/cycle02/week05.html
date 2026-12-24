@@ -129,10 +129,10 @@ body.projecting{overflow:hidden}
 <form id="research" autocomplete="off">
 <section class="panel" id="check"><span class="tag">第二節・組內共學 20 分鐘</span><h2>④ 和小旅 Lumi 查證一個說法</h2>
 <p>整理推論 3 分鐘，對話 7 分鐘，核對原文 7 分鐘，修正解釋 3 分鐘。</p>
-<p>複製到教師指定的 AI 工具。這裡只提供提示詞，沒有即時聊天。別貼個資、私人照片或訪談原文。無法使用 AI 時，可由同學或老師追問並註明。</p>
-<div id="prompt" class="prompt-output">你是小旅 Lumi，一位高中歷史老師。先問我觀察到什麼，等我回答再問我的推論。每次只問一個主要問題，200 字以內。引導我回想學過的歷史，從人口移動、食材傳播或文化交流中選擇合適的方向。不要因為料理相似就認定同源。提醒我區分事實和推論，找出其他可能與可核對的原始資料。我提供證據後，請我指出你需要修正的地方，讓我自己下結論。不虛構來源，不代寫。</div>
+<p><strong>先獨立完成個人規劃、觀影與 WSQ，組內分享、選定料理並形成初步推論後，才進入查證。</strong></p><p>複製到教師指定的 AI 工具。這裡只提供提示詞，沒有即時聊天。別貼個資、私人照片或訪談原文。無法使用 AI 時，可由同學或老師追問並註明。</p>
+<button type="button" class="btn alt" aria-expanded="false" aria-controls="lumi-check-tools" id="lumi-ready">我已完成上述步驟，開始小組查證</button><div id="lumi-check-tools" hidden><div id="prompt" class="prompt-output">你是小旅 Lumi，一位高中歷史老師。先問我觀察到什麼，等我回答再問我的推論。每次只問一個主要問題，200 字以內。引導我回想學過的歷史，從人口移動、食材傳播或文化交流中選擇合適的方向。不要因為料理相似就認定同源。提醒我區分事實和推論，找出其他可能與可核對的原始資料。我提供證據後，請我指出你需要修正的地方，讓我自己下結論。不虛構來源，不代寫。</div>
 <div class="actions"><button type="button" class="btn alt" id="copy">複製小旅提示詞</button><span id="copied" role="status"></span></div>
-<div class="field"><label for="claim">AI 或討論夥伴提出哪個值得查證的說法？</label><small id="claimTip">註明使用的工具或討論方式，摘錄一句重點就好。</small><textarea rows="2" id="claim" aria-describedby="claimTip"></textarea></div>
+<button type="button" class="btn" data-open-lumi="" hidden>用小旅查證</button></div><div class="field"><label for="claim">AI 或討論夥伴提出哪個值得查證的說法？</label><small id="claimTip">註明使用的工具或討論方式，摘錄一句重點就好。</small><textarea rows="2" id="claim" aria-describedby="claimTip"></textarea></div>
 <details><summary>去哪裡找資料？</summary><p>先看資料由誰寫、何時發布、討論哪個地方。可用 AI 協助翻譯，但要回到原文。觀光介紹能說明當地做法，料理起源還需要歷史證據。</p>
 <ul><li><a href="https://www.indonesia.travel/gb/en/travel-ideas/gastronomy/rendang-the-legendary-dish-from-west-sumatra" target="_blank" rel="noopener">印尼觀光網站｜西蘇門答臘的仁當</a></li>
 <li><a href="https://www.indonesia.travel/my/en/travel-ideas/gastronomy/gado-gado-betawi" target="_blank" rel="noopener">印尼觀光網站｜雅加達的 Gado-Gado</a></li>
@@ -162,4 +162,4 @@ body.projecting{overflow:hidden}
 <h3>本機草稿</h3><p class="small">按「儲存草稿」後，同一瀏覽器重開會還原。文字檔只供留存，無法匯入。小組檔不含個人規劃與 WSQ。共用設備離開前請清除草稿。</p>
 <div class="actions"><button class="btn" id="personal">匯出個人紀錄</button><button class="btn alt" id="shared">匯出小組紀錄</button><button class="btn danger" id="clear">清除本週草稿</button><a href="#plan">回到規劃單</a></div></section>
 <div class="dock"><span role="status" id="status">本機試填・未繳交</span><button class="btn" id="save">儲存草稿</button></div></main>
-<script src="week05-v33.js"></script><script src="week05.js"></script></body></html>
+<script src="week05-v33.js"></script><script src="week05.js"></script><script src="../lumi-guide.js?v=20261224" data-week="5"></script></body></html>
