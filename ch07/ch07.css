@@ -123,3 +123,7 @@ header.hero.paper{background:#fbf2e5;border:1px solid var(--line)}
 
 @media(min-width:1001px){.hero.inner.paper h1{white-space:nowrap}}
 .dir .stop h2{text-wrap:balance}
+/* 雙入口卡片的圖：每章一組，滿版放在卡片上方 */
+.v5gate section:has(.modepic){overflow:hidden}
+.v5gate .modepic{display:block;width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;margin:-22px -26px 18px}
+@media(max-width:760px){.v5gate .modepic{width:calc(100% + 36px);margin:-18px -18px 16px}}
