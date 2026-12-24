@@ -75,6 +75,7 @@ main{padding:16px 19px 18px}
 p{margin:0 0 12px}small{display:block;font-size:14px;color:#48605b}
 select,textarea{display:block;background:white;width:100%;border:1px solid #90b8ae;padding:9px;border-radius:10px;margin:5px 0 12px}
 textarea{resize:vertical;background:#edf7f2;line-height:1.55}
+#account-note{margin:0 0 12px;padding:8px 12px;background:var(--paper);border-left:4px solid #F2B544;border-radius:8px;color:var(--sea)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}.actions>*{flex:auto}
 label{font-weight:700}#gate{display:flex;align-items:flex-start;padding:12px;background:#fff0ce;border-radius:10px;gap:8px;cursor:pointer}
 input{width:20px;height:20px;flex:none;accent-color:var(--sea)}
@@ -93,7 +94,8 @@ input{width:20px;height:20px;flex:none;accent-color:var(--sea)}
 <section hidden>
 <label for="topic">想從哪裡開始？</label><select id="topic"></select>
 <textarea readonly aria-label="可複製的提問提示" rows="5"></textarea>
-<div class="actions"><button id="copy">複製提示詞</button><a class="primary" target="_blank" rel="noopener noreferrer" href="https://gemini.google.com/gem/14V98iAJZz1JjNOBwrjNTl-qutXPx9CSF?usp=sharing">開啟小旅 ↗</a></div>
+<small id="account-note"><b>帳號提醒</b>　若已登入多個 Google 帳號，請先在 Gemini 右上角確認使用的是上課用的帳號，再貼上提問。</small>
+<div class="actions"><button id="copy">複製提示詞</button><a class="primary" aria-describedby="account-note" target="_blank" rel="noopener noreferrer" href="https://gemini.google.com/gem/14V98iAJZz1JjNOBwrjNTl-qutXPx9CSF?usp=sharing">開啟小旅 ↗</a></div>
 <div id="status" role="status"></div>
 <small>請自行貼到新分頁的 Gemini。需有使用權限，無法開啟請詢問老師。本站不會自動傳送資料。</small>
 </section>
