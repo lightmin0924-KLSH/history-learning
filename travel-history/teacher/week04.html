@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行旅文史｜第四週田野成果自評暨同儕互評表</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff6e8;color:#243b37;font:17px/1.65 system-ui,"Microsoft JhengHei",sans-serif}
+nav{margin:auto;max-width:1100px;padding:18px}a{color:#176b63}
+fieldset{border:1px solid #b9cfc8;border-radius:14px;background:white;padding:15px;display:flex;flex-wrap:wrap;align-items:end;gap:14px}
+input,button{display:block;max-width:100%;font:inherit;border-radius:9px;padding:7px;border:1px solid #699991}
+button{background:#176b63;color:white;padding:8px 15px;cursor:pointer}
+#warning{display:block;font-weight:bold;color:#8d3b2b}
+#preview{overflow:auto}
+article{font-family:"Noto Sans CJK TC","Microsoft JhengHei",sans-serif;margin:0 auto 16px;background:white;color:#111;width:297mm;padding:10mm;font-size:11pt;line-height:1.4}
+header{display:flex;justify-content:space-between;align-items:center;gap:5mm;font-size:11pt}
+h1{margin:2mm 0;font-size:17pt;color:#164e47}
+article p{margin:1mm 0 3mm}
+table{border-collapse:collapse;width:100%;text-align:center;table-layout:fixed}
+th,td{border:1px solid #222;padding:1mm;font-size:10.5pt}
+th{background:#e0efeb}td{height:21mm}
+td i{display:inline-block;border-bottom:1px solid #333;width:8mm;margin:0 1mm;height:6mm}
+@page{size:A4 landscape;margin:10mm}
+@media print{nav{display:none}body{background:white}#preview{overflow:visible}article{width:100%;padding:0;margin:0;break-after:page;break-inside:avoid}article:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<nav>
+<a href="index.html#assessment">← 教師管理專區</a>
+<p>全班每人一份，依上臺順序填寫。每組保留四格組員座號，最後另留一列備用。班級和日期可留白手寫，設定只在本頁使用，請勿輸入個資。</p>
+<fieldset>
+<label>實際組數<input type="number" id="groups" min="1" max="20" value="5" required></label>
+<label>班級（選填）<input id="room" maxlength="8" size="10" autocomplete="off"></label>
+<label>報告日期（選填）<input id="date" type="date" autocomplete="off"></label>
+<button id="print" type="button">列印或另存 PDF</button>
+</fieldset>
+<p>請選 A4 橫式、關閉頁首與頁尾。手機可左右滑動預覽，多頁時可雙面列印。每組報告至少 5 分鐘，另留提問、評量及換組時間。</p>
+<output id="info"></output><output id="warning"></output>
+</nav>
+<main id="preview"></main>
+<script>
+const $=id=>document.getElementById(id);
+function render(){
+ const count=$('groups').valueAsNumber;
+ $('preview').replaceChildren();
+ $('info').textContent=$('warning').textContent='';
+ $('print').disabled=!$('groups').validity.valid;
+ if($('print').disabled){$('warning').textContent='請輸入 1～20 的整數組數。';return}
+ const pages=Math.ceil((count+1)/6);
+ $('info').textContent=count+' 組＋1 列備用，每份 '+pages+' 頁。報告至少 '+count*5+' 分鐘。';
+ if(count*5+60>=100)$('warning').textContent='依原訂時間已無法另留追問及換組時間，請先調整活動安排。';
+ for(let page=0;page<pages;page++){
+  const sheet=document.createElement('article');
+  sheet.innerHTML='<header><b>國立基隆高中　行旅文史｜第 4 週</b><span></span><b>第 '+(page+1)+'／'+pages+' 頁</b></header>'+
+  '<h1>我們眼中的基隆｜田野成果自評暨同儕互評表</h1>'+
+  '<p>依上臺順序記錄，圈出自己的組別。每組都要評，包含自己這組。填入老師公布的用時，達 5 分鐘打勾。<br>簡報看圖文與證據，上臺看條理與說明。未訪成不扣分，可分享嘗試經過。全部報告後交回老師。</p>'+
+  '<table><colgroup><col style="width:6%"><col style="width:16%"><col style="width:12%"><col style="width:8%"><col style="width:8%"><col style="width:25%"><col style="width:25%"></colgroup><thead><tr><th>組別</th><th>組員座號</th><th>報告用時<br>□ 達 5 分鐘</th><th>簡報分<br>滿分 100</th><th>上臺分<br>滿分 100</th><th>互評寫一個細節<br>自評寫一個亮點</th><th>互評寫一個追問<br>自評寫一個改進方向</th></tr></thead><tbody></tbody></table>';
+  sheet.querySelector('header span').textContent='班級 '+($('room').value.trim()||'________')+'　座號 ______　報告日期 '+($('date').value||'____／____／____');
+  for(let i=page*6;i<Math.min(count+1,(page+1)*6);i++){
+   const row=sheet.querySelector('tbody').insertRow();
+   row.innerHTML='<td>'+(i===count?'備用':'')+'</td><td><i></i><i></i><i></i><i></i></td><td>___分___秒<br>□</td><td></td><td></td><td></td><td></td>';
+  }
+  $('preview').append(sheet);
+ }
+}
+document.querySelectorAll('input').forEach(e=>e.oninput=render);
+$('print').onclick=()=>window.print();
+render();
+</script>
+</body>
+</html>

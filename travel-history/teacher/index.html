@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教師管理專區｜行旅文史・基隆高中</title>
+<link rel="stylesheet" href="../style.css?v=20261215-3">
+<link rel="stylesheet" href="../learning.css?v=1">
+<style>
+.desk{padding-bottom:45px;font-size:17px;line-height:1.7;overflow-wrap:anywhere}
+.desk h2,.desk h3{line-height:1.45;color:var(--green)}
+.desk h2{font-size:25px;margin:22px 0 12px}
+.desk h3{font-size:20px;margin:10px 0 5px}
+.desk p{margin:7px 0 12px}
+.desk section,.week{scroll-margin-top:14px}
+.guide,.box,.week{background:white;border-radius:18px;padding:18px 20px;border:1px solid var(--line);box-shadow:0 4px 12px #63472209}
+.guide,.box{margin-top:18px}
+.box h2{margin-top:0}
+.desk .gold{background:#fff0ce;padding:12px 16px;border-radius:12px}
+.quick,.links{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.quick a,.links a,.links button{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid #91bdb3;background:white;font:inherit;font-weight:bold;font-size:16px;color:var(--green);text-decoration:none;padding:8px 12px;cursor:pointer}
+.quick a{flex:1 1 108px;background:var(--green);color:white}
+.links a.main-action{background:var(--green);color:white}
+.desk a:hover,.desk button:hover{text-decoration:underline}
+#reset{color:#943c26;border-color:#cb927b}
+.counts,.weeks,.halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.counts b{display:block;color:var(--green)}
+.counts progress{width:100%;height:15px;accent-color:var(--green)}
+#status{display:block;font-size:16px;color:#53655f}
+.week{border-top:5px solid var(--tint);display:flex;flex-direction:column}
+.week h3{margin-top:0}
+.week h3 a{text-decoration:none}
+.week h3 span{color:#204944;background:var(--tint);border-radius:10px;padding:4px 9px;display:inline-block;margin-right:10px;font-size:17px}
+.week p{font-size:16px;margin:4px 0}
+.week .links{margin-top:auto;padding-top:10px}
+.week label{display:flex;gap:10px;padding:9px 0;align-items:flex-start;border-top:1px dashed var(--line);cursor:pointer;font-size:16px}
+.week input{width:20px;height:20px;flex:none;margin:3px 0;accent-color:var(--green)}
+.week label:has(input:checked){color:#146356;background:#edf8f1}
+.desk summary{font-weight:bold;color:var(--green);cursor:pointer}
+.desk li{margin-bottom:7px}
+.halves>div{background:#f2f8f4;padding:12px;border-radius:14px}
+.desk .halves h3{margin-top:0}
+@media(max-width:760px){.weeks,.halves{grid-template-columns:1fr}.desk h2{font-size:22px}.desk h3{font-size:19px}.guide,.week,.box{padding:15px}.quick a{flex-basis:42%}.links a,.links button{padding:8px 10px}.counts{font-size:16px;gap:8px}}
+@media print{.top,.quick,.links,.guide,main>p.gold,#progress-box,#weeks>h2:first-child,.lesson-hero img,progress,#status{display:none!important}.desk,.week p,.week label{font-size:10pt}.desk h2{font-size:15pt;margin:8px 0}.desk h3{font-size:12pt}.week,.box{break-inside:avoid;box-shadow:none;padding:8px}.weeks{display:block}.weeks+h2,#assessment,#evidence{break-before:page}.week{margin-bottom:8px}.desk a{text-decoration:none;color:inherit}.week label{padding:2px 0}.week input{width:14px;height:14px}.lesson-hero{padding:0}.lesson-hero h1{font-size:18pt}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><span class="brand">行旅文史・基隆高中</span><a class="back" href="../index.html#toolkit">← 回學習工具</a></div></nav>
+<header class="lesson-hero"><div class="wrap"><div>
+<span class="eyebrow">115 學年度第二學期・教師預覽</span>
+<h1>教師管理專區</h1><p>九週備課、課堂操作與教學成果檢核</p>
+</div><img src="../icon-teacher.webp" alt=""></div></header>
+<main class="wrap desk">
+<nav class="quick" aria-label="教師常用功能"><a href="#weeks">九週教學</a><a href="#assessment">評量與列印</a><a href="#evidence">成果證據</a><a href="#resources">教材工具</a></nav>
+<p class="gold"><strong>本頁公開可見，未設教師登入。</strong>勾選只記錄這個瀏覽器的備課狀態。無法查看全班繳交、學生草稿或成績。請用自己的裝置，名冊與已填評量表請另行保管。</p>
+<section class="box" id="progress-box">
+<h2>我的教學進度</h2>
+<div class="counts">
+<div><b>課前準備　<output id="prep-count">0／9</output></b><progress aria-label="課前準備" id="prep-bar" value="0" max="9"></progress></div>
+<div><b>課後檢核　<output id="proof-count">0／9</output></b><progress aria-label="課後檢核" id="proof-bar" value="0" max="9"></progress></div>
+</div>
+<p>每週各有兩個勾選項目。課後只核對當週適用的證據，沿用原有成果，無須請學生重填。調課時依實際授課進度檢核。</p>
+<div class="links"><a id="resume" href="#w1" class="main-action">前往待備課週次</a><button id="export" type="button">匯出檢核表 TXT</button><button id="print" type="button">列印教學清單</button><button id="reset" type="button">清除本頁勾選</button></div>
+<output id="status" role="status">勾選後自動保留在本機，不會同步到其他裝置。</output>
+<noscript>啟用 JavaScript 才能儲存及匯出勾選。教材與下載連結仍可使用。</noscript>
+</section>
+<section id="weeks">
+<h2>九週教學｜兩個學習循環</h2>
+<details class="guide"><summary>調課備案｜集中借課後需要還課</summary>
+<p>原定九週 18 節，共 900 分鐘。一般週次以 100 分鐘安排。走讀及實作含集合、移動與收尾，實際時段依校內調課確認。</p>
+<p>需要還課時，第 1～5 週照常，第 6～7 週合併為一次料理實作。第 8 週使用<a href="../cycle02/week07.html">料理分享與反思教材</a>，<a href="../projects/index.html">創作工坊</a>改供自主學習。第 9 週照常發表。請提前提醒學生準備專題。</p>
+</details>
+<h2>第一循環｜看見基隆移工與新住民</h2>
+<div class="weeks" style="--tint:#bfe5dc">
+<article class="week" id="w1">
+<h3><span>第 1 週</span><a href="../cycle01/week01.html">看見移工｜《九槍》 →</a></h3>
+<p>本週不用 AI。課程介紹與規劃各 5 分鐘，觀影約 80 分鐘，WSQR 10 分鐘。片長接近 90 分鐘時，未完題目留到第 2 週補。</p><div class="links"><a href="../cycle01/week01.html#plan">規劃單</a><a href="../cycle01/week01.html#film">觀影導學</a><a href="../cycle01/week01.html#wsq">四題 WSQR</a></div>
+<label><input type="checkbox" id="prep-1" autocomplete="off">課前｜確認公播版本、音量及替代學習安排</label>
+<label><input type="checkbox" id="proof-1" autocomplete="off">課後｜檢視初始印象、目標與觀影提問</label></article>
+<article class="week" id="w2">
+<h3><span>第 2 週</span><a href="../cycle01/week02.html">理解移工｜為什麼直播？ →</a></h3>
+<p>主文指定段落必讀，後記選讀。先比較人物，回原文核對 AI，再練習接住一句短答。</p><div class="links"><a href="../cycle01/week02.html#reading">文章</a><a href="../cycle01/week02.html#ai">慢 AI</a><a href="../cycle01/week02.html#followup">追問演練</a><a href="../knowledge/index.html#news">時事觀察站</a></div>
+<label><input type="checkbox" id="prep-2" autocomplete="off">課前｜備妥閱讀分工、核准路線與追問情境</label>
+<label><input type="checkbox" id="proof-2" autocomplete="off">課後｜核對原文證據、AI 修正與小組分工</label></article>
+<article class="week" id="w3">
+<h3><span>第 3 週</span><a href="../cycle01/week03.html">走進基隆｜田野調查 →</a></h3>
+<p>小組實訪或現場觀察至少 5 處，觀察 1 店 3 品並比較。準備至少 3 題，嘗試訪談 1 人約 5～10 分鐘。個人選 3 張照片，可用文字或手繪替代。</p><div class="links"><a href="../cycle01/week03.html#route">行程安全</a><a href="../cycle01/week03.html#talk">九宮格訪談</a><a href="../fieldwork/index.html">工作站</a></div>
+<label><input type="checkbox" id="prep-3" autocomplete="off">課前｜確認集合、交通、安全範圍、聯絡與拒訪處理</label>
+<label><input type="checkbox" id="proof-3" autocomplete="off">課後｜檢視地圖、商品比較、匿名訪談或嘗試、故事紀錄</label></article>
+<article class="week" id="w4">
+<h3><span>第 4 週</span><a href="../cycle01/week04.html">田野成果分享與反思 →</a></h3>
+<p>以 5 組為例，報告至少共 25 分鐘。整理證據 15 分、查證 25 分、導學與反思各 10 分，剩餘 15 分供追問、填表和換組。</p><div class="links"><a href="week04.html">製作紙本</a><a href="../cycle01/week04.html#check">證據查證</a><a href="../cycle01/week04.html#guide">誰在看誰？</a><a href="../cycle01/week04.html#reflect">反思單</a></div>
+<label><input type="checkbox" id="prep-4" autocomplete="off">課前｜確認組數、印製紙本及準備計時</label>
+<label><input type="checkbox" id="proof-4" autocomplete="off">課後｜收回紙本，核對查證修正與第一循環反思</label></article>
+</div><h2>第二循環｜餐桌上的爪哇、創作與實踐</h2><div class="weeks" style="--tint:#ffe2a4">
+<article class="week" id="w5">
+<h3><span>第 5 週</span><a href="../cycle02/week05.html">舌尖上的歷史 →</a></h3>
+<p>用 V3.3 影片引出食材傳播與飲食交流。先有推論，再查證。試排菜單僅供準備，實際菜色與 MEGA 老闆確認。</p><div class="links"><a href="../cycle02/week05.html#plan">規劃單</a><a href="../cycle02/week05.html#watch">播放影片</a><a href="../cycle02/week05.html#wsq">WSQ</a><a href="../cycle02/week05.html#menu">菜單試排</a></div>
+<label><input type="checkbox" id="prep-5" autocomplete="off">課前｜試播字幕、確認組別及料理準備</label>
+<label><input type="checkbox" id="proof-5" autocomplete="off">課後｜核對規劃單、WSQ、食材推論和交流提問</label></article>
+<article class="week" id="w6">
+<h3><span>第 6 週</span><a href="../cycle02/week06-07.html">印尼料理實作與交流 →</a></h3>
+<p>優先 09:00～13:00，備用 09:50～13:10，均含用餐與清潔。預計最多五組、一組一道菜，每人預算約 200 元，依確認結果調整。</p><div class="links"><a href="../cycle02/week06-07.html#time">切換時程</a><a href="../cycle02/week06-07.html#team">分工</a><a href="../cycle02/week06-07.html#camera">拍攝</a><a href="../cycle02/week06-07.html#clean">清潔</a></div>
+<label><input type="checkbox" id="prep-6" autocomplete="off">課前｜核對借課、教室、菜單、飲食限制與安全分工</label>
+<label><input type="checkbox" id="proof-6" autocomplete="off">課後｜核對場地復原及已獲同意的實作紀錄</label></article>
+<article class="week" id="w7">
+<h3><span>第 7 週</span><a href="../cycle02/week07.html">料理成果分享與反思 →</a></h3>
+<p>第一節整理展示、核對推論並試講。第二節以五組各分享 5 分、交流換組 1 分安排。使用原有照片或影片，不要求剪片。</p><div class="links"><a href="../cycle02/week07.html#work">製作展示頁</a><a href="../cycle02/week07.html#show">上臺分享</a><a href="../cycle02/week07.html#feedback">回饋</a><a href="../cycle02/week07.html#reflect">反思單</a></div>
+<label><input type="checkbox" id="prep-7" autocomplete="off">課前｜試開展示檔，確認投影僅顯示小組成果</label>
+<label><input type="checkbox" id="proof-7" autocomplete="off">課後｜檢視分享、同儕回饋和第二循環反思</label></article>
+<article class="week" id="w8">
+<h3><span>第 8 週</span><a href="../cycle02/week08.html">AI 跨文化專題創作工坊 →</a></h3>
+<p>以專題 H 兩段精選示範。A～H 八選一，每人獨立創作。以初稿或首次生成為目標，若仍在等待，保留提示詞及修正方向即可。</p><div class="links"><a href="../cycle02/week08.html#teacher">課程安排</a><a href="../cycle02/week08.html#project-h">共同示範</a><a href="../projects/index.html">八種專題</a><a href="../cycle02/week08.html#finish">進度檢核</a></div>
+<label><input type="checkbox" id="prep-8" autocomplete="off">課前｜確認工具權限與替代方案，試播示範</label>
+<label><input type="checkbox" id="proof-8" autocomplete="off">課後｜檢視選題、來源與初稿或生成歷程，工作卡選用</label></article>
+<article class="week" id="w9">
+<h3><span>第 9 週</span><a href="../cycle02/week09.html">AI 跨文化專題成果展 →</a></h3>
+<p>以 20 人為例，兩節各 10 人。先備妥發表順序和展示權限，下一位提前就位。切換分頁時倒數持續，換人需手動操作。</p><div class="links"><a href="../cycle02/week09.html#plan">兩節流程</a><a href="../cycle02/week09.html#timer">3 分鐘計時</a><a href="../cycle02/week09.html#show">作品展示</a><a href="../cycle02/week09.html#paper">互評說明</a></div>
+<label><input type="checkbox" id="prep-9" autocomplete="off">課前｜印妥評量表，確認音效、投影、倒數及換場</label>
+<label><input type="checkbox" id="proof-9" autocomplete="off">課後｜收回紙本，核對個人作品、AI 查證與展出同意</label></article>
+</div>
+</section>
+<section class="box" id="assessment">
+<h2>評量與表單列印</h2>
+<h3>第 4 週｜田野成果分享</h3>
+<p>每人一份，依報告順序填寫所有組別，圈出自己這組。每組至少 5 分鐘，另計提問、填表與換組。簡報與上臺各以 100 分評分，分別看圖文與證據、表達與條理。未訪成不扣分，可說明嘗試經過與替代證據。</p>
+<p>評別組寫細節和追問，評本組寫亮點與改進方向。組員座號只填紙本，發表結束後收回。</p>
+<div class="links"><a class="main-action" href="week04.html">依組數製表、列印或存 PDF</a><a href="week04.html" download="week04.html">下載離線製表頁 HTML</a><a href="../cycle01/week04.html#listen">學生填表說明</a></div>
+<h3>第 7 週｜料理分享</h3>
+<p>聽別組時記一個發現、一個追問。本組寫一項優點及改進方向。個人回饋不投影，採紙本時免重填。</p>
+<h3>第 8～9 週｜個人專題與全員發表</h3>
+<p>八選一，個人完成。直接展示作品，無須另做簡報。每人 3 分鐘含換場，說明創作問題、展示 60 秒精選、對照 AI 與原文，再說出新理解。最後 15 秒換場。</p>
+<p>20 人各發一份，A4 橫式雙面、短邊翻頁。正面第 01～10 位，背面第 11～20 位。每列填專題代號、四項各圈 1～5 分並寫一句評語。自評列標 ★，背面另寫滿意之處、原因和改進方向。</p>
+<div class="halves"><div><b>文化理解與作品表現</b><br>是否交代脈絡、尊重差異？作品是否完整、有創意，讓觀眾理解主題？</div><div><b>AI 素養與口語表達</b><br>能否提出原始證據，解釋保留或修正的理由？發表是否清楚有條理？</div></div>
+<p>5 非常好、4 良好、3 符合基本要求、2 仍需加強、1 明顯不足。避免依人氣或工具難度評分。</p>
+<p class="gold">下課前收回紙本，核對每人 19 筆互評與 1 筆自評。未繳交扣分。互評僅供教師參考，不直接計入作品成績。正式配分與扣分額度依教師公告。</p>
+<div class="links"><a class="main-action" href="../cycle02/week09-review.pdf" download>下載第 9 週空白評量表 PDF</a><a href="../cycle02/week09.html#paper">評量說明</a><a href="../projects/index.html#topics">A～H 成果標準</a></div>
+</section>
+<section class="box" id="evidence">
+<h2>教學成果證據｜四學與三表單</h2>
+<p>每個循環保留具代表性的學習片段，讓人看見學生如何從原先想法走到查證與反思。以下是整理線索，可直接取用既有成果。</p>
+<div class="halves">
+<div><h3>第一循環｜社會思考</h3>
+<p><a href="../cycle01/week01.html#plan">規劃單</a> → <a href="../cycle01/week01.html#wsq">《九槍》WSQR</a> → <a href="../cycle01/week04.html#reflect">反思單</a></p>
+<p>自學看初始印象與提問。組內共學看閱讀證據、走讀分工與匿名紀錄。組間互學看簡報和紙本回饋。教師導學看「誰在看誰？」提問及學生修正。</p></div>
+<div><h3>第二循環｜社會實踐、創作與實踐</h3>
+<p><a href="../cycle02/week05.html#plan">規劃單</a> → <a href="../cycle02/week05.html#wsq">飲食 WSQ</a> → <a href="../cycle02/week07.html#reflect">反思單</a></p>
+<p>自學看飲食問題。組內共學看料理推論與實作。組間互學看分享和回饋。教師導學看如何查證食材傳播。第 8～9 週沿用兩循環證據，不必重填反思單。</p></div>
+</div>
+<p>AI 歷程可選一組原始提問、AI 說法、原文與最後判斷。查證後保留原說法也能呈現學習。模擬訪談不能當作實訪。</p>
+<p>只保留有適當同意的影音。公開前另確認創作者與當事人意願、去識別、來源、授權及 AI 標示。課堂展示不等於同意公開。</p>
+<div class="links"><a href="#progress-box">回檢核表匯出</a><a href="../museum/index.html#students">公開展出條件</a></div>
+</section>
+<section class="box" id="resources"><h2>教材工具與使用範圍</h2>
+<div class="links">
+<a href="../chatbot/index.html">小旅 Lumi</a><a href="../knowledge/index.html">行旅文史知識庫</a><a href="../forms/index.html">自主學習三表單</a><a href="../fieldwork/index.html">田野調查工作站</a><a href="../projects/index.html">AI 專題創作工坊</a><a href="../portfolio/index.html">我的學習歷程</a><a href="../museum/index.html">多元文化數位博物館</a>
+</div>
+<p>第 1 週不使用 AI。其餘週次依任務安排，先讓學生自己思考，再使用核可工具。外部平台需確認帳號與權限，勿把個資交給 AI。</p>
+<p>投影前請使用沒有學生草稿的瀏覽器設定檔。各週及「我的學習歷程」只讀取當前瀏覽器的資料。學生請自行匯出保管，勿把共用裝置上的資料當作全班紀錄。</p>
+</section>
+</main>
+<script src="index.js"></script>
+</body>
+</html>
