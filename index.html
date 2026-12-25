@@ -32,11 +32,13 @@ const groupIntro={'必修歷史':'依照老師指定的章節學習。','選修�
 const look=c=>looks[c.id]||{},picName=c=>look(c).pic||c.id,picUrl=c=>'assets/site/img/c_'+picName(c)+'.webp';
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
 const byId=id=>document.getElementById(id);
+// 這幾冊點首頁卡片就直接進第一個 lesson 的網址（專區或章節目錄），不經過中間頁；舊連結 #book1 等會自動轉過去。
+const direct=['book1','book2','book3','elective1'],target=c=>direct.includes(c.id)&&c.lessons[0]?c.lessons[0].url:'';
 for(const group of [...new Set(courses.map(c=>c.group))]){
   const grid=el('div',null,'grid');
   for(const c of courses.filter(c=>c.group===group)){
     const open=c.lessons.some(l=>l.url),a=el('a',null,'card course t-'+picName(c)),pic=el('div',null,'pic'),img=el('img'),bd=el('div',null,'bd');
-    a.href='#'+c.id;a.dataset.course=c.id;img.src=picUrl(c);img.alt='';img.loading='lazy';pic.append(img);
+    a.href=target(c)||'#'+c.id;a.dataset.course=c.id;img.src=picUrl(c);img.alt='';img.loading='lazy';pic.append(img);
     bd.append(el('h3',c.name),el('p',look(c).intro),el('span',open?(look(c).status||'進入教材')+' →':'教材待新增','go'+(open?'':' off')));
     a.append(pic,bd);grid.append(a);
   }
@@ -44,6 +46,7 @@ for(const group of [...new Set(courses.map(c=>c.group))]){
 }
 function render(){
   const c=courses.find(c=>c.id===location.hash.slice(1));
+  if(c&&target(c)){location.replace(target(c));return}
   byId('home').hidden=!!c;byId('course').hidden=!c;
   document.body.className=c?'entry t-'+picName(c):'t-home';
   if(!c)return;
