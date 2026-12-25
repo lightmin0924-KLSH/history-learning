@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#18354b"><title>高中歷史自主學習平台</title><script defer src="/history-learning/assets/site/visit.js"></script><link rel="stylesheet" href="assets/site/site.css"></head><body class="t-home">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#18354b"><title>高中歷史自主學習平台</title><script defer src="/history-learning/assets/site/visit.js"></script><link rel="stylesheet" href="assets/site/site.css"><style>#visits{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin:0 0 14px;font-family:var(--font)}#visits[hidden]{display:none}#visits span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 18px;font-size:17px;color:var(--ink)}#visits b{color:var(--c);margin-left:4px}#visits small{flex-basis:100%;font-size:14px;color:#d5dee5}</style></head><body class="t-home">
 <div class="topbar"><div class="in"><b>高中歷史自主學習平台</b></div></div><div class="goldline"></div>
 <section id="home"><div class="hero "><div class="art"><div class="snaps"><figure><img src="assets/site/img/c_book2.webp" alt=""><figcaption>東亞</figcaption></figure><figure><img src="assets/site/img/c_book1.webp" alt=""><figcaption>臺灣</figcaption></figure><figure><img src="assets/site/img/c_book3.webp" alt=""><figcaption>世界</figcaption></figure></div></div><div class="in"><div class="txt"><p class="eye">自主閱讀・互動練習・歷史探究</p><h1>高中歷史<br>自主學習平台</h1><p>翻開一本書，走進一段歷史。<br>選好課程，就可以出發。</p><div class="chips"><span>必修歷史</span><span>選修歷史</span><span>專題課程</span></div></div></div><svg class="wave" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14Q125 34 250 14T500 14T750 14T1000 14V34H0Z" fill="#fff6e8"/></svg></div>
 <main class="main"><p class="card guide">請選擇你的課程專區，依照教師指定的章節進行學習。</p><div id="groups"></div></main></section>
 <section id="course" class="main" hidden><button class="back" id="back" type="button">← 返回課程首頁</button><div class="chead"><img id="coursePic" alt=""><div><h2 id="courseTitle" tabindex="-1"></h2><p id="courseIntro"></p></div></div><div id="lessons"></div></section>
-<footer class="foot">高中歷史自主學習平台 · 教學使用</footer>
+<footer class="foot"><div id="visits" hidden><span>今日造訪 <b id="visitDay"></b></span><span>累計造訪 <b id="visitAll"></b></span><small>約每 4 小時更新</small></div>高中歷史自主學習平台 · 教學使用</footer>
 <script>
 // To add a published lesson, insert an object with title, description and relative url into its course's lessons array.
 const courses=[
@@ -62,4 +62,10 @@ function render(){
   title.focus();window.scrollTo(0,0);
 }
 byId('back').addEventListener('click',()=>{location.hash=''});window.addEventListener('hashchange',render);render();
+// 頁尾造訪人數：讀不到累計數字時整塊不顯示，不影響首頁。計數方式見 assets/site/visit.js。
+const visitCount=p=>fetch('https://klsh-visit.goatcounter.com/counter/'+p+'.json').then(r=>r.ok?r.json():null).then(d=>d&&/\d/.test(d.count)?d.count.replace(/[^\d]/g,'').replace(/\B(?=(\d{3})+$)/g,','):null).catch(()=>null);
+Promise.all([visitCount('/day/'+new Date(Date.now()+288e5).toISOString().slice(0,10)),visitCount('/all')]).then(([d,a])=>{
+  if(!a||a==='0')return;
+  byId('visitDay').textContent=d&&d!=='0'?d+' 人':'更新中';byId('visitAll').textContent=a+' 人次';byId('visits').hidden=false;
+});
 </script></body></html>
