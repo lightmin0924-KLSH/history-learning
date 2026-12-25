@@ -55,6 +55,7 @@
 
 | 日期 | 執行者 | 修改的檔案 | 內容 | 未完成／待確認 |
 |---|---|---|---|---|
+| 2026-12-25 | ChatGPT | `index.html`、`AI-RULES.md` | 行旅文史課程入口改為直接進入 `travel-history/index.html`，不再經過「專區建置中／開始學習」中間頁；保留行旅文史專區內部首頁與既有教材，其他課程入口不變。還原點：提交 6b99257 | 公開部署及實體裝置測試待確認 |
 | 2026-12-25 | Claude | `index.html`、`AI-RULES.md` | 教師指定：拿掉首頁各冊的中間頁。第一冊、第二冊直接進自主學習專區，第三冊、選修歷史 I 直接進第6章目錄；舊連結 `#book1`、`#book2`、`#book3`、`#elective1` 自動轉到同一頁。行旅文史與尚無教材的課程仍用原本的中間頁。日後某冊有兩個以上入口時，請把它從 `index.html` 的 `direct` 拿掉。各章網頁、登入、紀錄與使用人數計算不變。還原點：提交 bc63247 | 未用實體手機測試 |
 | 2026-12-25 | Claude | `assets/site/visit.js`、`AI-RULES.md` | 使用人數計算：送不出去時隔幾秒重試，最多 5 次，避免全班同時打開時漏計；各頁面不變。還原點：提交 71fe2bd | 未用實體手機測試 |
 | 2026-12-25 | Claude | 新增 `assets/site/visit.js`；首頁、`book1/`、`book2/`、`book3/`、`ch07/`、`elective1/`、`travel-history/` 共 53 個學生頁各加一行；`AI-RULES.md` | 教師指定：用 GoatCounter 計算使用人數。只送頁面路徑、網頁標題、外部來源網站與螢幕大小，不送網址參數、姓名、班級座號或作答。內容、題目、代碼、登入及紀錄程式不變。`teacher/`、`travel-history/teacher/` 與轉址頁 `chapter06.html` 不計。**之後新增學生頁，或重新產生既有頁面，請在 `</title>` 後保留或加上這一行：** `<script defer src="/history-learning/assets/site/visit.js"></script>` 。還原點：提交 c6a05e8 | 未用實體手機測試 |
