@@ -28,19 +28,28 @@
     } catch (e) {}
 
     /* 全班同時打開時，計數網站可能擋下太密集的紀錄，隔幾秒再試，最多 5 次。 */
-    var tries = 0;
-    var send = function () {
+    var hit = function (site, path, title, from, tries) {
       var img = new Image();
       img.onerror = function () {
-        if (++tries < 5) setTimeout(send, tries * 3000 + Math.random() * 7000);
+        if (tries < 5) setTimeout(function () { hit(site, path, title, from, tries + 1); }, tries * 3000 + Math.random() * 7000);
       };
       img.referrerPolicy = 'no-referrer';
-      img.src = 'https://klsh-history.goatcounter.com/count' +
-        '?p=' + encodeURIComponent(location.pathname.replace(/index\.html$/, '')) +
-        '&t=' + encodeURIComponent(document.title) +
-        '&r=' + encodeURIComponent(ref) +
+      img.src = 'https://' + site + '.goatcounter.com/count' +
+        '?p=' + encodeURIComponent(path) +
+        '&t=' + encodeURIComponent(title) +
+        '&r=' + encodeURIComponent(from) +
         '&s=' + [screen.width, screen.height, window.devicePixelRatio || 1].join(',') +
         '&rnd=' + Math.random().toString(36).slice(2, 8);
+    };
+    var send = function () {
+      hit('klsh-history', location.pathname.replace(/index\.html$/, ''), document.title, ref, 1);
+      /* 首頁「今日／累計造訪」：每個瀏覽器每天（臺灣時間）只記一次，另存在 klsh-visit。
+         瀏覽器裡只存日期，不存任何身分資料。 */
+      var day = new Date(Date.now() + 288e5).toISOString().slice(0, 10), seen = '';
+      try { seen = localStorage.getItem('klsh-visit-day'); localStorage.setItem('klsh-visit-day', day); } catch (e) {}
+      if (seen === day) return;
+      hit('klsh-visit', '/day/' + day, day + ' 造訪人數', '', 1);
+      hit('klsh-visit', '/all', '累計造訪人次', '', 1);
     };
     if (document.visibilityState === 'visible') return send();
     document.addEventListener('visibilitychange', function once() {
