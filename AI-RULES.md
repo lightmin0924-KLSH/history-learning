@@ -55,6 +55,7 @@
 
 | 日期 | 執行者 | 修改的檔案 | 內容 | 未完成／待確認 |
 |---|---|---|---|---|
+| 2026-12-25 | ChatGPT | `index.html` | 依教師指定，首頁主標題、分頁標題、頂欄與頁尾統一為「基隆高中歷史自主學習平台」。 | 已核對 main，待確認 Pages 部署。 |
 | 2026-12-25 | Claude | `book1/06-1.html`、`book1/06-2.html`、`book1/06-1-opening.mp4`、`book1/06-2-opening.mp4`（新增）、`book1/index.html`、`index.html`、`AI-RULES.md` | 教師同意：第一冊第6章兩節上線（只有自由複習，課程代碼 book1、節次代碼 06A、06B），專區頁開放第8、9節，首頁按鈕加上第6章。第11節自主複習尚未製作，完成後首頁再改「全冊開放中」。其他章節不變。還原點：提交 1de66f7 | 尚未接指定自主學習登入；未用實體手機測試 |
 | 2026-12-25 | ChatGPT | travel-history/news/index.html、travel-history/knowledge/index.html | 增列公視東南亞美食音樂祭及內政部基隆移民服務統計，保留長照選讀並加入雙向連結。 | 提交後檢查 Pages 與跨裝置顯示 |
 | 2026-12-25 | ChatGPT | travel-history/teacher/index.html | 同步評量規準範例，區分學生紙本 1～5 分、教師四項各 8 分與繳表 3 分。 | 前次 Pages 仍在 Checkout，待核對公開版 |
