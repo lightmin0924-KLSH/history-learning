@@ -27,8 +27,13 @@
       if (r.hostname !== location.hostname) ref = r.origin + r.pathname;
     } catch (e) {}
 
+    /* 全班同時打開時，計數網站可能擋下太密集的紀錄，隔幾秒再試，最多 5 次。 */
+    var tries = 0;
     var send = function () {
       var img = new Image();
+      img.onerror = function () {
+        if (++tries < 5) setTimeout(send, tries * 3000 + Math.random() * 7000);
+      };
       img.referrerPolicy = 'no-referrer';
       img.src = 'https://klsh-history.goatcounter.com/count' +
         '?p=' + encodeURIComponent(location.pathname.replace(/index\.html$/, '')) +
