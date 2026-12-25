@@ -16,7 +16,8 @@
 <nav class="top"><div class="wrap"><span class="brand"><img class="brand-art" src="../lumi.webp" alt="" width="29" height="29">行旅文史・基隆高中</span><div class="lesson-nav"><a class="back" href="../index.html">← 行旅文史首頁</a><a class="back" href="../../index.html">歷史平台</a></div></div></nav>
 <header class="lesson-hero"><div class="wrap"><div><span class="eyebrow">115學年度第二學期・教師預覽｜V1.0</span><h1>小旅 Lumi｜AI跨文化探究學伴</h1><p>陪你走讀世界，看見不同文化。</p></div><img src="../lumi.webp" alt="小旅 Lumi"></div></header>
 <main class="wrap lesson-main">
-<p class="notice"><strong>教師預覽：</strong>第一週與補寫 WSQR 均不用 AI。第五週先獨立完成規劃與 WSQ，組內分享、選題並形成初步推論後才用 AI。本頁提供學習任務與提示詞，不會呼叫AI服務、產生即時回答或保存對話。勿輸入姓名、座號、學號、私人影像或受訪者個資。</p>
+<p class="notice"><strong>教師預覽：</strong>第一週與補寫 WSQR 均不用 AI。第五週先獨立完成規劃與 WSQ，組內分享、選題並形成初步推論後才用 AI。本站提供提示詞，不會產生即時回答或保存外部對話。勿輸入姓名、座號、學號、私人影像或受訪者個資。</p>
+<section class="panel lumi-service"><h2>Gemini 小旅｜主要入口</h2><p>先選週次，複製任務提示，再開啟 Gemini 小旅貼上提問。請使用教師指定的帳號，實際權限依帳號而定。</p><button type="button" class="btn" data-open-lumi="" hidden>選擇週次，開啟小旅 ↗</button></section>
 <section class="panel" aria-labelledby="modes-title"><h2 id="modes-title">今天想和小旅一起探索什麼？</h2>
 <div class="ai-box"><img src="../lumi.webp" alt=""><div><p>嗨！我是小旅 Lumi！我會先聽你的想法，再陪你找證據，一次只問一個主要問題，不替你完成作業。</p><p class="small">選擇當週教師指定的任務，先思考，再使用AI。不必每週使用所有模式。</p></div></div>
 <div class="lumi-modes" aria-label="六大學習模式"><button type="button" class="mode-card" data-mode="plan" aria-pressed="false"><span class="mode-no">01</span><strong>自主學習規劃室</strong><span class="mode-role">Tutor｜AI導師</span><span class="mode-desc">聚焦問題、設定目標、規劃資源與時間。</span></button>
@@ -28,14 +29,14 @@
 <div class="field"><label for="mode">學習任務（包含原有課程任務）</label><select id="mode" class="prompt-mode"><optgroup label="六大學習模式"><option value="plan">自主學習規劃室</option><option value="think">慢AI思辨教室</option><option value="verify">AI查證研究室</option><option value="field">田野調查工作站</option><option value="create">跨文化創作工坊</option><option value="reflect">學習反思日誌</option></optgroup><optgroup label="原有課程任務"><option value="規劃學習">規劃學習</option><option value="人權思辨">人權思辨</option><option value="跨文本閱讀">跨文本閱讀</option><option value="AI偏誤檢核">AI偏誤檢核</option></optgroup></select></div>
 <noscript><p class="check-note">請啟用 JavaScript 以使用提示詞切換與複製功能。</p></noscript>
 <h3 id="selected-title">自主學習規劃室</h3><p id="selected-desc" class="small"></p>
-<h3>因材網用｜學科任務短指令</h3><p class="small">若教師已指派專屬小旅，可直接選擇對應功能，或貼入此任務指令。一般 e度 模式可能拒絕部分指令，尚未逐一實測。</p><pre id="short-prompt" class="prompt-output"></pre>
+<h3>任務短指令</h3><p class="small">也可以複製所選模式的短指令，貼到 Gemini 小旅，再補上自己的想法。</p><pre id="short-prompt" class="prompt-output"></pre>
 <p class="small" id="short-count"></p><div class="actions"><button class="btn" id="copy-short" type="button">複製短指令</button></div>
 <details><summary>備用｜完整角色提示詞</summary><p class="small">僅用於教師核准、支援長提示詞的AI工具。</p><pre id="prompt" class="prompt-output"></pre><div class="actions"><button class="btn alt" id="copy" type="button">複製完整提示詞</button></div></details>
 <div id="copy-status" class="status-live" role="status" aria-live="polite"></div>
 </section>
-<section class="panel lumi-service"><h2>與小旅 Lumi 對話</h2><p>複製提示後，自行貼到教師核准的 Gemini 小旅。學生帳號權限待確認。</p><button type="button" class="btn" data-open-lumi="" hidden>選擇週次，開啟小旅 ↗</button><p><span class="tag">因材網｜備用入口</span></p><p>專屬小旅已在因材網教師測試介面建立並完成初步慢AI測試。學生須依教師通知加入班級，待任務指派完成後，登入因材網並開啟指定的小旅任務。</p><div class="actions"><a class="btn" href="https://adl.edu.tw/" target="_blank" rel="noopener noreferrer">前往教育部因材網（另開視窗）</a><a class="btn alt" href="../cycle01/week02.html">返回第2週</a></div>
-<p class="small">此為因材網一般入口，並非專屬小旅直達連結；學生端尚未完成測試。</p>
-<div class="lumi-pending"><strong>站內即時AI對話｜準備中</strong><p class="small">尚未取得因材網API或官方嵌入授權；目前不能在此傳送訊息，亦未啟用其他AI服務。</p><textarea disabled aria-label="尚未開放的即時對話" placeholder="待確認官方授權與安全機制後開放" rows="2"></textarea></div></section>
+<section class="panel"><h2>其他使用方式</h2><details><summary>備用｜因材網 e度（限教師已指派的任務）</summary><p>專屬小旅已在因材網教師測試介面建立並完成初步慢AI測試。學生須依教師通知加入班級，待任務指派完成後，登入因材網並開啟指定的小旅任務。</p><div class="actions"><a class="btn" href="https://adl.edu.tw/" target="_blank" rel="noopener noreferrer">前往教育部因材網（另開視窗）</a><a class="btn alt" href="../cycle01/week02.html">返回第2週</a></div>
+<p class="small">此為因材網一般入口，並非專屬小旅直達連結；學生端尚未完成測試。</p></details>
+<div class="lumi-pending"><strong>站內即時AI對話｜準備中</strong><p class="small">目前無法在站內傳送訊息，請從上方入口前往 Gemini 小旅。</p><textarea disabled aria-label="尚未開放的即時對話" placeholder="待確認官方授權與安全機制後開放" rows="2"></textarea></div></section>
 <section class="panel"><h2>如何留下AI學習證據？</h2><ol><li>先寫下自己的想法，再依教師指定任務與小旅對話。</li><li>每次回答一個問題；若AI直接代寫，請它改用追問。</li><li>保留必要且不含個資的關鍵提示詞、回答、原始來源與日期。</li><li>記下採納、修正或拒絕AI建議的理由，返回當週教材或學習單整理；第2週可回到課堂草稿填寫。</li></ol><p class="small">AI文字不是原始證據，模擬不能替代真實訪談。本站尚未串接正式Chatbot或雲端學習歷程，不會代替學生繳交作業。</p></section>
 </main><footer class="footer"><strong>從看見、理解到行動</strong><small>基隆高中・行旅文史・教案 V3.2｜小旅教師預覽</small></footer>
 <script>(()=>{"use strict";
