@@ -33,7 +33,7 @@ const look=c=>looks[c.id]||{},picName=c=>look(c).pic||c.id,picUrl=c=>'assets/sit
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
 const byId=id=>document.getElementById(id);
 // 這幾冊點首頁卡片就直接進第一個 lesson 的網址（專區或章節目錄），不經過中間頁；舊連結 #book1 等會自動轉過去。
-const direct=['book1','book2','book3','elective1'],target=c=>direct.includes(c.id)&&c.lessons[0]?c.lessons[0].url:'';
+const direct=['book1','book2','book3','elective1','travel-history'],target=c=>direct.includes(c.id)&&c.lessons[0]?c.lessons[0].url:'';
 for(const group of [...new Set(courses.map(c=>c.group))]){
   const grid=el('div',null,'grid');
   for(const c of courses.filter(c=>c.group===group)){
