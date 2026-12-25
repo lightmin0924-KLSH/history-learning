@@ -44,3 +44,21 @@
 }
 @media(max-width:580px){#choices .project-grid{grid-template-columns:1fr}}
 @media print{[data-th-art]::after{display:none!important}.weeks li[data-th-art]{display:block}}
+
+/* 完整任務：左側沿用原說明，右側放大水彩圖，後續表單與操作區仍全寬。 */
+.th-task-intro[data-th-art]{
+ display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,18vw,184px);
+ align-items:start;column-gap:clamp(14px,2.7vw,30px);
+}
+.th-task-copy{min-width:0;overflow-wrap:break-word}
+.th-task-intro[data-th-art]::after{
+ display:block;width:100%;height:auto;aspect-ratio:1;align-self:start;margin:0;
+}
+.th-task-intro.th-task-compact[data-th-art]{grid-template-columns:minmax(0,1fr) clamp(100px,14vw,140px)}
+@media(max-width:900px){
+ .th-task-intro[data-th-art],.th-task-intro.th-task-compact[data-th-art]{grid-template-columns:minmax(0,1fr) 100px;column-gap:14px}
+}
+@media(max-width:650px){
+ .th-task-intro[data-th-art],.th-task-intro.th-task-compact[data-th-art]{grid-template-columns:minmax(0,1fr) 52px;column-gap:10px}
+}
+@media print{.th-task-intro[data-th-art]{display:block}}
