@@ -1,3 +1,15 @@
+/* 獨立載入共用教材問題回報；不受造訪計數停用或失敗影響。 */
+(function () {
+  'use strict';
+  try {
+    if (window.top !== window) return;
+    var script = document.createElement('script');
+    script.src = '/history-learning/assets/site/feedback.js?v=20261225';
+    script.async = true;
+    document.head.appendChild(script);
+  } catch (e) {}
+})();
+
 /* 網站使用人數（GoatCounter，代碼 klsh-history）。
    只送出：頁面路徑、網頁標題、從哪個外部網站連來（不含參數）、螢幕大小。
    不送出網址參數、# 後的內容、姓名、班級座號或作答；不載入外部程式，不用 cookie。
