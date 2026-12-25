@@ -55,6 +55,7 @@
 
 | 日期 | 執行者 | 修改的檔案 | 內容 | 未完成／待確認 |
 |---|---|---|---|---|
+| 2026-12-25 | ChatGPT | travel-history/teacher/index.html | 同步評量規準範例，區分學生紙本 1～5 分、教師四項各 8 分與繳表 3 分。 | 前次 Pages 仍在 Checkout，待核對公開版 |
 | 2026-12-25 | Claude | `book1/05.html`、`book1/05-opening.mp4`（新增）、`book1/01～04-2.html`、`book1/02-opening.mp4`、`book1/03-1-opening.mp4`、`book1/index.html`、`index.html`、`AI-RULES.md` | 教師同意：第一冊第5章上線（只有自由複習，節次代碼 05）。第1～4章：清代男性髮型換新圖，第3章三張 1910 年代以前的圖加辮子備註，換行改成先在標點處、人名地名盡量不拆；題目、答案、代碼不變。還原點：提交 6e637bb | 第1～5章尚未接指定自主學習登入；未用實體手機測試 |
 | 2026-12-25 | ChatGPT | travel-history/ 首頁、九週教材、projects、portfolio、teacher | 核定 35%＋30%＋35% 配分，個人專題 32 分與紙本 3 分。第 9 週未交紙本扣學期總成績 3 分，僅計一次。 | Chromium 桌機與手機模擬通過，未測實體手機 |
 | 2026-12-25 | ChatGPT | `index.html`、`AI-RULES.md` | 行旅文史課程入口改為直接進入 `travel-history/index.html`，不再經過「專區建置中／開始學習」中間頁；保留行旅文史專區內部首頁與既有教材，其他課程入口不變。還原點：提交 6b99257 | 公開部署及實體裝置測試待確認 |
