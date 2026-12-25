@@ -1,0 +1,8 @@
+/* 平台署名：既有導覽保留，窄螢幕自然換行。 */
+.platform-credit{display:block;flex:0 1 390px;min-width:0;max-width:100%;margin-left:auto;text-align:right;color:#43586a;font:12px/1.55 "Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.platform-credit strong{display:block;color:#18354b;font-size:14px;font-weight:700;line-height:1.5}
+.platform-credit>span{display:block}
+.platform-credit-strip{border-bottom:1px solid #e4dbca;background:#fffdf8;padding:10px clamp(12px,3vw,28px)}
+.platform-credit-strip .platform-credit{max-width:1100px;margin-inline:auto}
+@media(max-width:760px){.topbar .platform-credit,.top .platform-credit{flex-basis:100%;margin-left:0}}
+@media print{.platform-credit,.platform-credit-strip{display:none!important}}
