@@ -12,13 +12,13 @@
 #prompt,#short-prompt{font-family:inherit;margin:8px 0 12px}
 @media(max-width:650px){.mode-card{padding:12px}.mode-card[aria-pressed="true"]{padding:11px}.mode-card strong{font-size:18px}.mode-desc,.mode-role{font-size:15px}.lumi-modes{gap:8px}}
 @media(max-width:380px){.lumi-modes{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="../../assets/site/brand-credit.css"></head><body>
+</style><link rel="stylesheet" href="../../assets/site/brand-credit.css"><link rel="stylesheet" href="../mini-illustrations.css?v=20261225"></head><body>
 <nav class="top"><div class="wrap"><span class="brand"><img class="brand-art" src="../lumi.webp" alt="" width="29" height="29">行旅文史・基隆高中</span><div class="lesson-nav"><a class="back" href="../index.html">← 行旅文史首頁</a><a class="back" href="../../index.html">歷史平台</a></div><span class="platform-credit"><strong>賴韻如老師建置</strong><span><span class="credit-group">AI 協作工具：ChatGPT、Claude、Gemini、NotebookLM、</span><span class="credit-group">Muse（圖片生成）、Google Vids（部分影片及動畫製作）</span></span></span></div></nav>
 <header class="lesson-hero"><div class="wrap"><div><span class="eyebrow">115學年度第二學期・教師預覽｜V1.0</span><h1>小旅 Lumi｜AI跨文化探究學伴</h1><p>陪你走讀世界，看見不同文化。</p></div><img src="../lumi.webp" alt="小旅 Lumi"></div></header>
 <main class="wrap lesson-main">
 <p class="notice"><strong>教師預覽：</strong>第一週與補寫 WSQR 均不用 AI。第五週先獨立完成規劃與 WSQ，組內分享、選題並形成初步推論後才用 AI。本站提供提示詞，不會產生即時回答或保存外部對話。勿輸入姓名、座號、學號、私人影像或受訪者個資。</p>
 <section class="panel lumi-service"><h2>Gemini 小旅｜主要入口</h2><p>先選週次，複製任務提示，再開啟 Gemini 小旅貼上提問。請使用教師指定的帳號，實際權限依帳號而定。</p><button type="button" class="btn" data-open-lumi="" hidden>選擇週次，開啟小旅 ↗</button></section>
-<section class="panel" aria-labelledby="modes-title"><h2 id="modes-title">今天想和小旅一起探索什麼？</h2>
+<section class="panel" aria-labelledby="modes-title"><h2 id="modes-title" data-th-art="l-talk">今天想和小旅一起探索什麼？</h2>
 <div class="ai-box"><img src="../lumi.webp" alt=""><div><p>嗨！我是小旅 Lumi！我會先聽你的想法，再陪你找證據，一次只問一個主要問題，不替你完成作業。</p><p class="small">選擇當週教師指定的任務，先思考，再使用AI。不必每週使用所有模式。</p></div></div>
 <div class="lumi-modes" aria-label="六大學習模式"><button type="button" class="mode-card" data-mode="plan" aria-pressed="false"><span class="mode-no">01</span><strong>自主學習規劃室</strong><span class="mode-role">Tutor｜AI導師</span><span class="mode-desc">聚焦問題、設定目標、規劃資源與時間。</span></button>
 <button type="button" class="mode-card" data-mode="think" aria-pressed="false"><span class="mode-no">02</span><strong>慢AI思辨教室</strong><span class="mode-role">Tutor｜AI導師</span><span class="mode-desc">從生活觀察出發，區分事實、推測與觀點。</span></button>
@@ -28,7 +28,7 @@
 <button type="button" class="mode-card" data-mode="reflect" aria-pressed="false"><span class="mode-no">06</span><strong>學習反思日誌</strong><span class="mode-role">Tutor｜AI導師</span><span class="mode-desc">回顧成果、觀點變化及下一步行動。</span></button></div>
 <div class="field"><label for="mode">學習任務（包含原有課程任務）</label><select id="mode" class="prompt-mode"><optgroup label="六大學習模式"><option value="plan">自主學習規劃室</option><option value="think">慢AI思辨教室</option><option value="verify">AI查證研究室</option><option value="field">田野調查工作站</option><option value="create">跨文化創作工坊</option><option value="reflect">學習反思日誌</option></optgroup><optgroup label="原有課程任務"><option value="規劃學習">規劃學習</option><option value="人權思辨">人權思辨</option><option value="跨文本閱讀">跨文本閱讀</option><option value="AI偏誤檢核">AI偏誤檢核</option></optgroup></select></div>
 <noscript><p class="check-note">請啟用 JavaScript 以使用提示詞切換與複製功能。</p></noscript>
-<h3 id="selected-title">自主學習規劃室</h3><p id="selected-desc" class="small"></p>
+<h3 id="selected-title" data-th-art="l-plan">自主學習規劃室</h3><p id="selected-desc" class="small"></p>
 <h3>任務短指令</h3><p class="small">也可以複製所選模式的短指令，貼到 Gemini 小旅，再補上自己的想法。</p><pre id="short-prompt" class="prompt-output"></pre>
 <p class="small" id="short-count"></p><div class="actions"><button class="btn" id="copy-short" type="button">複製短指令</button></div>
 <details><summary>備用｜完整角色提示詞</summary><p class="small">僅用於教師核准、支援長提示詞的AI工具。</p><pre id="prompt" class="prompt-output"></pre><div class="actions"><button class="btn alt" id="copy" type="button">複製完整提示詞</button></div></details>
@@ -37,7 +37,7 @@
 <section class="panel"><h2>其他使用方式</h2><details><summary>備用｜因材網 e度（限教師已指派的任務）</summary><p>專屬小旅已在因材網教師測試介面建立並完成初步慢AI測試。學生須依教師通知加入班級，待任務指派完成後，登入因材網並開啟指定的小旅任務。</p><div class="actions"><a class="btn" href="https://adl.edu.tw/" target="_blank" rel="noopener noreferrer">前往教育部因材網（另開視窗）</a><a class="btn alt" href="../cycle01/week02.html">返回第2週</a></div>
 <p class="small">此為因材網一般入口，並非專屬小旅直達連結；學生端尚未完成測試。</p></details>
 <div class="lumi-pending"><strong>站內即時AI對話｜準備中</strong><p class="small">目前無法在站內傳送訊息，請從上方入口前往 Gemini 小旅。</p><textarea disabled aria-label="尚未開放的即時對話" placeholder="待確認官方授權與安全機制後開放" rows="2"></textarea></div></section>
-<section class="panel"><h2>如何留下AI學習證據？</h2><ol><li>先寫下自己的想法，再依教師指定任務與小旅對話。</li><li>每次回答一個問題；若AI直接代寫，請它改用追問。</li><li>保留必要且不含個資的關鍵提示詞、回答、原始來源與日期。</li><li>記下採納、修正或拒絕AI建議的理由，返回當週教材或學習單整理；第2週可回到課堂草稿填寫。</li></ol><p class="small">AI文字不是原始證據，模擬不能替代真實訪談。本站尚未串接正式Chatbot或雲端學習歷程，不會代替學生繳交作業。</p></section>
+<section class="panel"><h2 data-th-art="l-evidence">如何留下AI學習證據？</h2><ol><li>先寫下自己的想法，再依教師指定任務與小旅對話。</li><li>每次回答一個問題；若AI直接代寫，請它改用追問。</li><li>保留必要且不含個資的關鍵提示詞、回答、原始來源與日期。</li><li>記下採納、修正或拒絕AI建議的理由，返回當週教材或學習單整理；第2週可回到課堂草稿填寫。</li></ol><p class="small">AI文字不是原始證據，模擬不能替代真實訪談。本站尚未串接正式Chatbot或雲端學習歷程，不會代替學生繳交作業。</p></section>
 </main><footer class="footer"><strong>從看見、理解到行動</strong><small>基隆高中・行旅文史・教案 V3.2｜小旅教師預覽</small></footer>
 <script>(()=>{"use strict";
 const modes=[["plan","自主學習規劃室","Tutor｜AI導師","聚焦問題、設定目標、規劃資源與時間。","請引導我依序確認探究主題、動機、目標、資源、步驟與時間，最後整理我已確認的計畫，不代填規劃單。"],["think","慢AI思辨教室","Tutor｜AI導師","從生活觀察出發，區分事實、推測與觀點。","請引導我探究移工、新住民、人權與多元文化議題。先問原有想法，再逐步探討證據、原因與不同觀點。"],["verify","AI查證研究室","Tutee｜AI學徒","查找原始資料、比較來源、修正AI回答。","請引導我找出可查證的主張、核對原始資料與日期、比較來源。無法查證請明說；若我提供可靠證據，請接受指正。"],["field","田野調查工作站","Tutor＋Tool","規劃觀察及訪談，尊重受訪者與隱私。","請引導我設定田野調查目的、觀察項目及開放式訪談問題。提醒取得同意，不虛構紀錄，不憑外貌或語言判定身分。"],["create","跨文化創作工坊","Tool｜AI助手","發想專題、整理資料、建立作品架構。","請引導我確認跨文化專題目標、閱聽對象、呈現形式與資料架構。提醒文化尊重、資料來源及AI標示，不代寫完整專題。"],["reflect","學習反思日誌","Tutor｜AI導師","回顧成果、觀點變化及下一步行動。","請引導我回顧學習目標、實際成果、困難、觀點變化及AI使用經驗，最後整理我真實提供的反思，不代寫心得。"],["規劃學習","規劃學習","原有課程任務","循環目標、策略及檢核。","請先問我這一循環想達成什麼目標，再依我的回答追問可行策略、時間及檢核方式。不要代填規劃單。"],["人權思辨","人權思辨","第2週起延伸討論","不補寫第一週 WSQR。","請先問我觀影後注意到的人權問題，等我回答再引導區分事實、影片觀點、推論與制度。適時引導我檢核比例原則與不同角色的處境，不先下法律結論。"],["跨文本閱讀","跨文本閱讀","第2週相關任務","直播報導、原文證據與觀點。","請先問我從直播報導選了哪個案例，再引導我找原文證據、比較觀點及辨識媒體標籤。無法讀取原文時請我提供短段落，不編造來源。"],["AI偏誤檢核","AI偏誤檢核","原有課程任務","辨識偏誤、缺漏及待查證處。","請先分別問我原先對移工與新住民生活的印象，再引導我分析AI的描述有哪些可能偏誤、缺漏與待查證處，提出查證方向。不要預設所有AI回答都有偏誤。"]];

@@ -1,0 +1,46 @@
+
+/* 行旅文史・精選微型水彩插圖（純裝飾，不影響教材及操作） */
+[data-th-art]::after{
+ content:"";display:inline-block;vertical-align:middle;
+ width:46px;height:46px;flex:none;margin-inline-start:.45em;
+ background-image:url("lesson-miniatures.webp");background-size:400% 300%;
+ background-repeat:no-repeat;pointer-events:none;
+}
+[data-th-art^="p-"]::after{background-image:url("project-miniatures.webp");background-size:400% 200%}
+[data-th-art="p-a"]::after{background-position:0% 0%}
+[data-th-art="p-b"]::after{background-position:33.333333% 0%}
+[data-th-art="p-c"]::after{background-position:66.666667% 0%}
+[data-th-art="p-d"]::after{background-position:100% 0%}
+[data-th-art="p-e"]::after{background-position:0% 100%}
+[data-th-art="p-f"]::after{background-position:33.333333% 100%}
+[data-th-art="p-g"]::after{background-position:66.666667% 100%}
+[data-th-art="p-h"]::after{background-position:100% 100%}
+[data-th-art="l-plan"]::after{background-position:0% 0%}
+[data-th-art="l-film"]::after{background-position:33.333333% 0%}
+[data-th-art="l-wsq"]::after{background-position:66.666667% 0%}
+[data-th-art="l-stream"]::after{background-position:100% 0%}
+[data-th-art="l-evidence"]::after{background-position:0% 50%}
+[data-th-art="l-walk"]::after{background-position:33.333333% 50%}
+[data-th-art="l-shop"]::after{background-position:66.666667% 50%}
+[data-th-art="l-talk"]::after{background-position:100% 50%}
+[data-th-art="l-photo"]::after{background-position:0% 100%}
+[data-th-art="l-cook"]::after{background-position:33.333333% 100%}
+[data-th-art="l-present"]::after{background-position:66.666667% 100%}
+[data-th-art="l-reflect"]::after{background-position:100% 100%}
+/* 專題卡保留左側字母、原標題與整卡連結；圖片在右端。 */
+.tile-head[data-th-art]::after,.grid8 h3[data-th-art]::after{width:70px;height:70px;margin-inline-start:auto;flex-shrink:0}
+.tile-head[data-th-art] h3{min-width:0;flex:1}
+.grid8 h3[data-th-art]{min-width:0}
+.entry h3[data-th-art]::after{margin-inline-start:auto}
+.sheet-set strong[data-th-art]::after,.tiles strong[data-th-art]::after{width:40px;height:40px}
+.weeks li[data-th-art]{display:flex;align-items:center;gap:8px}
+.weeks li[data-th-art]::after{width:34px;height:34px;order:-1;margin:0}
+.weeks li[data-th-art]>a{min-width:0}
+@media(max-width:650px){
+ [data-th-art]::after{width:38px;height:38px}
+ .tile-head[data-th-art]::after,.grid8 h3[data-th-art]::after{width:58px;height:58px}
+ .sheet-set strong[data-th-art]::after,.tiles strong[data-th-art]::after{width:34px;height:34px}
+ .tile-head[data-th-art]{align-items:center}
+}
+@media(max-width:580px){#choices .project-grid{grid-template-columns:1fr}}
+@media print{[data-th-art]::after{display:none!important}.weeks li[data-th-art]{display:block}}
