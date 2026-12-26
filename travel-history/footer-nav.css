@@ -1,0 +1,55 @@
+/* Shared bottom navigation for the travel-history learning area. */
+nav.th-bottom-nav {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(100%, 1100px);
+  margin: 24px auto 32px;
+  padding: 0 20px;
+  position: static;
+  background: transparent;
+  border: 0;
+}
+.th-bottom-nav > a.th-bottom-nav__link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 10px 24px;
+  border: 2px solid #176b63;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  background: #176b63;
+  box-shadow: none;
+}
+.th-bottom-nav > a.th-bottom-nav__link--platform {
+  color: #176b63;
+  background: #fff6e8;
+}
+.th-bottom-nav > a.th-bottom-nav__link:hover {
+  color: #fff;
+  background: #11534d;
+  border-color: #11534d;
+}
+.th-bottom-nav > a.th-bottom-nav__link:focus-visible {
+  outline: 3px solid #e97a5d;
+  outline-offset: 3px;
+}
+@media (max-width: 520px) {
+  nav.th-bottom-nav { flex-direction: column; padding: 0 16px; }
+  .th-bottom-nav > a.th-bottom-nav__link { width: 100%; max-width: 340px; }
+}
+@media print {
+  nav.th-bottom-nav { display: none !important; }
+}

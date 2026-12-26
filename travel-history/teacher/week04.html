@@ -23,7 +23,8 @@ td i{display:inline-block;border-bottom:1px solid #333;width:8mm;margin:0 1mm;he
 @page{size:A4 landscape;margin:10mm}
 @media print{nav{display:none}body{background:white}#preview{overflow:visible}article{width:100%;padding:0;margin:0;break-after:page;break-inside:avoid}article:last-child{break-after:auto}}
 </style>
-<link rel="stylesheet" href="../../assets/site/brand-credit.css"></head>
+<link rel="stylesheet" href="../../assets/site/brand-credit.css"><link rel="stylesheet" href="../footer-nav.css?v=20261226">
+</head>
 <body><div class="platform-credit-strip"><span class="platform-credit"><strong>賴韻如老師建置</strong><span><span class="credit-group">AI 協作工具：ChatGPT、Claude、Gemini、NotebookLM、</span><span class="credit-group">Muse（圖片生成）、Google Vids（部分影片及動畫製作）</span></span></span></div>
 <nav>
 <a href="index.html#assessment">← 教師管理專區</a>
@@ -38,6 +39,11 @@ td i{display:inline-block;border-bottom:1px solid #333;width:8mm;margin:0 1mm;he
 <output id="info"></output><output id="warning"></output>
 </nav>
 <main id="preview"></main>
+<nav class="th-bottom-nav" id="th-bottom-nav" aria-label="頁尾返回導覽">
+  <a class="th-bottom-nav__link" href="../index.html">← 回行旅文史首頁</a>
+  <a class="th-bottom-nav__link th-bottom-nav__link--platform" href="../../index.html">← 回到平台首頁</a>
+</nav>
+
 <script>
 const $=id=>document.getElementById(id);
 function render(){

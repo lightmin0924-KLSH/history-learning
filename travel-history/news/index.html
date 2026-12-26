@@ -6,7 +6,8 @@
 <link rel="stylesheet" href="../style.css?v=20261215-3"><link rel="stylesheet" href="../learning.css?v=1">
 <style>
 .news-intro{border-left:5px solid #f2b544}.news-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end}.news-toolbar .field{margin:0}.reading-card{padding:24px 28px;border:1px solid #e1d8c8;border-radius:18px;background:#fff;box-shadow:0 3px 10px #284d3210;margin:18px 0;scroll-margin-top:16px}.reading-card[hidden]{display:none}.reading-card h2{margin:8px 0;color:#244e46;line-height:1.4;font-size:clamp(23px,4vw,29px)}.reading-card p{margin:6px 0 14px}.reading-card h3{font-size:20px;color:#176b63;margin:16px 0 6px}.reading-card .tag{margin-right:5px;margin-bottom:5px}.reading-card a{overflow-wrap:anywhere}.reading-card .question{background:#fff6e8;border:1px solid #e1d8c8;border-radius:12px;padding:12px 16px;margin-block:14px;font-size:18px}.question ol{padding-left:1.5em;margin:6px 0}.reading-card .actions{margin-bottom:0}.no-results{color:#57685e;text-align:center;padding:20px}.no-results[hidden]{display:none}#result-count{margin:12px 0 0}.reading-card .metadata{font-size:16px;color:#53655f}.topic-filter{min-height:44px}@media(max-width:650px){.news-toolbar{grid-template-columns:1fr}.reading-card{padding:18px 16px}.reading-card .question{font-size:17px}.reading-card .actions{align-items:stretch}.reading-card .actions a{flex:1 1 100%}}
-</style><link rel="stylesheet" href="../../assets/site/brand-credit.css"><link rel="stylesheet" href="../mini-illustrations.css?v=20261225"></head>
+</style><link rel="stylesheet" href="../../assets/site/brand-credit.css"><link rel="stylesheet" href="../mini-illustrations.css?v=20261225"><link rel="stylesheet" href="../footer-nav.css?v=20261226">
+</head>
 <body>
 <nav class="top" aria-label="平台導覽"><div class="wrap"><span class="brand"><img class="brand-art" src="../lumi.webp" alt="" width="29" height="29">行旅文史・基隆高中</span><div class="lesson-nav"><a class="back" href="../index.html">← 行旅文史首頁</a><a class="back" href="../knowledge/index.html">行旅文史知識庫</a></div><span class="platform-credit"><strong>賴韻如老師建置</strong><span><span class="credit-group">AI 協作工具：ChatGPT、Claude、Gemini、NotebookLM、</span><span class="credit-group">Muse（圖片生成）、Google Vids（部分影片及動畫製作）</span></span></span></div></nav>
 <header class="lesson-hero"><div class="wrap"><div><span class="eyebrow">行旅文史・跨文化延伸閱讀</span><h1>跨文化時事觀察站</h1><p>從基隆出發，閱讀臺灣與世界的人群移動與文化故事。</p></div><img src="../lumi.webp" alt="小旅 Lumi"></div></header>
@@ -45,7 +46,12 @@
 </div>
 <p id="no-results" class="no-results" hidden>沒有符合的文章，試試其他關鍵字或主題。</p>
 <section class="panel"><h2 data-th-art="l-evidence">閱讀與查證</h2><ol><li>先讀原文，留意作者、發布日期與資料適用的時間。</li><li>分辨事實、報導中的觀點、研究推論與自己的想法。</li><li>不以外貌、口音或國籍推定個人身分；不將單一個案推論為整個群體的經驗。</li></ol><div class="actions"><a class="btn alt" href="../knowledge/index.html#source-skills">資料查證提醒</a><a class="btn alt" href="../chatbot/index.html">小旅 Lumi（第2週起依教師指示使用）</a></div></section>
-</main><footer class="footer"><strong>從看見、理解到行動</strong><small>基隆高中・行旅文史・科技輔助自主學習計畫</small></footer>
+</main>
+<nav class="th-bottom-nav" id="th-bottom-nav" aria-label="頁尾返回導覽">
+  <a class="th-bottom-nav__link" href="../index.html">← 回行旅文史首頁</a>
+  <a class="th-bottom-nav__link th-bottom-nav__link--platform" href="../../index.html">← 回到平台首頁</a>
+</nav>
+<footer class="footer"><strong>從看見、理解到行動</strong><small>基隆高中・行旅文史・科技輔助自主學習計畫</small></footer>
 <script>
 (function(){
 const list=document.getElementById('articles'),query=document.getElementById('keyword'),topic=document.getElementById('topic'),count=document.getElementById('result-count'),empty=document.getElementById('no-results');
