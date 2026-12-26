@@ -4,6 +4,6 @@
 .platform-credit>span{display:block}
 .platform-credit .credit-group{display:inline-block;max-width:100%;vertical-align:top;overflow-wrap:normal;white-space:normal}
 .platform-credit-strip{border-bottom:1px solid #e4dbca;background:#fffdf8;padding:10px clamp(12px,3vw,28px)}
-.platform-credit-strip .platform-credit{max-width:1100px;margin-inline:auto}
+.platform-credit-strip .platform-credit{max-width:min(1100px,100%);margin-inline:auto}
 @media(max-width:760px){.topbar .platform-credit,.top .platform-credit{flex-basis:100%;width:100%;margin-left:0}}
 @media print{.platform-credit,.platform-credit-strip{display:none!important}}
