@@ -35,10 +35,10 @@
 <div class="card note"><h3>想看移工、新住民和跨文化的新聞？</h3><p style="margin:0">行旅文史課有自己的時事站，兩邊可以一起讀。</p><div class="nav2"><a href="../travel-history/news/index.html">行旅文史・跨文化時事觀察站 →</a></div></div>
 </main>
 <script>
-// 新增文章：在 entries 最前面加一筆，並新增同名的 .html 檔。cat 只能是「臺灣」或「世界」。
+// 新增文章：在 entries 最前面加一筆，並新增同名的 .html 檔；插圖放 img/。cat 只能是「臺灣」或「世界」。
 const entries=[
- {file:'2026-france-students.html',cat:'世界',title:'法國學生走上街頭：2026 年的抗議，和 1968 年像嗎？',summary:'高中生因為缺老師、教室擠而封校抗議，延燒三個月。和課本裡的 1968 年巴黎學生運動比一比。',books:['第三冊'],topics:['民主政治與人權'],date:'2026-09-21',checked:'2026-12-28',ongoing:true},
- {file:'2026-siraya.html',cat:'臺灣',title:'西拉雅族成為第 17 族：平埔族群的名字，誰來決定？',summary:'西拉雅族是第一個獲得核定的平埔族群。從「熟番」到「西拉雅族」，名字背後是三百多年的歷史。',books:['第一冊'],topics:['原住民族議題','轉型正義'],date:'2026-07-30',checked:'2026-12-28',ongoing:true}
+ {file:'2026-france-students.html',img:'img/fr2026.webp',cat:'世界',title:'法國學生走上街頭：2026 年的抗議，和 1968 年像嗎？',summary:'高中生因為缺老師、教室擠而封校抗議，延燒三個月。和課本裡的 1968 年巴黎學生運動比一比。',books:['第三冊'],topics:['民主政治與人權'],date:'2026-09-21',checked:'2026-12-28',ongoing:true},
+ {file:'2026-siraya.html',img:'img/siraya.webp',cat:'臺灣',title:'西拉雅族成為第 17 族：平埔族群的名字，誰來決定？',summary:'西拉雅族是第一個獲得核定的平埔族群。從「熟番」到「西拉雅族」，名字背後是三百多年的歷史。',books:['第一冊'],topics:['原住民族議題','轉型正義'],date:'2026-07-30',checked:'2026-12-28',ongoing:true}
 ];
 const $=id=>document.getElementById(id),state={cat:'',book:'',topic:'',year:''};
 const uniq=a=>[...new Set(a)];
@@ -51,6 +51,7 @@ function show(){
   const list=entries.filter(e=>(!state.cat||e.cat===state.cat)&&(!state.book||e.books.includes(state.book))&&(!state.topic||e.topics.includes(state.topic))&&(!state.year||e.date.startsWith(state.year)));
   $('list').replaceChildren(...list.map(e=>{
     const a=document.createElement('a');a.className='card entry '+(e.cat==='臺灣'?'tw':'wd');a.href=e.file;
+    if(e.img){const f=document.createElement('div');f.className='thumb';const im=document.createElement('img');im.src=e.img;im.alt='';im.loading='lazy';f.append(im);a.append(f)}
     const tags=document.createElement('div');
     for(const [t,c] of [[e.cat==='臺灣'?'臺灣':'世界',e.cat==='臺灣'?'tw':'wd'],...e.books.map(b=>[b,'']),...e.topics.map(t=>[t,''])]){const s=document.createElement('span');s.className='tag '+c;s.textContent=t;tags.append(s)}
     const h=document.createElement('h3');h.textContent=e.title;

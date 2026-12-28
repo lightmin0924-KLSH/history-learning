@@ -76,3 +76,9 @@ details.note summary{cursor:pointer;font-weight:700;color:var(--c);font-size:19p
 @media print{.gohome,.filters{display:none}}
 /* 共用圓體字型只收了部分字，本專區內文與標題改用系統黑體，避免同一行混用兩種字型 */
 .t-now main,.t-now .now-hero,.t-now .article,.t-now h1,.t-now h2,.t-now h3{font-family:var(--font)}
+/* 插圖 */
+.fig{margin:14px 0 6px}.fig img{width:100%;height:auto;border-radius:14px;display:block}
+.fig figcaption,.now-hero figcaption{font-size:14px;color:var(--muted);margin-top:4px}
+.now-hero figure{margin:0}.now-hero figcaption{color:#d9e6ea}
+.entry .thumb{margin:-20px -22px 14px;aspect-ratio:4/3;overflow:hidden;background:var(--tint)}.entry .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.now-hero.art .in{grid-template-columns:1fr 360px}@media(max-width:760px){.now-hero.art .in{grid-template-columns:1fr}.now-hero.art img{max-width:100%}}
