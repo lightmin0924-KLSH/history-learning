@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#18354b"><title>基隆高中歷史自主學習平台</title><script defer src="/history-learning/assets/site/visit.js"></script><link rel="stylesheet" href="assets/site/site.css"><style>#visits{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin:0 0 14px;font-family:var(--font)}#visits[hidden]{display:none}#visits span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 18px;font-size:17px;color:var(--ink)}#visits b{color:var(--c);margin-left:4px}#visits small{flex-basis:100%;font-size:14px;color:#d5dee5}.course.t-now h3,.course.t-now p,.course.t-now .go{font-family:var(--font)}</style><link rel="stylesheet" href="assets/site/brand-credit.css"></head><body class="t-home">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#18354b"><title>基隆高中歷史自主學習平台</title><script defer src="/history-learning/assets/site/visit.js"></script><link rel="stylesheet" href="assets/site/site.css"><style>#visits{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin:0 0 14px;font-family:var(--font)}#visits[hidden]{display:none}#visits span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 18px;font-size:17px;color:var(--ink)}#visits b{color:var(--c);margin-left:4px}#visits small{flex-basis:100%;font-size:14px;color:#d5dee5}.course.t-now h3,.course.t-now p,.course.t-now .go{font-family:var(--font)}.pair{display:grid;grid-template-columns:calc((100% - 40px)*2/3 + 20px) minmax(0,1fr);gap:0 20px}.pair .gbox:first-child .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pair .gbox:last-child .grid{grid-template-columns:minmax(0,1fr)}@media(max-width:900px){.pair{grid-template-columns:1fr}.pair .gbox:last-child .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pair .gbox .grid{grid-template-columns:1fr!important}}</style><link rel="stylesheet" href="assets/site/brand-credit.css"></head><body class="t-home">
 <div class="topbar"><div class="in"><b>基隆高中歷史自主學習平台</b><span class="platform-credit"><strong>賴韻如老師建置</strong><span><span class="credit-group">AI 協作工具：ChatGPT、Claude、Gemini、NotebookLM、</span><span class="credit-group">Muse（圖片生成）、Google Vids（部分影片及動畫製作）</span></span></span></div></div><div class="goldline"></div>
 <section id="home"><div class="hero "><div class="art"><div class="snaps"><figure><img src="assets/site/img/c_book2.webp" alt=""><figcaption>東亞</figcaption></figure><figure><img src="assets/site/img/c_book1.webp" alt=""><figcaption>臺灣</figcaption></figure><figure><img src="assets/site/img/c_book3.webp" alt=""><figcaption>世界</figcaption></figure></div></div><div class="in"><div class="txt"><p class="eye">自主閱讀・互動練習・歷史探究</p><h1>基隆高中歷史<br>自主學習平台</h1><p>翻開一本書，走進一段歷史。<br>選好課程，就可以出發。</p><div class="chips"><span>必修歷史</span><span>選修歷史</span><span>專題課程</span></div></div></div><svg class="wave" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14Q125 34 250 14T500 14T750 14T1000 14V34H0Z" fill="#fff6e8"/></svg></div>
 <main class="main"><p class="card guide">請選擇你的課程專區，依照教師指定的章節進行學習。</p><div id="groups"></div></main></section>
@@ -13,7 +13,7 @@ const courses=[
 { id:'book3', name:'第三冊', group:'必修歷史', icon:'📙', lessons:[{title:'第三冊自主學習專區', description:'每一節 45 分鐘內完成｜第1～10節開放中，可自由複習；高三自主學習另有指定自主學習', url:'book3/index.html'}] },
 { id:'elective1', name:'選修歷史 I', group:'選修歷史', icon:'📚', lessons:[{title:'第6章 國家暴力與轉型正義',description:'V5新版｜全章2節・約55～70分鐘・36題互動練習・20題課後自我檢核｜支援雲端進度保存及個人錯題複習',url:'chapter06.html'}] },
 { id:'elective2', name:'選修歷史 II', group:'選修歷史', icon:'📖', lessons:[] },
-{ id:'now', name:'歷史・現在進行式', group:'選修歷史', icon:'📰', lessons:[{title:'歷史・現在進行式', description:'臺灣與世界時事觀察｜自由閱讀，不計分', url:'now/index.html'}] },
+{ id:'now', name:'歷史・現在進行式', group:'時事與歷史', icon:'📰', lessons:[{title:'歷史・現在進行式', description:'臺灣與世界時事觀察｜自由閱讀，不計分', url:'now/index.html'}] },
 { id:'inquiry', name:'探究與實作', group:'多元選修與專題課程', icon:'🔎', lessons:[] },
 { id:'travel-history', name:'行旅文史', group:'多元選修與專題課程', icon:'🗺️', lessons:[{title:'看見基隆移工・餐桌上的爪哇',description:'115學年度第二學期｜AI輔助自主探究與跨文化實踐｜專區建置中',url:'travel-history/index.html'}] },
 { id:'migration-taiwan', name:'移起在臺灣', group:'多元選修與專題課程', icon:'🌏', lessons:[] }
@@ -30,7 +30,9 @@ const looks={
   'migration-taiwan':{intro:'移動的人與他們的故事', pic:'migration'},
   now:{intro:'從歷史理解今天，從時事看見歷史', status:'臺灣與世界時事'}
 };
-const groupIntro={'必修歷史':'依照老師指定的章節學習。','選修歷史':'深入閱讀檔案、文物與史料。','多元選修與專題課程':'走出課本，自己動手探究。'};
+const groupIntro={'必修歷史':'依照老師指定的章節學習。','選修歷史':'深入閱讀檔案、文物與史料。','多元選修與專題課程':'走出課本，自己動手探究。','時事與歷史':'用學過的歷史看時事。'};
+// 放在另一區右邊的小區：寬螢幕和那一區排在同一列，窄螢幕排到下面。
+const beside={'時事與歷史':'選修歷史'};
 const look=c=>looks[c.id]||{},picName=c=>look(c).pic||c.id,picUrl=c=>'assets/site/img/c_'+picName(c)+'.webp';
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
 const byId=id=>document.getElementById(id);
@@ -44,7 +46,9 @@ for(const group of [...new Set(courses.map(c=>c.group))]){
     bd.append(el('h3',c.name),el('p',look(c).intro),el('span',open?(look(c).status||'進入教材')+' →':'教材待新增','go'+(open?'':' off')));
     a.append(pic,bd);grid.append(a);
   }
-  byId('groups').append(el('h2',group,'sech'),el('p',groupIntro[group],'sub'),grid);
+  const box=el('div',null,'gbox');box.dataset.group=group;box.append(el('h2',group,'sech'),el('p',groupIntro[group],'sub'),grid);
+  const host=beside[group]&&byId('groups').querySelector('[data-group="'+beside[group]+'"]');
+  if(host){const pair=el('div',null,'pair');host.replaceWith(pair);pair.append(host,box)}else byId('groups').append(box);
 }
 function render(){
   const c=courses.find(c=>c.id===location.hash.slice(1));
