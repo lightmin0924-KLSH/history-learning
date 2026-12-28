@@ -82,3 +82,15 @@ details.note summary{cursor:pointer;font-weight:700;color:var(--c);font-size:19p
 .now-hero figure{margin:0}.now-hero figcaption{color:#d9e6ea}
 .entry .thumb{margin:-20px -22px 14px;aspect-ratio:4/3;overflow:hidden;background:var(--tint)}.entry .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .now-hero.art .in{grid-template-columns:1fr 360px}@media(max-width:760px){.now-hero.art .in{grid-template-columns:1fr}.now-hero.art img{max-width:100%}}
+/* 文章首圖：比照各冊課程頁的 .hero.inner（圓角橫幅，右半邊放圖） */
+.nowtop{padding-bottom:0}.nowtop+.article{padding-top:4px}
+.t-now .hero.inner{border-radius:22px;margin:20px 0 6px}
+.t-now .hero.inner .in{min-height:380px;padding:36px 36px 40px}
+.t-now .hero.inner .txt{width:48%}
+.t-now .hero.inner .art{width:51%}
+.t-now .hero.inner .art img{object-position:center}
+.t-now .hero.inner h1{font-size:clamp(28px,3.3vw,40px)}
+.t-now .hero.inner .tag{border-color:transparent}
+.t-now .hero.inner .cap{font-size:14px;color:#d9e6ea;margin:0}
+@media(max-width:760px){.t-now .hero.inner .in{min-height:0;padding:20px 20px 26px}.t-now .hero.inner .txt{width:100%}.t-now .hero.inner .art{width:100%;height:230px}}
+@media print{.t-now .hero.inner .art{display:none}}
