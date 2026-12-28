@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1d4a5e"><title>歷史・現在進行式｜基隆高中歷史自主學習平台</title><script defer src="/history-learning/assets/site/visit.js"></script><link rel="stylesheet" href="../assets/site/site.css"><link rel="stylesheet" href="now.css"><link rel="stylesheet" href="../assets/site/brand-credit.css"></head><body class="t-now">
+<div class="topbar"><div class="in"><b>基隆高中歷史自主學習平台</b><a href="../index.html">← 平台首頁</a><span class="platform-credit"><strong>賴韻如老師建置</strong><span><span class="credit-group">AI 協作工具：ChatGPT、Claude、Gemini、NotebookLM、</span><span class="credit-group">Muse（圖片生成）、Google Vids（部分影片及動畫製作）</span></span></span></div></div><div class="goldline"></div>
+<header class="now-hero"><div class="in"><div><p class="eye">延伸閱讀・不計分</p><h1>歷史・現在進行式</h1><p>從歷史理解今天，從時事看見歷史。</p><p style="margin-top:10px;font-size:18px;color:#e5eef2">每則約 3～5 分鐘：先看發生什麼事，再回頭找課本裡的歷史。</p></div><img src="../assets/site/img/c_now.webp" alt=""></div><svg class="wave" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14Q125 34 250 14T500 14T750 14T1000 14V34H0Z" fill="#fbf6ec"/></svg></header>
+<main class="main">
+<div class="card filters" role="search" aria-label="篩選文章">
+ <div><span style="font-size:15px;color:var(--muted)">分類</span><div class="seg" id="cat"><button type="button" data-v="" aria-pressed="true">全部</button><button type="button" data-v="臺灣" aria-pressed="false">🇹🇼 臺灣時事觀察</button><button type="button" data-v="世界" aria-pressed="false">🌏 世界時事觀察</button></div></div>
+ <label>對應冊別<select id="book"><option value="">全部</option></select></label>
+ <label>議題<select id="topic"><option value="">全部</option></select></label>
+ <label>年份<select id="year"><option value="">全部</option></select></label>
+</div>
+<p id="count" aria-live="polite"></p>
+<div class="entries" id="list"></div>
+<p class="empty" id="empty" hidden>這個條件下還沒有文章，換一個條件看看。</p>
+
+<h2 class="sech">怎麼讀一則文章</h2>
+<div class="card note"><ul>
+<li><b>01 發生了什麼事？</b>約 100 字，先知道新聞在說什麼。</li>
+<li><b>02 歷史告訴我們什麼？</b>回到過去，找出這件事的來龍去脈。</li>
+<li><b>03 連結高中歷史</b>點進去，複習課本裡相關的那一節。</li>
+<li><b>04 想一想</b>沒有標準答案，練習比較、找因果、判讀資料。</li>
+</ul><p style="margin:6px 0 0;font-size:16px;color:var(--muted)">每則都寫出新聞日期、最後查證日期和資料來源。事情還在發展時，會標出更新日期和更正紀錄。</p></div>
+
+<details class="card note"><summary>我們怎麼選新聞？（六個標準）</summary>
+<ul>
+<li><b>課程關聯性</b>：能對應高中歷史的重要觀念，不一定只對應一個章節。</li>
+<li><b>歷史延續性</b>：能說明今天的事和過去的歷史有什麼關係。</li>
+<li><b>公共重要性</b>：和政治、經濟、社會、文化或國際關係的重要變化有關。</li>
+<li><b>來源可信度</b>：優先用官方資料、有編輯查核制度的新聞媒體和學術機構。</li>
+<li><b>觀點與證據</b>：分清楚已確認的事實、不同立場和還沒證實的說法。</li>
+<li><b>教育價值</b>：能幫助你思考因果、比較、變遷與延續，或練習判讀資料。</li>
+</ul>
+<p style="margin:6px 0 0">不追每天的熱門新聞。有歷史教育價值，比新聞快不快更重要；沒有合適的新聞，就不硬湊篇數。</p></details>
+
+<div class="card note"><h3>想看移工、新住民和跨文化的新聞？</h3><p style="margin:0">行旅文史課有自己的時事站，兩邊可以一起讀。</p><div class="nav2"><a href="../travel-history/news/index.html">行旅文史・跨文化時事觀察站 →</a></div></div>
+</main>
+<script>
+// 新增文章：在 entries 最前面加一筆，並新增同名的 .html 檔。cat 只能是「臺灣」或「世界」。
+const entries=[
+ {file:'2026-france-students.html',cat:'世界',title:'法國學生走上街頭：2026 年的抗議，和 1968 年像嗎？',summary:'高中生因為缺老師、教室擠而封校抗議，延燒三個月。和課本裡的 1968 年巴黎學生運動比一比。',books:['第三冊'],topics:['民主政治與人權'],date:'2026-09-21',checked:'2026-12-28',ongoing:true},
+ {file:'2026-siraya.html',cat:'臺灣',title:'西拉雅族成為第 17 族：平埔族群的名字，誰來決定？',summary:'西拉雅族是第一個獲得核定的平埔族群。從「熟番」到「西拉雅族」，名字背後是三百多年的歷史。',books:['第一冊'],topics:['原住民族議題','轉型正義'],date:'2026-07-30',checked:'2026-12-28',ongoing:true}
+];
+const $=id=>document.getElementById(id),state={cat:'',book:'',topic:'',year:''};
+const uniq=a=>[...new Set(a)];
+const fill=(id,vals)=>{for(const v of vals){const o=document.createElement('option');o.value=o.textContent=v;$(id).append(o)}};
+fill('book',uniq(entries.flatMap(e=>e.books)).sort());
+fill('topic',uniq(entries.flatMap(e=>e.topics)));
+fill('year',uniq(entries.map(e=>e.date.slice(0,4))).sort().reverse());
+const fmt=d=>d.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1 年 $2 月 $3 日');
+function show(){
+  const list=entries.filter(e=>(!state.cat||e.cat===state.cat)&&(!state.book||e.books.includes(state.book))&&(!state.topic||e.topics.includes(state.topic))&&(!state.year||e.date.startsWith(state.year)));
+  $('list').replaceChildren(...list.map(e=>{
+    const a=document.createElement('a');a.className='card entry '+(e.cat==='臺灣'?'tw':'wd');a.href=e.file;
+    const tags=document.createElement('div');
+    for(const [t,c] of [[e.cat==='臺灣'?'臺灣':'世界',e.cat==='臺灣'?'tw':'wd'],...e.books.map(b=>[b,'']),...e.topics.map(t=>[t,''])]){const s=document.createElement('span');s.className='tag '+c;s.textContent=t;tags.append(s)}
+    const h=document.createElement('h3');h.textContent=e.title;
+    const p=document.createElement('p');p.textContent=e.summary;
+    const m=document.createElement('span');m.className='meta';m.textContent='新聞日期 '+fmt(e.date)+(e.ongoing?' 起（持續發展中）':'')+'｜最後查證 '+fmt(e.checked);
+    a.append(tags,h,p,m);return a}));
+  $('count').textContent='共 '+list.length+' 則';$('empty').hidden=list.length>0;
+}
+$('cat').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;state.cat=b.dataset.v;for(const x of $('cat').children)x.setAttribute('aria-pressed',x===b);show()});
+for(const k of ['book','topic','year'])$(k).addEventListener('change',()=>{state[k]=$(k).value;show()});
+show();
+</script>
+<style>@media print{.gohome{display:none}}</style><p class="gohome" style="text-align:center;margin:24px 16px"><a href="../index.html" style="display:inline-block;padding:10px 24px;border:2px solid #18354b;border-radius:999px;background:#fff;color:#18354b;font:700 18px/1.5 'Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif;text-decoration:none">← 回到平台首頁</a></p><footer class="foot">基隆高中歷史自主學習平台 · 教學使用</footer></body></html>

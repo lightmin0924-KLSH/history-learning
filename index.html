@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#18354b"><title>基隆高中歷史自主學習平台</title><script defer src="/history-learning/assets/site/visit.js"></script><link rel="stylesheet" href="assets/site/site.css"><style>#visits{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin:0 0 14px;font-family:var(--font)}#visits[hidden]{display:none}#visits span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 18px;font-size:17px;color:var(--ink)}#visits b{color:var(--c);margin-left:4px}#visits small{flex-basis:100%;font-size:14px;color:#d5dee5}</style><link rel="stylesheet" href="assets/site/brand-credit.css"></head><body class="t-home">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#18354b"><title>基隆高中歷史自主學習平台</title><script defer src="/history-learning/assets/site/visit.js"></script><link rel="stylesheet" href="assets/site/site.css"><style>#visits{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin:0 0 14px;font-family:var(--font)}#visits[hidden]{display:none}#visits span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 18px;font-size:17px;color:var(--ink)}#visits b{color:var(--c);margin-left:4px}#visits small{flex-basis:100%;font-size:14px;color:#d5dee5}.course.t-now h3,.course.t-now p,.course.t-now .go{font-family:var(--font)}</style><link rel="stylesheet" href="assets/site/brand-credit.css"></head><body class="t-home">
 <div class="topbar"><div class="in"><b>基隆高中歷史自主學習平台</b><span class="platform-credit"><strong>賴韻如老師建置</strong><span><span class="credit-group">AI 協作工具：ChatGPT、Claude、Gemini、NotebookLM、</span><span class="credit-group">Muse（圖片生成）、Google Vids（部分影片及動畫製作）</span></span></span></div></div><div class="goldline"></div>
 <section id="home"><div class="hero "><div class="art"><div class="snaps"><figure><img src="assets/site/img/c_book2.webp" alt=""><figcaption>東亞</figcaption></figure><figure><img src="assets/site/img/c_book1.webp" alt=""><figcaption>臺灣</figcaption></figure><figure><img src="assets/site/img/c_book3.webp" alt=""><figcaption>世界</figcaption></figure></div></div><div class="in"><div class="txt"><p class="eye">自主閱讀・互動練習・歷史探究</p><h1>基隆高中歷史<br>自主學習平台</h1><p>翻開一本書，走進一段歷史。<br>選好課程，就可以出發。</p><div class="chips"><span>必修歷史</span><span>選修歷史</span><span>專題課程</span></div></div></div><svg class="wave" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14Q125 34 250 14T500 14T750 14T1000 14V34H0Z" fill="#fff6e8"/></svg></div>
 <main class="main"><p class="card guide">請選擇你的課程專區，依照教師指定的章節進行學習。</p><div id="groups"></div></main></section>
@@ -15,7 +15,8 @@ const courses=[
 { id:'elective2', name:'選修歷史 II', group:'選修歷史', icon:'📖', lessons:[] },
 { id:'inquiry', name:'探究與實作', group:'多元選修與專題課程', icon:'🔎', lessons:[] },
 { id:'travel-history', name:'行旅文史', group:'多元選修與專題課程', icon:'🗺️', lessons:[{title:'看見基隆移工・餐桌上的爪哇',description:'115學年度第二學期｜AI輔助自主探究與跨文化實踐｜專區建置中',url:'travel-history/index.html'}] },
-{ id:'migration-taiwan', name:'移起在臺灣', group:'多元選修與專題課程', icon:'🌏', lessons:[] }
+{ id:'migration-taiwan', name:'移起在臺灣', group:'多元選修與專題課程', icon:'🌏', lessons:[] },
+{ id:'now', name:'歷史・現在進行式', group:'時事與歷史', icon:'📰', lessons:[{title:'歷史・現在進行式', description:'臺灣與世界時事觀察｜自由閱讀，不計分', url:'now/index.html'}] }
 ];
 // 首頁卡片的說明、插圖和狀態。status 空白時，自動顯示「進入教材」或「教材待新增」。
 const looks={
@@ -26,14 +27,15 @@ const looks={
   elective2:{intro:'文物、地圖與研究筆記'},
   inquiry:{intro:'提問、找資料、做研究'},
   'travel-history':{intro:'看見基隆移工・餐桌上的爪哇', status:'課程建置中', pic:'travel'},
-  'migration-taiwan':{intro:'移動的人與他們的故事', pic:'migration'}
+  'migration-taiwan':{intro:'移動的人與他們的故事', pic:'migration'},
+  now:{intro:'從歷史理解今天，從時事看見歷史', status:'臺灣與世界時事'}
 };
-const groupIntro={'必修歷史':'依照老師指定的章節學習。','選修歷史':'深入閱讀檔案、文物與史料。','多元選修與專題課程':'走出課本，自己動手探究。'};
+const groupIntro={'必修歷史':'依照老師指定的章節學習。','選修歷史':'深入閱讀檔案、文物與史料。','多元選修與專題課程':'走出課本，自己動手探究。','時事與歷史':'用課本學到的歷史，讀懂今天的新聞。'};
 const look=c=>looks[c.id]||{},picName=c=>look(c).pic||c.id,picUrl=c=>'assets/site/img/c_'+picName(c)+'.webp';
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
 const byId=id=>document.getElementById(id);
 // 這幾冊點首頁卡片就直接進第一個 lesson 的網址（專區或章節目錄），不經過中間頁；舊連結 #book1 等會自動轉過去。
-const direct=['book1','book2','book3','elective1','travel-history'],target=c=>direct.includes(c.id)&&c.lessons[0]?c.lessons[0].url:'';
+const direct=['book1','book2','book3','elective1','travel-history','now'],target=c=>direct.includes(c.id)&&c.lessons[0]?c.lessons[0].url:'';
 for(const group of [...new Set(courses.map(c=>c.group))]){
   const grid=el('div',null,'grid');
   for(const c of courses.filter(c=>c.group===group)){
