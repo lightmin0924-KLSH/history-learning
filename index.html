@@ -13,10 +13,10 @@ const courses=[
 { id:'book3', name:'第三冊', group:'必修歷史', icon:'📙', lessons:[{title:'第三冊自主學習專區', description:'每一節 45 分鐘內完成｜第1～10節開放中，可自由複習；高三自主學習另有指定自主學習', url:'book3/index.html'}] },
 { id:'elective1', name:'選修歷史 I', group:'選修歷史', icon:'📚', lessons:[{title:'第6章 國家暴力與轉型正義',description:'V5新版｜全章2節・約55～70分鐘・36題互動練習・20題課後自我檢核｜支援雲端進度保存及個人錯題複習',url:'chapter06.html'}] },
 { id:'elective2', name:'選修歷史 II', group:'選修歷史', icon:'📖', lessons:[] },
+{ id:'now', name:'歷史・現在進行式', group:'選修歷史', icon:'📰', lessons:[{title:'歷史・現在進行式', description:'臺灣與世界時事觀察｜自由閱讀，不計分', url:'now/index.html'}] },
 { id:'inquiry', name:'探究與實作', group:'多元選修與專題課程', icon:'🔎', lessons:[] },
 { id:'travel-history', name:'行旅文史', group:'多元選修與專題課程', icon:'🗺️', lessons:[{title:'看見基隆移工・餐桌上的爪哇',description:'115學年度第二學期｜AI輔助自主探究與跨文化實踐｜專區建置中',url:'travel-history/index.html'}] },
-{ id:'migration-taiwan', name:'移起在臺灣', group:'多元選修與專題課程', icon:'🌏', lessons:[] },
-{ id:'now', name:'歷史・現在進行式', group:'時事與歷史', icon:'📰', lessons:[{title:'歷史・現在進行式', description:'臺灣與世界時事觀察｜自由閱讀，不計分', url:'now/index.html'}] }
+{ id:'migration-taiwan', name:'移起在臺灣', group:'多元選修與專題課程', icon:'🌏', lessons:[] }
 ];
 // 首頁卡片的說明、插圖和狀態。status 空白時，自動顯示「進入教材」或「教材待新增」。
 const looks={
@@ -30,7 +30,7 @@ const looks={
   'migration-taiwan':{intro:'移動的人與他們的故事', pic:'migration'},
   now:{intro:'從歷史理解今天，從時事看見歷史', status:'臺灣與世界時事'}
 };
-const groupIntro={'必修歷史':'依照老師指定的章節學習。','選修歷史':'深入閱讀檔案、文物與史料。','多元選修與專題課程':'走出課本，自己動手探究。','時事與歷史':'用課本學到的歷史，讀懂今天的新聞。'};
+const groupIntro={'必修歷史':'依照老師指定的章節學習。','選修歷史':'深入閱讀檔案、文物與史料。','多元選修與專題課程':'走出課本，自己動手探究。'};
 const look=c=>looks[c.id]||{},picName=c=>look(c).pic||c.id,picUrl=c=>'assets/site/img/c_'+picName(c)+'.webp';
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
 const byId=id=>document.getElementById(id);
