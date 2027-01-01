@@ -55,6 +55,7 @@
 
 | 日期 | 執行者 | 修改的檔案 | 內容 | 未完成／待確認 |
 |---|---|---|---|---|
+| 2027-01-01 | Claude | `now/index.html`、`now/now.css`、`AI-RULES.md`；新增 `now/2026-cks-memorial.html`、`now/2026-us-cuba.html`、`now/2026-mongolia-jebtsundamba.html` | 教師同意：時事專區新增三則（臺灣：中正紀念堂轉型為民主教育園區；世界：美國空襲古巴、第十世哲布尊丹巴坐床），各連到第一冊、第三冊、第二冊與選修歷史 I 相關節次。來源已重新打開核對，最後查證 2027-01-01。還沒有插圖：文章首圖先用 `noart` 版型（只有文字），首頁卡片不放縮圖；插圖完成後放 `now/img/`，拿掉 `noart` 並補上 `.art`、在 `entries` 補 `img`。其他文章沒有改。還原點：`c5b3732` | 插圖待教師用 Gemini 生成。未用實體手機測試 |
 | 2027-01-01 | Claude | `elective1/10-opening.mp4`、`AI-RULES.md` | 教師同意：第10節開場影片最後一幕，學生改穿學校制服。旁白、字幕、其他各幕和網頁都沒有改。還原點：`0b05502` | 已逐格比對舊影片，只有最後一幕不同 |
 | 2027-01-01 | Claude | `index.html`、`elective1/index.html`、`AI-RULES.md`；新增 `elective1/11.html`、`elective1/11-opening.mp4`、`elective1/img/11-poster.webp` | 教師同意：選修歷史 I 第11節「轉型正義的追求與反思」上線（6 個單元、16 題，含開場影片，第1、5幕有動畫）。目前只開放自由複習，課程代碼 elective1、節次代碼 11。專區頁把第11節改成可以點選，首頁更新選修歷史 I 狀態文字。插圖由 Gemini 繪製，都是示意圖。題目與課文經 ChatGPT 檢查、查證後修改。第1、8、9、10節和第6章都沒有改。還原點：`e3c68cc` | 已用模擬的 320、390、820、1280 寬度檢查，未用真實手機檢查 |
 | 2026-12-30 | Claude | `index.html`、`elective1/index.html`、`AI-RULES.md`；新增 `elective1/10.html`、`elective1/10-opening.mp4`、`elective1/img/10-poster.webp`、`elective1/img/e1_t4.webp` | 教師同意：選修歷史 I 第10節「現代的國家暴力」上線（6 個單元、16 題，含開場影片，第1、5幕有動畫）。目前只開放自由複習，課程代碼 elective1、節次代碼 10。專區頁把第10節改成可以點選，主題四加上插圖，首頁更新選修歷史 I 狀態文字。插圖由 Gemini 繪製，《巨靈》封面（公有領域）、奧斯威辛（Michel Zacharz，CC BY-SA 2.5）、史塔西鈕扣相機（Roi Boshi，公有領域）為真實圖片；基隆小字卡沿用第一冊的兩張圖並連回 `book1/04-1.html`。題目與課文經 ChatGPT 檢查、查證後修改。第1、8、9節和第6章都沒有改。還原點：`4201186` | 已用模擬的 320、390、820、1280 寬度檢查，未用真實手機檢查 |
