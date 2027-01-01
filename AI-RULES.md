@@ -55,6 +55,7 @@
 
 | 日期 | 執行者 | 修改的檔案 | 內容 | 未完成／待確認 |
 |---|---|---|---|---|
+| 2027-01-01 | ChatGPT | travel-history/news/、travel-history/knowledge/index.html | 觀察站與知識庫六篇選讀各配專屬 AI 水彩示意圖，使用故事對應圖格、圖說與響應式版面，原文與連結保留。 | Chromium 電腦與手機模擬測試，未用實機。 |
 | 2027-01-01 | Claude | `now/2026-cks-memorial.html`、`now/2026-us-cuba.html`、`now/2026-mongolia-jebtsundamba.html`、`now/index.html`、`AI-RULES.md`；新增 `now/img/cks.webp`、`now/img/cuba.webp`、`now/img/jebtsundamba.webp` | 教師提供：三則時事的插圖（Gemini 繪製），從 16:9 裁成和其他文章相同的 960×720，主體都保留。三頁首圖改回 `.hero.inner` 有圖的版型並標「情境示意圖（Gemini 繪製）」，專區首頁卡片加上縮圖。文字沒有改。還原點：`12c379f` | 未用實體手機測試 |
 | 2027-01-01 | ChatGPT | travel-history/news/index.html、travel-history/knowledge/index.html | 教師確認收錄越南勞工赴臺統計、劉川飲食記憶與正濱漁港平安夜。保留原三篇，新增六個來源與雙向連結。 | Chromium 320、390、1440px 通過，未用實體手機測試。 |
 | 2027-01-01 | Claude | `now/index.html`、`now/now.css`、`AI-RULES.md`；新增 `now/2026-cks-memorial.html`、`now/2026-us-cuba.html`、`now/2026-mongolia-jebtsundamba.html` | 教師同意：時事專區新增三則（臺灣：中正紀念堂轉型為民主教育園區；世界：美國空襲古巴、第十世哲布尊丹巴坐床），各連到第一冊、第三冊、第二冊與選修歷史 I 相關節次。來源已重新打開核對，最後查證 2027-01-01。還沒有插圖：文章首圖先用 `noart` 版型（只有文字），首頁卡片不放縮圖；插圖完成後放 `now/img/`，拿掉 `noart` 並補上 `.art`、在 `entries` 補 `img`。其他文章沒有改。還原點：`c5b3732` | 插圖待教師用 Gemini 生成。未用實體手機測試 |
